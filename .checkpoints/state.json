@@ -82,7 +82,8 @@
   "S-005",
   "S-006",
   "S-CI",
-  "S-REVIEW"
+  "S-REVIEW",
+  "S-ADVERSARIAL"
  ],
  "pending": [],
  "not_applicable": [

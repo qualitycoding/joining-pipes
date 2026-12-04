@@ -60,6 +60,10 @@
 | T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, freeze rules in HANDOFF.md |
 | T-032 | pages.yml `pages-smoke` | SC-7, D-020 |
 | T-033 | ci.yml `audit` (`npm audit --audit-level=high`) | SC-9, A-023 |
+| T-035 | tests/unit/adversarial.test.js | SC-5, D-005, D-028, D-031 (tick labels on narrow templates) |
+| T-036 | tests/unit/adversarial.test.js | SC-5, D-026, D-031 (handedness wording) |
+| T-037 | tests/unit/adversarial.test.js | SC-5, D-009, D-025, D-031 (print cap before building) |
+| T-038 | tests/unit/adversarial.test.js | SC-3, D-008, D-010, D-031 (URL length, messages name their field) |
 | T-034 | tests/unit/scene3d.test.js | SC-4, D-004, D-007, D-030 (shown failing under four mutations of `src/scene3d.js`) |
 
 ## CI platform mapping (3.9)

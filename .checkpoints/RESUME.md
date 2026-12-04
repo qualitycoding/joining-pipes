@@ -1,3 +1,3 @@
-Last commit: 601f964326cf6693418d4fa747056ae8bb50deb9
+Last commit: b7d1ef56bcd1592b10b71ecc62082125e7299756
 
-S-REVIEW done (ci run 47432503587 green). Next: S-ADVERSARIAL (fresh-context). No gates open.
+S-ADVERSARIAL fixes pushed; waiting for the ci run on the new head. Next: S-INTEGRATE (pull request pr-<run_id>; G-PR if the PR API is refused). No gates open.

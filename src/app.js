@@ -1,14 +1,21 @@
 // Page glue (plan/DECISIONS.md D-007 to D-010, D-025, D-027): reads the form, calls the modules, writes the DOM.
 // All text goes in through textContent or nodes; innerHTML is used only for SVG strings made by src/patterns.js.
 import { computeAll } from './geometry.js';
-import { validate } from './validate.js';
-import { templateSvg, holeSvg, tilePages } from './patterns.js';
+import { parseNumber, validate } from './validate.js';
+import { templateSvg, holeSvg, tilePages, tileCount } from './patterns.js';
 
 const FIELD_IDS = ['angle', 'mainOd', 'mainWall', 'branchOd', 'branchWall', 'offset', 'seating'];
 const MAX_TILES = 60;
 const FALLBACK_3D = '3D view unavailable in this browser. The flat patterns are unaffected.';
 const DRAW_FAILED = 'The drawing could not be produced for these inputs. Please report them.';
 const NO_DESIGN = 'No valid design to print.';
+
+// Typed text goes into the URL as it is, unless it is long (padding zeros, say): then the value is written in canonical form.
+function urlText(id, text) {
+  if (text.length <= 24 || id === 'seating') return text;
+  const value = parseNumber(text, { signed: id === 'offset' });
+  return value === null ? text.slice(0, 24) : value.toFixed(10).replace(/\.?0+$/, '');
+}
 
 export function startApp(doc, win) {
   const $ = (id) => doc.getElementById(id);
@@ -129,7 +136,7 @@ export function startApp(doc, win) {
 
   const writeUrl = (raw) => {
     const params = new URLSearchParams();
-    for (const id of FIELD_IDS) params.set(id, raw[id]);
+    for (const id of FIELD_IDS) params.set(id, urlText(id, raw[id]));
     if (no3d) params.set('no3d', '1');
     try {
       win.history.replaceState(null, '', `${win.location.pathname}?${params}${win.location.hash}`);
@@ -201,6 +208,16 @@ export function startApp(doc, win) {
     return p;
   };
 
+  const tooManySheets = (total) => {
+    const text = `Too many sheets to print (${total}); download the SVG and print it with a poster or tiling tool.`;
+    printArea.append(note(text));
+    if (printMessage) {
+      printMessage.textContent = text;
+      printMessage.hidden = false;
+    }
+    return false;
+  };
+
   // Returns true when the print area holds sheets that can be printed.
   const buildPrintArea = () => {
     if (!printArea) return false;
@@ -215,18 +232,12 @@ export function startApp(doc, win) {
     }
     let tiles;
     try {
+      // Count first: the cap must not depend on building thousands of tiles (print click, Ctrl+P).
+      const total = tileCount(current.result, 'template') + tileCount(current.result, 'hole');
+      if (total > MAX_TILES) return tooManySheets(total);
       tiles = [...tilePages(current.result, 'template'), ...tilePages(current.result, 'hole')];
     } catch {
       printArea.append(note(DRAW_FAILED));
-      return false;
-    }
-    if (tiles.length > MAX_TILES) {
-      const text = `Too many sheets to print (${tiles.length}); download the SVG and print it with a poster or tiling tool.`;
-      printArea.append(note(text));
-      if (printMessage) {
-        printMessage.textContent = text;
-        printMessage.hidden = false;
-      }
       return false;
     }
     for (const tile of tiles) {

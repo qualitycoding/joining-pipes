@@ -2,7 +2,7 @@
 
 - Active profiles: `software` (`software.deploys = true`); rigour `light`; environment class `ephemeral`; protocol core v4.0 with modules `software-ci` v1.0 and `ephemeral` v1.0. Node 26.14.0 (D-029, amended at the owner's request after Phase 5).
 - Claims by confidence: 7 corroborated, 1 single-source, 19 verified (27 in all).
-- Tests by category: 149 unit tests in 8 files (Vitest); 10 browser tests (T-020 to T-029) run in 5 Playwright projects; 1 build-output check (T-030); 3 CI or deployment checks (T-031 freeze, T-032 smoke, T-033 dependency audit). The unit, browser and build checks and their configs are frozen in `tests/FROZEN_MANIFEST.sha256` (12 files), red-verified against stubs and shown passable against a throwaway prototype.
+- Tests by category: 168 unit tests in 9 files (Vitest); 10 browser tests (T-020 to T-029) run in 5 Playwright projects; 1 build-output check (T-030); 3 CI or deployment checks (T-031 freeze, T-032 smoke, T-033 dependency audit). The unit, browser and build checks and their configs are frozen in `tests/FROZEN_MANIFEST.sha256` (13 files), red-verified against stubs and shown passable against a throwaway prototype.
 - Steps: 14 (S-000 → S-001 → S-002 → S-003 → S-004 → S-005 → S-006 → S-CI → S-REVIEW → S-ADVERSARIAL → S-INTEGRATE → S-RELEASE → S-RETRO → S-KNOW).
 - Gates: 5 (G-PR, G-002, G-BUDGET, G-ACTIONS, G-003); G-PR, G-BUDGET and G-ACTIONS are conditional.
 - Risks (30, latest row per ID): by severity 6 Critical, 5 High, 7 Low, 12 Medium; by status 10 accepted, 20 mitigated; 0 speculative; Critical or High not mitigated: none.
@@ -38,7 +38,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   8. push-and-verify.
 - Outputs: `impl-<run_id>` on the remote; `EXECUTION_LOG.md`; `DEVIATIONS.md`
 - Evidence produced: none
-- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 12 files; action 6 prints `128 0` and exits 0; every access check in action 7 passes except a missing push right on a store, which is recorded and does not fail this step (S-KNOW's bundle fallback covers it); `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
+- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 13 files; action 6 prints `128 0` and exits 0; every access check in action 7 passes except a missing push right on a store, which is recorded and does not fail this step (S-KNOW's bundle fallback covers it); `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
 - Checkpoint: `state.json` `phase: "implementation"`, `completed += ["S-000"]`, `environment_class` re-probed (ephemeral unless shown otherwise)
 - On failure: halt and write `BLOCKED.md` listing each failed check with its output; start no delivery work.
 - Gate: none
@@ -117,7 +117,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   5. push-and-verify.
 - Outputs: `index.html`, `src/app.js`
 - Evidence produced: T-012, T-013, T-016, T-017; T-028, T-029 (browser, S-005 onwards)
-- Done when: the whole unit suite reports 149 tests passed in 8 files and none failed or skipped (app.test.js 9, app-errors.test.js 1, scene3d.test.js 21 from S-005 onwards, D-030); `npm run build` exits 0.
+- Done when: the whole unit suite reports 168 tests passed in 9 files and none failed or skipped (app.test.js 9, app-errors.test.js 1, scene3d.test.js 21 from S-005 onwards, D-030; adversarial.test.js 19 from S-ADVERSARIAL, D-031); `npm run build` exits 0.
 - Checkpoint: `completed += ["S-004"]`
 - On failure: as S-001.
 - Gate: G-BUDGET (conditional, budget miss only)

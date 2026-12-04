@@ -17,7 +17,7 @@ Live app: https://qualitycoding.github.io/joining-pipes/
 | Angle | between the pipe centrelines, in degrees (90 = square tee) | greater than 0, at most 90 |
 | Main outside diameter, wall | in mm | wall less than half the diameter |
 | Branch outside diameter, wall | in mm | not larger than the main pipe; wall less than half the diameter |
-| Offset | of the branch centreline, in mm; positive is to the right when looking along the main pipe in the direction the branch leans | the branch must stay within the main pipe |
+| Offset | of the branch centreline, in mm; positive is to the right when looking along the main pipe in the direction the branch leans, with the branch on top (at 90° choose either direction and keep to it for the offset and both sheets) | the branch must stay within the main pipe |
 | Seating | set-on or set-in | see below |
 
 Every length is at most 10000 mm, and the flat patterns must come out shorter than 20 m, which rules out extremely small angles. A comma works as a decimal point. Invalid input is reported next to the form and removes the drawings, so a stale template is never left on screen. The exact rules are in `plan/DECISIONS.md` (D-008).

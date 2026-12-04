@@ -49,7 +49,7 @@
 <body>
 <header>
   <h1>Joining pipes</h1>
-  <p id="help">Enter two round pipes, the angle between them and how the branch sits on the main pipe. The app draws the join in 3D and unrolls it onto two flat patterns: the wrap-around template for the end of the branch pipe, and the hole to cut in the main pipe. The torch instruction is to cut with the torch parallel to the branch axis, not square to the pipe. Right-hand side means right when looking along the main pipe in the direction the branch leans. Set-on means the branch rests on the outside of the main pipe; set-in means it passes through the wall. On each template the solid line is the outside surface, the dashed line is the inside surface and the thick line is the safe cutting line. Print the A4 pages at 100 % (Actual size) with any "Fit to page" option off, and measure the 100 mm scale bar on every sheet before cutting. Safari prints millimetres about 7 % large, so use another browser for printing.</p>
+  <p id="help">Enter two round pipes, the angle between them and how the branch sits on the main pipe. The app draws the join in 3D and unrolls it onto two flat patterns: the wrap-around template for the end of the branch pipe, and the hole to cut in the main pipe. The torch instruction is to cut with the torch parallel to the branch axis, not square to the pipe. Right-hand side means right when looking along the main pipe in the direction the branch leans, with the branch on top. At 90° the branch does not lean: look along the main pipe in either direction, and use that same direction for the offset and for both sheets. Set-on means the branch rests on the outside of the main pipe; set-in means it passes through the wall. On each template the solid line is the outside surface, the dashed line is the inside surface and the thick line is the safe cutting line. Print the A4 pages at 100 % (Actual size) with any "Fit to page" option off, and measure the 100 mm scale bar on every sheet before cutting. Safari prints millimetres about 7 % large, so use another browser for printing.</p>
 </header>
 <main>
   <form id="inputs" autocomplete="off" novalidate>
@@ -74,7 +74,7 @@
       <input id="branchWall" name="branchWall" type="text" inputmode="decimal" value="8">
     </div>
     <div class="field">
-      <label for="offset">Offset of the branch centreline (mm, positive = to the right when looking along the main pipe in the direction the branch leans)</label>
+      <label for="offset">Offset of the branch centreline (mm, positive = to the right when looking along the main pipe in the direction the branch leans) with the branch on top; at 90° choose either direction and keep to it</label>
       <input id="offset" name="offset" type="text" inputmode="decimal" value="0">
     </div>
     <div class="field">

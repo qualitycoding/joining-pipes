@@ -93,9 +93,11 @@ const LEGEND = {
   hole: 'Cut along the line; the inside is the hole.',
 };
 const ORIENTATION = {
-  template: 'Wrap printed side out, top edge towards the free end of the branch, left edge (toe) on the side the branch leans away from. The 90° saddle goes on the right-hand side (right when looking along the main pipe in the direction the branch leans).',
-  hole: 'Lay printed side out on the main pipe, top edge towards the way the branch leans; right-hand side = right when looking along the main pipe in the direction the branch leans.',
+  template: 'Wrap printed side out, top edge towards the free end of the branch, left edge (toe) on the side the branch leans away from. The 90° saddle goes on the right-hand side (right when looking along the main pipe in the direction the branch leans). The main pipe lies with the branch above it.',
+  hole: 'Lay printed side out on the main pipe, top edge towards the way the branch leans; right-hand side = right when looking along the main pipe in the direction the branch leans, with the branch above.',
 };
+const SQUARE_TEE = ' At 90° the branch does not lean: look along the main pipe in either direction, and use that same direction for the offset and for both sheets.';
+const orientationText = (kind, result) => ORIENTATION[kind] + (result.params.thetaDeg === 90 ? SQUARE_TEE : '');
 
 // The drawing (everything above the text band), in full-sheet coordinates, and the sheet's own measurements.
 function drawing(kind, result) {
@@ -103,6 +105,7 @@ function drawing(kind, result) {
   let drawingWidth;
   let bottom;
   let extents;
+  let key = null;
   if (kind === 'template') {
     const { template, radii } = result;
     const ro = radii.ro;
@@ -112,12 +115,15 @@ function drawing(kind, result) {
     for (const curve of ['od', 'id', 'env']) for (const [, y] of template[curve]) ys.push(y + MARGIN);
     bottom = Math.max(...ys);
     parts.push(line('data-role="datum"', MARGIN, MARGIN, MARGIN + drawingWidth, MARGIN, 0.25));
-    const ticks = [[0, 'toe 0°', 'start'], [90, 'saddle 90° (right-hand side)', 'middle'], [180, 'heel 180°', 'middle'], [270, 'saddle 270°', 'middle'], [360, 'toe 360°', 'end']];
-    for (const [deg, text, anchor] of ticks) {
+    // Full tick names need about 66 mm between ticks; narrower templates get short marks on two rows and the names move to the text band.
+    const FULL_TICKS = [[0, 'toe 0°', 'start'], [90, 'saddle 90° (right-hand side)', 'middle'], [180, 'heel 180°', 'middle'], [270, 'saddle 270°', 'middle'], [360, 'toe 360°', 'end']];
+    const crowded = (ro * Math.PI) / 2 < 66;
+    if (crowded) key = `Marks along the top edge: ${FULL_TICKS.map(([, text]) => text).join(', ')}.`;
+    FULL_TICKS.forEach(([deg, text, anchor], k) => {
       const x = MARGIN + ro * ((deg * Math.PI) / 180);
       parts.push(line('data-role="tick"', x, MARGIN - 4, x, MARGIN, 0.25));
-      parts.push(label('tick-label', text, x, MARGIN - 6, anchor));
-    }
+      parts.push(label('tick-label', crowded ? `${deg}°` : text, x, MARGIN - (crowded && k % 2 === 1 ? 11 : 6), anchor));
+    });
     parts.push(label('keep', 'KEEP', 24, 31, 'start'));
     parts.push(curvePath('od', pathD(template.od, shift), 0.25, false));
     parts.push(curvePath('id', pathD(template.id, shift), 0.25, true));
@@ -139,11 +145,13 @@ function drawing(kind, result) {
     parts.push(curvePath('hole', pathD(hole.outline, map), 0.5, false));
     extents = `Hole: ${(hole.sMax - hole.sMin).toFixed(1)} mm around the pipe, ${(hole.zMax - hole.zMin).toFixed(1)} mm along the pipe`;
   }
-  return { body: parts.join(''), width: Math.max(drawingWidth + 2 * MARGIN, MIN_SHEET_WIDTH), bottom, extents };
+  return { body: parts.join(''), width: Math.max(drawingWidth + 2 * MARGIN, MIN_SHEET_WIDTH), bottom, extents, key };
 }
 
-function bandTexts(kind, result, extents) {
-  const texts = [['scale-label', '100 mm scale check'], ['extents', extents], ['legend', LEGEND[kind]], ['orientation', ORIENTATION[kind]]];
+function bandTexts(kind, result, extents, key) {
+  const texts = [['scale-label', '100 mm scale check'], ['extents', extents]];
+  if (key) texts.push(['ticks-key', key]);
+  texts.push(['legend', LEGEND[kind]], ['orientation', orientationText(kind, result)]);
   if (kind === 'hole') texts.push(['torch', torchText(result)]);
   texts.push(['design', designText(result)]);
   return texts;
@@ -152,7 +160,7 @@ function bandTexts(kind, result, extents) {
 function fullSheet(kind, result) {
   const d = drawing(kind, result);
   const limit = lineLimit(d.width, FULL_FONT);
-  const blocks = bandTexts(kind, result, d.extents).map(([role, text]) => [role, wrap(text, limit)]);
+  const blocks = bandTexts(kind, result, d.extents, d.key).map(([role, text]) => [role, wrap(text, limit)]);
   const yB = d.bottom + 12;
   const step = 1.4 * FULL_FONT;
   const out = [];
@@ -165,7 +173,7 @@ function fullSheet(kind, result) {
     n += lines.length;
   }
   const H = yB + 12 + step * n + 6;
-  return { W: d.width, H, body: d.body, band: out.join(''), extents: d.extents };
+  return { W: d.width, H, body: d.body, band: out.join(''), extents: d.extents, key: d.key };
 }
 
 function wrapRoot(W, H, content) {
@@ -184,7 +192,7 @@ export function holeSvg(result) {
 
 const KIND_NAME = { template: 'Template', hole: 'Hole' };
 
-export function tilePages(result, kind, { pageW = 180, pageH = 257, overlap = 10 } = {}) {
+function tileLayout(result, kind, { pageW = 180, pageH = 257, overlap = 10 } = {}) {
   if (!(kind in KIND_NAME)) throw new Error('unknown sheet kind');
   const sheet = fullSheet(kind, result);
   const W = Number(num(sheet.W));
@@ -192,8 +200,9 @@ export function tilePages(result, kind, { pageW = 180, pageH = 257, overlap = 10
   const limit = lineLimit(pageW, TILE_FONT);
   const sheetLabel = (row, col, rows, cols) => `${KIND_NAME[kind]} sheet ${row + 1}/${rows} × ${col + 1}/${cols}, overlap ${overlap} mm — print at 100 %`;
   const footer = (row, col, rows, cols) => {
-    const texts = bandTexts(kind, result, sheet.extents);
-    texts[1] = ['sheet-label', sheetLabel(row, col, rows, cols)];
+    const texts = bandTexts(kind, result, sheet.extents, sheet.key);
+    const at = texts.findIndex(([role]) => role === 'extents');
+    texts[at] = ['sheet-label', sheetLabel(row, col, rows, cols)];
     return texts.map(([role, text]) => [role, wrap(text, limit)]);
   };
   // F depends only on the number of wrapped lines; the sheet label stays one line for any tile count the page allows.
@@ -202,6 +211,17 @@ export function tilePages(result, kind, { pageW = 180, pageH = 257, overlap = 10
   const winH = pageH - F;
   const cols = Math.max(1, Math.ceil((W - overlap) / (pageW - overlap)));
   const rows = Math.max(1, Math.ceil((H - overlap) / (winH - overlap)));
+  return { sheet, footer, winH, cols, rows, pageW, pageH, overlap };
+}
+
+// How many tiles tilePages would return, without building any of them.
+export function tileCount(result, kind, opts) {
+  const { rows, cols } = tileLayout(result, kind, opts);
+  return rows * cols;
+}
+
+export function tilePages(result, kind, opts) {
+  const { sheet, footer, winH, cols, rows, pageW, pageH, overlap } = tileLayout(result, kind, opts);
   const step = 1.4 * TILE_FONT;
   const tiles = [];
   for (let row = 0; row < rows; row++) {

@@ -15,6 +15,8 @@ export function parseNumber(text, { signed = false } = {}) {
 
 const fmt = (x) => String(Number(x.toFixed(2)));
 
+const LABELS = { angle: 'Angle', mainOd: 'Main pipe outside diameter', mainWall: 'Main pipe wall thickness', branchOd: 'Branch pipe outside diameter', branchWall: 'Branch pipe wall thickness', offset: 'Offset' };
+
 const NUMERIC_FIELDS = [
   ['angle', false],
   ['mainOd', false],
@@ -30,7 +32,7 @@ export function validate(raw) {
   const v = {};
   for (const [field, signed] of NUMERIC_FIELDS) {
     v[field] = parseNumber(raw[field], { signed });
-    if (v[field] === null) add(field, 'not-a-number', 'Enter a number, for example 12.5.');
+    if (v[field] === null) add(field, 'not-a-number', `${LABELS[field]}: enter a number, for example 12.5.`);
   }
   const seatingOk = raw.seating === 'set-on' || raw.seating === 'set-in';
   if (!seatingOk) add('seating', 'bad-choice', 'Choose set-on or set-in.');
@@ -40,10 +42,10 @@ export function validate(raw) {
   if (ok('angle') && !angleOk) add('angle', 'angle-range', 'The angle must be greater than 0 and at most 90 degrees.');
 
   for (const field of ['mainOd', 'mainWall', 'branchOd', 'branchWall', 'offset']) {
-    if (ok(field) && Math.abs(v[field]) > MAX_LENGTH) add(field, 'too-large', `Values must not exceed ${MAX_LENGTH} mm.`);
+    if (ok(field) && Math.abs(v[field]) > MAX_LENGTH) add(field, 'too-large', `${LABELS[field]} must not exceed ${MAX_LENGTH} mm.`);
   }
   for (const field of ['mainOd', 'mainWall', 'branchOd', 'branchWall']) {
-    if (ok(field) && !(v[field] > 0)) add(field, 'positive', 'The value must be greater than 0.');
+    if (ok(field) && !(v[field] > 0)) add(field, 'positive', `${LABELS[field]} must be greater than 0.`);
   }
   if (ok('mainOd', 'mainWall') && !(v.mainWall < v.mainOd / 2)) {
     add('mainWall', 'wall-thick', 'The main pipe wall must be less than half its outside diameter.');
