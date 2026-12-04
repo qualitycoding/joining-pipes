@@ -234,12 +234,6 @@ The two workflows are written at planning time as `plan/templates/ci.yml` and `p
 - Verified under Node 26.14.0 in the sandbox from a clean `npm ci`: 128 unit tests, the build check, 15 Chrome browser tests against the planning prototype, and `npm audit` with 0 vulnerabilities (s24). The frozen files are unchanged. Firefox and WebKit run only in CI, as before.
 - The sandbox's default Node is 22; S-000 installs 26.14.0 from the npm registry when needed (plan/ENVIRONMENT.md).
 
-### D-021 Out-of-scope### D-029 Node 26 instead of Node 22 (owner's instruction, 2026-12-04 21:28)
-- The owner asked for Node 26 in place of Node 22. Pin: Node 26.14.0, the newest 26.x release (s23); `package.json` `engines.node` `>=26.0.0 <27`; both workflows `node-version: 26.14.0`.
-- Node 26 is an LTS line with security support until 30 April 2029 (C-027). Every pinned package accepts Node 26 (vitest ^22.12, ^24 or >=26; jsdom ^22.22.2, ^24.15 or >=26; vite ^20.19 or >=22.12; Playwright >=20; s23).
-- Verified under Node 26.14.0 in the sandbox from a clean `npm ci`: 128 unit tests, the build check, 15 Chrome browser tests against the planning prototype, and `npm audit` with 0 vulnerabilities (s24). The frozen files are unchanged. Firefox and WebKit run only in CI, as before.
-- The sandbox's default Node is 22; S-000 installs 26.14.0 from the npm registry when needed (plan/ENVIRONMENT.md).
-
 ### D-021 Out-of-scope requests during implementation
 Anything in A-012 is not built even if it looks easy; it is listed in `RETROSPECTIVE.md` as future work.
 
