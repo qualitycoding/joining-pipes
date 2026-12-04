@@ -80,7 +80,8 @@
   "S-003",
   "S-004",
   "S-005",
-  "S-006"
+  "S-006",
+  "S-CI-push"
  ],
  "pending": [],
  "not_applicable": [
