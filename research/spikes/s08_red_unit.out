@@ -1,0 +1,741 @@
+
+ RUN  v5.1.2 /home/claude/joining-pipes
+
+ ❯ tests/unit/tiles.test.js (5 tests | 5 failed) 9ms
+   ❯ T-014 tiled A4 pages (5)
+     × template, default 6ms
+     × hole, default 1ms
+     × template, large pipes 0ms
+     × hole, large pipes 0ms
+     × the default template needs more than one A4 column 0ms
+ ❯ tests/unit/patterns.test.js (8 tests | 8 failed) 9ms
+   ❯ T-009 branch template SVG (3)
+     × default 6ms
+     × equal diameters 1ms
+     × set-in offset 0ms
+   ❯ T-009 main pipe hole SVG (4)
+     × default 0ms
+     × set-in 0ms
+     × offset 0ms
+     × default set-on hole: bore 42 mm on R_o = 100 mm at 45 deg 0ms
+   ❯ T-009 non-finite input is refused (1)
+     × templateSvg throws on a NaN coordinate 0ms
+ ❯ tests/unit/app.test.js (8 tests | 8 failed) 47ms
+   ❯ T-012 page glue (7)
+     × first draw: both patterns, ready flag, render count and time 30ms
+     × editing a field redraws and updates the URL 3ms
+     × invalid input clears every drawing and marks the field 2ms
+     × values in the URL fill the fields at start; invalid URL values show as errors 2ms
+     × 3D panel falls back without WebGL and patterns stay 2ms
+     × no3d=1 forces the fallback and is kept in the URL 2ms
+     × download buttons create an SVG blob and revoke its URL 2ms
+   ❯ T-013 rendered text never shows stringified values (1)
+     × valid and invalid states 2ms
+ ❯ tests/unit/perf.test.js (2 tests | 2 failed) 7ms
+   × T-011 computeAll default: best of 20 runs <= 20 ms 5ms
+   × T-011 computeAll equalDiameters: best of 20 runs <= 20 ms 1ms
+ ❯ tests/unit/geometry.test.js (33 tests | 33 failed) 18ms
+   ❯ T-001 coping L(phi) against the worked-example table (C-001, C-006) (8)
+     × phi=0 deg 7ms
+     × phi=45 deg 0ms
+     × phi=90 deg 0ms
+     × phi=120 deg 0ms
+     × phi=135 deg 0ms
+     × phi=180 deg 0ms
+     × phi=270 deg 0ms
+     × returns NaN where the radicand is negative 3ms
+   ❯ T-002 unrolled hole against the worked-example table (C-003, C-006) (9)
+     × phi=0 deg 1ms
+     × phi=45 deg 0ms
+     × phi=90 deg 0ms
+     × phi=120 deg 0ms
+     × phi=135 deg 0ms
+     × phi=180 deg 0ms
+     × phi=270 deg 0ms
+     × holeInterval gives the axial extent on the top centreline and null outside the span 0ms
+     × every hole outline vertex lies on one end of its holeInterval 0ms
+   ❯ T-003 radial-cut envelope (C-004, C-007) (3)
+     × mid-wall maxima quoted under the table 0ms
+     × heavy-wall example: r* = 54.17 mm and 0.23 mm protrusion 0ms
+     × envelope is never below either wall edge (random cases) 0ms
+   ❯ T-004 intersection points lie on both cylinders (C-001, C-002) (1)
+     × random full-penetration cases 0ms
+   ❯ T-005 equal diameters keep exact right-angle corners (C-005, D-002) (1)
+     × vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1 0ms
+   ❯ T-006 chord deviation of every template curve <= 0.05 mm (D-002) (7)
+     × default 0ms
+     × equalDiameters 0ms
+     × nearTangency 0ms
+     × offset 0ms
+     × shallowAngle 0ms
+     × setIn 0ms
+     × samplePhi returns a sorted set covering [0, 2*PI] with the four exact azimuths 0ms
+   ❯ T-008 seating selects the radii of D-004 (2)
+     × set-on 0ms
+     × set-in 0ms
+   ❯ T-010 template sheet coordinates and datum (D-005) (2)
+     × set-on 0ms
+     × set-in offset 0ms
+ ❯ tests/unit/validate.test.js (56 tests | 56 failed) 24ms
+   ❯ T-007a parseNumber syntax (36)
+     × accepts "45" 6ms
+     × accepts " 45 " 1ms
+     × accepts "1.5" 1ms
+     × accepts "1,5" 0ms
+     × accepts ".5" 1ms
+     × accepts ",5" 0ms
+     × accepts "10." 0ms
+     × accepts "007" 0ms
+     × rejects "" (unsigned) 1ms
+     × rejects " " (unsigned) 0ms
+     × rejects "abc" (unsigned) 0ms
+     × rejects "1e3" (unsigned) 0ms
+     × rejects "1E3" (unsigned) 0ms
+     × rejects "Infinity" (unsigned) 3ms
+     × rejects "-Infinity" (unsigned) 0ms
+     × rejects "NaN" (unsigned) 0ms
+     × rejects "1.2.3" (unsigned) 0ms
+     × rejects "1,000.5" (unsigned) 0ms
+     × rejects "1 000" (unsigned) 0ms
+     × rejects "0x10" (unsigned) 0ms
+     × rejects "--1" (unsigned) 0ms
+     × rejects "+5" (unsigned) 0ms
+     × rejects "-5" (unsigned) 0ms
+     × rejects "<img src=x onerror=alert(1)>" (unsigned) 0ms
+     × rejects "5mm" (unsigned) 0ms
+     × rejects "½" (unsigned) 0ms
+     × rejects "٣" (unsigned) 0ms
+     × signed accepts "-5" 0ms
+     × signed accepts "+2,5" 0ms
+     × signed accepts " -0.25 " 0ms
+     × signed accepts "0" 0ms
+     × signed rejects "--5" 0ms
+     × signed rejects "+-1" 0ms
+     × signed rejects "-" 0ms
+     × signed rejects "+" 0ms
+     × signed rejects "- 5" 0ms
+   ❯ T-007b validate (20)
+     × defaults are valid and parsed 0ms
+     × decimal comma in a field 0ms
+     × {"angle":"0"} gives angle-range on angle 0ms
+     × {"angle":"90.0001"} gives angle-range on angle 0ms
+     × {"angle":"-10"} gives not-a-number on angle 0ms
+     × {"mainOd":"20000"} gives too-large on mainOd 0ms
+     × {"offset":"10001"} gives too-large on offset 0ms
+     × {"branchOd":"0"} gives positive on branchOd 0ms
+     × {"branchWall":"0"} gives positive on branchWall 0ms
+     × {"mainWall":"100"} gives wall-thick on mainWall 0ms
+     × {"branchWall":"50"} gives wall-thick on branchWall 0ms
+     × {"branchOd":"250"} gives branch-larger on branchOd 0ms
+     × {"offset":"60"} gives penetration on offset 0ms
+     × {"seating":"set-in","branchOd":"200","branchWall":"10"} gives penetration on branchOd 0ms
+     × {"seating":"sideways"} gives bad-choice on seating 0ms
+     × angle of exactly 90 deg is valid 0ms
+     × equal diameters set-on with the branch wall thinner than the main wall names the bores 0ms
+     × equal diameters with equal walls are valid (tangency allowed) 0ms
+     × several bad fields are all reported 0ms
+     × messages never echo the raw input 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 112 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > first draw: both patterns, ready flag, render count and time
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:67:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > editing a field redraws and updates the URL
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:77:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > invalid input clears every drawing and marks the field
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:86:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > values in the URL fill the fields at start; invalid URL values show as errors
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:103:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > 3D panel falls back without WebGL and patterns stay
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:117:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > no3d=1 forces the fallback and is kept in the URL
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:126:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-012 page glue > download buttons create an SVG blob and revoke its URL
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:139:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/42]⎯
+
+ FAIL  tests/unit/app.test.js > T-013 rendered text never shows stringified values > valid and invalid states
+Error: not implemented: startApp
+ ❯ startApp src/app.js:2:44
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export function startApp(doc, win) { throw new Error('not implemented:…
+       |                                            ^
+      3|
+ ❯ tests/unit/app.test.js:154:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=0 deg
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=45 deg
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=90 deg
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=120 deg
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=135 deg
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=180 deg
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=270 deg
+Error: not implemented: coping
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ coping src/geometry.js:3:54
+ ❯ tests/unit/geometry.test.js:40:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > returns NaN where the radicand is negative
+Error: not implemented: coping
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ coping src/geometry.js:3:54
+ ❯ tests/unit/geometry.test.js:46:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=0 deg
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=45 deg
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=90 deg
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=120 deg
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=135 deg
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=180 deg
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=270 deg
+Error: not implemented: holePoint
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ holePoint src/geometry.js:6:57
+ ❯ tests/unit/geometry.test.js:52:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > holeInterval gives the axial extent on the top centreline and null outside the span
+Error: not implemented: holeInterval
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ holeInterval src/geometry.js:7:58
+ ❯ tests/unit/geometry.test.js:57:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > every hole outline vertex lies on one end of its holeInterval
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/geometry.test.js:65:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-003 radial-cut envelope (C-004, C-007) > mid-wall maxima quoted under the table
+Error: not implemented: envelope
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ envelope src/geometry.js:4:64
+ ❯ tests/unit/geometry.test.js:79:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-003 radial-cut envelope (C-004, C-007) > heavy-wall example: r* = 54.17 mm and 0.23 mm protrusion
+Error: not implemented: envelope
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ envelope src/geometry.js:4:64
+ ❯ tests/unit/geometry.test.js:84:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-003 radial-cut envelope (C-004, C-007) > envelope is never below either wall edge (random cases)
+Error: not implemented: envelope
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ envelope src/geometry.js:4:64
+ ❯ tests/unit/geometry.test.js:98:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-004 intersection points lie on both cylinders (C-001, C-002) > random full-penetration cases
+Error: not implemented: curve3d
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ curve3d src/geometry.js:5:55
+ ❯ tests/unit/geometry.test.js:116:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-005 equal diameters keep exact right-angle corners (C-005, D-002) > vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/geometry.test.js:134:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > default
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > equalDiameters
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > nearTangency
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > offset
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > shallowAngle
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > setIn
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/geometry.test.js:179:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > samplePhi returns a sorted set covering [0, 2*PI] with the four exact azimuths
+Error: not implemented: samplePhi
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ samplePhi src/geometry.js:8:57
+ ❯ tests/unit/geometry.test.js:191:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-008 seating selects the radii of D-004 > set-on
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/geometry.test.js:202:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-008 seating selects the radii of D-004 > set-in
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/geometry.test.js:206:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/42]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-010 template sheet coordinates and datum (D-005) > set-on
+ FAIL  tests/unit/geometry.test.js > T-010 template sheet coordinates and datum (D-005) > set-in offset
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/geometry.test.js:213:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/42]⎯
+
+ FAIL  tests/unit/patterns.test.js > T-009 branch template SVG > default
+ FAIL  tests/unit/patterns.test.js > T-009 branch template SVG > equal diameters
+ FAIL  tests/unit/patterns.test.js > T-009 branch template SVG > set-in offset
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/patterns.test.js:50:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/42]⎯
+
+ FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > default
+ FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > set-in
+ FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > offset
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/patterns.test.js:83:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/42]⎯
+
+ FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > default set-on hole: bore 42 mm on R_o = 100 mm at 45 deg
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/patterns.test.js:98:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/42]⎯
+
+ FAIL  tests/unit/patterns.test.js > T-009 non-finite input is refused > templateSvg throws on a NaN coordinate
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/patterns.test.js:108:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/42]⎯
+
+ FAIL  tests/unit/perf.test.js > T-011 computeAll default: best of 20 runs <= 20 ms
+ FAIL  tests/unit/perf.test.js > T-011 computeAll equalDiameters: best of 20 runs <= 20 ms
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/perf.test.js:13:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/42]⎯
+
+ FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > template, default
+ FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > hole, default
+ FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > template, large pipes
+ FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > hole, large pipes
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/tiles.test.js:26:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/42]⎯
+
+ FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > the default template needs more than one A4 column
+Error: not implemented: computeAll
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ computeAll src/geometry.js:9:45
+ ❯ tests/unit/tiles.test.js:63:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts "45"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts " 45 "
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts "1.5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts "1,5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts ".5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts ",5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts "10."
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts "007"
+Error: not implemented: parseNumber
+ ❯ parseNumber src/validate.js:3:68
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+       |                                                                    ^
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+      5|
+ ❯ tests/unit/validate.test.js:13:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects " " (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "abc" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "1e3" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "1E3" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "Infinity" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "-Infinity" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "NaN" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "1.2.3" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "1,000.5" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "1 000" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "0x10" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "--1" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "+5" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "-5" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "<img src=x onerror=alert(1)>" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "5mm" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "½" (unsigned)
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "٣" (unsigned)
+Error: not implemented: parseNumber
+ ❯ parseNumber src/validate.js:3:68
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+       |                                                                    ^
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+      5|
+ ❯ tests/unit/validate.test.js:19:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed accepts "-5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed accepts "+2,5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed accepts " -0.25 "
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed accepts "0"
+Error: not implemented: parseNumber
+ ❯ parseNumber src/validate.js:3:68
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+       |                                                                    ^
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+      5|
+ ❯ tests/unit/validate.test.js:22:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "--5"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "+-1"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "-"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "+"
+ FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "- 5"
+Error: not implemented: parseNumber
+ ❯ parseNumber src/validate.js:3:68
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+       |                                                                    ^
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+      5|
+ ❯ tests/unit/validate.test.js:25:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > defaults are valid and parsed
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:31:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > decimal comma in a field
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:36:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"angle":"0"} gives angle-range on angle
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"angle":"90.0001"} gives angle-range on angle
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"angle":"-10"} gives not-a-number on angle
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"mainOd":"20000"} gives too-large on mainOd
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"offset":"10001"} gives too-large on offset
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"branchOd":"0"} gives positive on branchOd
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"branchWall":"0"} gives positive on branchWall
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"mainWall":"100"} gives wall-thick on mainWall
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"branchWall":"50"} gives wall-thick on branchWall
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"branchOd":"250"} gives branch-larger on branchOd
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"offset":"60"} gives penetration on offset
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"seating":"set-in","branchOd":"200","branchWall":"10"} gives penetration on branchOd
+ FAIL  tests/unit/validate.test.js > T-007b validate > {"seating":"sideways"} gives bad-choice on seating
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:55:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > angle of exactly 90 deg is valid
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:60:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > equal diameters set-on with the branch wall thinner than the main wall names the bores
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:63:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > equal diameters with equal walls are valid (tangency allowed)
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:70:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > several bad fields are all reported
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:73:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/42]⎯
+
+ FAIL  tests/unit/validate.test.js > T-007b validate > messages never echo the raw input
+Error: not implemented: validate
+ ❯ validate src/validate.js:4:39
+      2| export const DEFAULTS = Object.freeze({ angle: '45', mainOd: '200', ma…
+      3| export function parseNumber(text, { signed = false } = {}) { throw new…
+      4| export function validate(raw) { throw new Error('not implemented: vali…
+       |                                       ^
+      5|
+ ❯ tests/unit/validate.test.js:79:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/42]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  112 failed (112)
+   Start at  17:18:53
+   Duration  2.14s (environment 79%, tests 8%, transform 7%, import 5%, worker 2%)
+
+    Isolate  6 workers spawned · ~291ms startup each (spawn + environment, per file)
+             at least ~1.46s faster with isolate: false — reuses workers across files instead of one per file
+

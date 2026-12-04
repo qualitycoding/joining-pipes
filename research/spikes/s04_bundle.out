@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+[1/1] run.spec.mjs:2:1 › bundle loads, WebGL state reported, svg mm sizing
+run.spec.mjs:2:1 › bundle loads, WebGL state reported, svg mm sizing
+RESULT {"spike":{"webgl":true,"error":null},"w":377.9375,"errors":["Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+
+  1 passed (1.8s)
+entry asset bytes: 551374

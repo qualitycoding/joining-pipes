@@ -1,0 +1,76 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Frozen tests are unchanged
+        run: sha256sum -c tests/FROZEN_MANIFEST.sha256
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (Vitest)
+        run: npx vitest run
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build-output checks (T-030)
+        run: node scripts/check-build.mjs
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.23.5
+      - name: Dependency vulnerability scan (T-033)
+        run: npm audit --audit-level=high
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, mobile-chromium, mobile-webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - run: npm ci
+      - name: Install the Playwright browser for this project
+        run: |
+          case "${{ matrix.project }}" in
+            chromium|mobile-chromium) npx playwright install --with-deps chromium ;;
+            firefox) npx playwright install --with-deps firefox ;;
+            webkit|mobile-webkit) npx playwright install --with-deps webkit ;;
+            *) echo "unknown project ${{ matrix.project }}"; exit 1 ;;
+          esac
+      - name: End-to-end tests (Playwright)
+        run: npx playwright test --project=${{ matrix.project }}

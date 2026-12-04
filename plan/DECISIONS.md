@@ -1,0 +1,198 @@
+# Decisions, interfaces and decision rules
+
+All lengths are millimetres, all angles in the public interfaces are degrees, unless stated. φ (phi) is the branch azimuth: 0° at the crown toe (obtuse side), 90° and 270° at the saddles, 180° at the crown heel (research note, coordinate system section).
+
+## Architecture
+
+### D-001 Module layout and stack
+- Plain JavaScript ES modules, built by Vite 8.4.1; three.js 0.187.0 for the 3D view only; inline SVG for the flat patterns; no UI framework. Pins in `plan/ENVIRONMENT.md`.
+- Files (all created by the implementer except the stubs committed at planning time, which keep the same exports):
+  - `index.html`: the page; form, pattern panels, 3D panel.
+  - `src/geometry.js`: pure maths, no DOM.
+  - `src/validate.js`: parsing and validation of raw field strings, no DOM.
+  - `src/patterns.js`: SVG strings for the two flat patterns, no DOM.
+  - `src/scene3d.js`: three.js scene; imported only with dynamic `import()`.
+  - `src/app.js`: page glue (reads the form, calls the modules, writes the DOM, URL state, downloads).
+  - `src/main.js`: entry; calls `startApp(document, window)` from `src/app.js`.
+- Rejected: TypeScript (adds a compile step for a small codebase; owner chose plain JavaScript at intake, A-013); a canvas-drawn 2D pattern (SVG gives true-scale vector output directly, C-012).
+
+### D-002 Sampling of every curve
+- `phi` samples: 1440 uniform samples on [0°, 360°), plus the exact azimuths 0°, 90°, 180°, 270° (already in the uniform set; they must be computed from the exact radian values `0`, `Math.PI/2`, `Math.PI`, `3*Math.PI/2`, not from accumulated steps), then adaptive midpoint subdivision of each interval until the distance from the true curve point at the parameter midpoint to the chord is ≤ 0.05 mm, to a maximum depth of 12 halvings per interval.
+- Every returned polyline is closed by repeating the first point at φ = 360° (x = 2π r_o for the template).
+- Rationale: C-005 (exact corners), research note step 4 (0.05 mm chord tolerance).
+
+### D-003 Radial-cut envelope
+- `Lenv(φ) = max over r in [r_i, r_o] of L(r, φ)`. Because L is concave in r (C-004), the maximum is at the stationary radius or at an end of the wall. Compute `r*(φ) = (1/sin φ)·(−sgn(sin φ)·R cos φ cos θ / sqrt(sin²φ + cos²φ cos²θ) − e)` (research note p. 6), and return `{ L: max(L(r_i), L(r_o), L(r*)), rStar }` where `L(r*)` is included only if `r*` is finite and inside `[r_i, r_o]`, and `rStar` is the radius giving the maximum. When `sin φ = 0` (the crowns) L is linear in r and only the two ends are compared.
+- The closed form agrees with a 100-step ternary search to a relative 5.7e-15 over 200 000 random cases (spike S09, `research/spikes/s09_prototype.out`); the ternary search was rejected because it made the equal-diameter case miss the T-011 budget (21 ms against 20 ms in the sandbox).
+
+### D-004 Seating radii
+| Seating | Branch template curves use main radius `R_seat` | Hole bore radius `r_hole` | Hole drawn on main radius |
+|---|---|---|---|
+| `set-on` (default) | `R_o` | `r_i` | `R_o` |
+| `set-in` | `R_i` | `r_o` | `R_o` |
+- The OD curve uses `r = r_o`, the ID curve `r = r_i`, both with `R_seat`. Source: research note seating table (p. 5).
+- 3D view only: the main pipe's inner surface hole uses `r_hole` on `R_i`.
+
+### D-005 Flat-pattern coordinates and datum
+- **Branch template.** x = `r_o · φ` (φ in radians), from 0 to `2π r_o`; φ = 0 at the left edge. A straight datum line at the top of the drawing represents `L_ref = max(Lod_max, Lid_max, Lenv_max) + 20`. Each curve is drawn at `y = L_ref − L(φ)`, so y grows downwards in SVG and the remaining pipe lies between the datum and the curve. Labelled ticks at φ = 0°, 90°, 180°, 270°, 360° with the words toe, saddle, heel, saddle, toe.
+- **Header hole.** x = `s_h`, y = `Z_max + 20 − Z_h` where `Z_max` is the largest `Z_h` on the hole outline, so the work-point plane `Z = 0` is the horizontal line at `y = Z_max + 20` when it lies inside the drawing; the top centreline `s_h = 0` is the vertical line at the drawing's horizontal centre.
+- Margin 20 mm on all sides of each drawing; the 100 mm scale bar and the text lines sit in a 30 mm band below the drawing.
+
+### D-006 SVG output format
+- Root element: `<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">` with W and H written with up to three decimals; one user unit is 1 mm.
+- Curves as `<path>` with `fill="none"`, a `data-curve` attribute (`od`, `id`, `env` on the template; `hole` on the hole sheet), and a `d` attribute that uses only absolute `M` and `L` commands with space-separated coordinates (`M20.000 31.000 L20.218 31.004 …`); stroke widths 0.5 (cut line: envelope on the template, the hole outline on the hole sheet), 0.25 (OD and ID curves), dashed (`stroke-dasharray="2 1"`) for the ID curve.
+- Every number written with `Number.prototype.toFixed(3)`; any non-finite number throws `Error('non-finite coordinate')` before output.
+- Drawing coordinates are offset by the 20 mm margin: a sheet point (x, y) from `computeAll` is written at (x + 20, y + 20).
+- A scale bar: a `<line data-role="scale-bar">` from x=20 to x=120 with the text `100 mm scale check`; a text line stating the expected wrap width (`Wrap width 2πr_o = {value} mm`, value with one decimal, e.g. `314.2`) on the template, and the hole's circumferential and axial extents on the hole sheet.
+- Text content is built only from numbers formatted by the module and fixed strings; no field input string is ever written into SVG or HTML (security, A-023).
+- On the page, the help text tells the user to print at 100 % scale, to measure the scale bar, and that some browsers (Safari has been reported to) rescale SVG when printing (C-013).
+
+### D-007 3D view
+- `src/scene3d.js` builds, with custom `BufferGeometry` objects:
+  - the branch outer surface on `(φ, t)`: from `L(r_o; R_seat)` to `L_end = Lenv_max + 1.5 · D_b` along the branch axis; the inner surface likewise from `L(r_i; R_seat)`; an end ring at `L_end`;
+  - the main pipe outer surface (radius `R_o`) and inner surface (radius `R_i`) on `(α, z)` for z in `[Zmin − 1.5 D_m, Zmax + 1.5 D_m]`, where for each α column whose `R sin α` lies inside the hole's span, the z range is split at the hole's exact `Z_h−(α)` and `Z_h+(α)` (C-003: one interval per α), using `r_hole` (outer on `R_o`, inner on `R_i`);
+  - the intersection curve `C(φ)` for the branch OD with `R_seat` as a `Line` in a contrasting colour.
+- Camera framed on the bounding box; `OrbitControls`; resizes with its container.
+- Loaded with `import('./scene3d.js')` after the patterns are drawn. If the import or `WebGLRenderer` creation throws, or the page URL has `no3d=1`, the panel shows the text `3D view unavailable in this browser. The flat patterns are unaffected.` and the element `#view3d` gets `data-state="unavailable"`; on success `data-state="ready"`.
+
+### D-008 Input parsing and validation rules
+- Fields (element ids and URL keys): `angle` (θ, degrees, default `45`), `mainOd` (`D_m`, default `200`), `mainWall` (`t_m`, default `10`), `branchOd` (`D_b`, default `100`), `branchWall` (`t_b`, default `8`), `offset` (`e`, default `0`), `seating` (`set-on` or `set-in`, default `set-on`).
+- Accepted number syntax: optional surrounding spaces; for `offset` an optional leading `+` or `-`; digits with at most one decimal separator, `.` or `,` (`,` read as a decimal point); a leading separator (`.5`) is accepted. Regular expression for unsigned fields: `/^\s*(\d+([.,]\d*)?|[.,]\d+)\s*$/`; for `offset`: `/^\s*[+-]?(\d+([.,]\d*)?|[.,]\d+)\s*$/`. Anything else (empty, `NaN`, `Infinity`, exponent notation, thousands separators, letters, markup) is rejected with code `not-a-number`.
+- Range rules, checked in this order, each with a code and message:
+  - `angle-range`: `0 < θ ≤ 90`.
+  - `too-large`: every length ≤ 10000.
+  - `positive`: `D_m, D_b, t_m, t_b > 0`.
+  - `wall-thick`: `t_m < D_m/2` and `t_b < D_b/2`.
+  - `branch-larger`: `D_b ≤ D_m`.
+  - `penetration`: for every radius pair in use, `|e| + r ≤ R`. Pairs: set-on: `(R_o, r_o)`, `(R_o, r_i)`, `(R_i, r_i)`; set-in: `(R_i, r_o)`, `(R_i, r_i)`, `(R_o, r_o)`. The message names the pair, for example `The branch bore (r_i + |e| = 92 mm) must not exceed the main bore (R_i = 90 mm).`
+- `seating` must be exactly `set-on` or `set-in`; anything else gives code `bad-choice` on field `seating`.
+- Field attribution: parse and range errors belong to the field they test (`wall-thick` to the wall field, `branch-larger` to `branchOd`); a `penetration` error belongs to `offset` when `e ≠ 0`, otherwise to `branchOd`. All errors found are reported, not only the first; range rules for a field are skipped when that field failed to parse, and the cross-field rules (`wall-thick`, `branch-larger`, `penetration`) run only when every field they read parsed.
+- Messages are fixed text plus numbers formatted by the module; they never contain the raw field text.
+- On any error: both pattern panels and the 3D panel are emptied (no stale drawing remains to be printed or cut from), each failing field gets `aria-invalid="true"`, and `#errors` lists the messages. Rationale: a stale template that no longer matches the inputs could be cut by mistake.
+
+### D-009 Page outputs that tests read
+- `#template` contains the branch template `<svg>`; `#hole` the hole `<svg>`; `#view3d` the 3D panel (D-007); `#errors` the error list (empty and `hidden` when valid).
+- Button `#print-tiles` and container `#print-area` (D-025).
+- Buttons `#download-template` and `#download-hole` save `branch-template.svg` and `main-hole.svg` through an object URL that is revoked after the click (`URL.revokeObjectURL` in the same task after `a.click()`).
+- After every successful redraw of both patterns, `document.body.dataset.renderCount` is incremented (starting from `"1"`), and `document.body.dataset.renderMs` holds the time from the start of handling the input event to the end of writing both SVGs, from `performance.now()`, with two decimals; `document.body.dataset.ready` is `"1"` after the first redraw.
+
+### D-010 URL state
+- After each valid redraw, the inputs are written to the query string with `history.replaceState` (keys as in D-008). On start, values from the query string fill the fields (through `input.value` only) before the first validation; invalid values from the URL are shown as errors like typed ones. `no3d=1` is preserved.
+
+## Public interfaces (stubs committed at planning time)
+
+### `src/geometry.js`
+```js
+// All functions are pure. Angles in radians inside this module.
+export function coping(R, r, e, theta, phi)          // -> L (number) or NaN if the radicand < 0
+export function envelope(R, rIn, rOut, e, theta, phi) // -> { L, rStar }  (D-003)
+export function curve3d(R, r, e, theta, phi)          // -> [X, Y, Z] on the main cylinder (C-002)
+export function holePoint(R, r, e, theta, phi)        // -> { s, z } unrolled on radius R (C-003)
+export function holeInterval(R, r, e, theta, s)       // -> { zLow, zHigh } or null outside the hole span
+export function samplePhi(f, tolerance = 0.05)       // -> sorted array of phi values in [0, 2*PI] per D-002;
+                                                      //    f(phi) -> [x, y] in mm
+export function computeAll(params)                    // params = validated object from validate.js
+  // -> { template: { width, Lref, od: [[x,y]...], id: [[x,y]...], env: [[x,y]...] },
+  //      hole:     { outline: [[s,z]...], sMin, sMax, zMin, zMax },
+  //      radii:    { Ro, Ri, ro, ri, Rseat, rHole }, thetaRad, e }
+  // template points are already in sheet coordinates (x = r_o·phi, y = Lref − L); hole points in (s, z) mm.
+```
+
+### `src/validate.js`
+```js
+export const DEFAULTS // { angle: '45', mainOd: '200', mainWall: '10', branchOd: '100', branchWall: '8', offset: '0', seating: 'set-on' }
+export function parseNumber(text, { signed = false } = {}) // -> number or null (D-008 syntax)
+export function validate(raw)  // raw: object of strings keyed as DEFAULTS
+  // -> { ok: true, params: { thetaDeg, Dm, tm, Db, tb, e, seating } }
+  //  | { ok: false, errors: [{ field, code, message }] }
+```
+
+### `src/patterns.js`
+```js
+export function templateSvg(result) // result from computeAll -> SVG string (D-005, D-006)
+export function holeSvg(result)     // -> SVG string
+export function tilePages(result, kind, opts) // -> [{ row, col, rows, cols, svg }]  (D-025)
+```
+
+### `src/scene3d.js`
+```js
+export function mountScene(container, result) // -> { update(result), dispose() }; throws if WebGL is unavailable
+```
+
+### `src/app.js`
+```js
+export function startApp(doc, win) // wires the form; returns { redraw() }
+```
+
+## Engineering decisions
+
+### D-011 CI and deployment workflows
+- `.github/workflows/ci.yml` on `push` and `pull_request`: jobs `unit` (Vitest with coverage), `build` (production build with `base: '/joining-pipes/'` plus `scripts/check-build.mjs`), `e2e` (Playwright matrix `chromium`, `firefox`, `webkit`, `fail-fast: false`), `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256` run from the repository root), `audit` (`npm audit --audit-level=high`). All on `ubuntu-24.04`, all with `shell: bash` (pipefail, knowledge K-20261031T100200Z). Reporters: Vitest `default` plus `github-actions`; Playwright `list` plus `github`, so failures appear as check-run annotations readable through the REST API (C-019).
+- `.github/workflows/pages.yml` on `push` to `main` and `workflow_dispatch`: job `build` (checkout, setup-node, `npm ci`, `npm run build`, `node scripts/check-build.mjs`, `actions/upload-pages-artifact` with `path: dist`), job `deploy` (`needs: build`, `permissions: pages: write, id-token: write, contents: read`, `environment: github-pages`, `actions/deploy-pages`), job `smoke` (`needs: deploy`, fetches the deployed `page_url` with `curl --fail --retry 5 --retry-delay 10 --max-time 30` and checks the HTML contains `<title>Joining pipes</title>`). Pins C-017.
+- The build job of `pages.yml` also runs on `pull_request` (deploy and smoke are skipped there by `if: github.event_name != 'pull_request'`): this is the dry run of the release workflow on a non-production ref (lesson L-20261009T150901Z).
+
+### D-012 Mutation testing opt-out
+`S-MUTATE` is omitted. The geometry is checked against independent oracle values (the note's worked-example table), symbolic spikes, and property tests that every sampled point lies on both cylinders (T-004), which kill the classes of mutant that matter (sign, factor and branch errors). A mutation tool adds pins, a floor and a trigger design out of proportion to a `light` hobby plan. S-ADVERSARIAL covers the remaining inputs.
+
+### D-013 Platform matrix and waivers
+- CI: Playwright projects `chromium`, `firefox`, `webkit` (desktop viewport 1280×800) and `mobile-chromium` (`devices['Pixel 7']`), `mobile-webkit` (`devices['iPhone 15']`), all on `ubuntu-24.04`.
+- Waived: real Safari (macOS, iOS) and real Android Chrome. Playwright's WebKit is not Safari (knowledge K-20261009T160116Z); there is no hosted runner for iOS Safari. Accepted as risk R-001 (Medium).
+- Waived: Windows and macOS runners; the deliverable is browser-only, and engine coverage on Linux is what matters.
+- Locally (sandbox), only Chrome via `channel: 'chrome'` can run (C-011); Firefox and WebKit results come from CI only.
+
+### D-014 Performance measurement
+- Node: T-011 times `computeAll` on the default inputs and on the equal-diameter case (D_m = D_b = 200, t = 10, θ = 60°); best of 20 runs of each ≤ 20 ms. This replaces the '4096 samples' wording of A-022: the real workload is the adaptive sampling of D-002, not a fixed count on `ubuntu-24.04` (CI `unit` job); the sandbox figure is 8.1 ms (C-009). Miss rule: optimise; a relaxation is a human decision at gate G-002.
+- Browser: T-021 changes the angle field 10 times in Chromium (`ubuntu-24.04`, CI `e2e` chromium project) and asserts the median of `body[data-render-ms]` ≤ 100. The metric is set by the code path the test drives (D-009). Miss rule: optimise; relaxation only at G-002.
+
+### D-015 Planning artefacts that travel to `main`
+Travel: `HANDOFF.md`, `plan/`, `tests/`, `scripts/check_knowledge_schema.py`, `EXECUTION_LOG.md`, `DEVIATIONS.md`, `reviews/`. Stay on the generation and implementation branches: `research/`, `premortem/`, `.checkpoints/`, `lessons/`, `knowledge/`, `RETROSPECTIVE.md`. S-INTEGRATE removes the staying paths from the pull-request branch with `git rm -r --cached` in a final commit on a branch `pr-<run_id>` cut from `impl-<run_id>`, so `impl-<run_id>` keeps everything.
+
+### D-016 WebGL in tests
+- T-020 asserts a WebGL canvas (`#view3d[data-state="ready"] canvas`) in the `chromium` project only (C-010). In `firefox` and `webkit`, T-020 accepts `data-state` of `ready` or `unavailable` (C-021 unresolved); T-023 forces `no3d=1` in every project and asserts the fallback text and that both patterns are drawn.
+
+### D-017 Bundle budgets
+`scripts/check-build.mjs` (frozen) asserts: `dist/index.html` exists; every `src`/`href` asset URL in it starts with `/joining-pipes/`; exactly one `.js` file in `dist/assets` imports nothing from three (the entry) and is ≤ 60 000 bytes; the three.js code is in a separate chunk ≤ 800 000 bytes; no file in `dist/assets` exceeds 800 000 bytes. Exit status 0 only if all hold.
+
+### D-018 Licensing
+Repository licence Apache-2.0 (`LICENSE`, full text from https://www.apache.org/licenses/LICENSE-2.0.txt). `THIRD_PARTY_NOTICES.md` lists three.js (MIT, copyright notice from `node_modules/three/LICENSE`). The research note is the owner's own document, added at the owner's request.
+
+### D-019 Pull request creation
+S-INTEGRATE opens the pull request with `gh api -X POST repos/qualitycoding/joining-pipes/pulls -f title=... -f head=pr-<run_id> -f base=main -f body=@-`. If the call is refused (HTTP 403 from the proxy), the implementer writes the compare URL `https://github.com/qualitycoding/joining-pipes/compare/main...pr-<run_id>?expand=1` into `EXECUTION_LOG.md` and halts at gate `G-PR`; the owner opens the pull request from that URL. Pull-request check results are read from `repos/<o>/<r>/commits/<sha>/check-runs`.
+
+### D-020 Release and Pages enablement
+The owner merges (route `pull-request`, A-016). Before merging, the owner sets Settings → Pages → Build and deployment → Source to "GitHub Actions" (C-015). Gate `G-002` holds the implementer until the owner reports the merge; the implementer then checks the `pages.yml` run for the merge commit through `actions/runs?head_sha=<sha>` and records its conclusion (the sandbox cannot load `*.github.io`, knowledge K-20261004T162305Z; the `smoke` job does that from the runner).
+
+### D-022 Operational test categories for a static site
+Startup is T-020; configuration errors (wrong base path, missing assets) are T-030; resource exhaustion is bounded by the `too-large` rule (T-007) and the adaptive depth cap (D-002); graceful shutdown and resume do not apply (no server, no state beyond the URL). Monitoring and alerting: none beyond the `smoke` job and GitHub's workflow-failure e-mail to the owner; recorded in `plan/OPERATIONS.md`.
+
+### D-023 On-screen display of the patterns
+On the page each pattern SVG is scaled to its panel by CSS (`width: 100%; height: auto`), so the on-screen size is not true scale; the downloaded file keeps the mm `width` and `height` and is the printable output. T-026 measures the downloaded file, not the on-page preview.
+
+### D-024 Workflow files
+The two workflows are written at planning time as `plan/templates/ci.yml` and `plan/templates/pages.yml` (not under `.github/workflows/`, so that they do not run on the generation branch against stubs); S-CI copies them unchanged into `.github/workflows/`.
+
+### D-025 Tiled A4 printing (mitigation for C-024)
+- Reason: a branch template is `2π r_o + 40` mm wide (354 mm for the default 100 mm branch), wider than A4, and Chrome and Firefox silently shrink an over-wide print job (C-024), which would give a wrong-size template with no warning. Adopted during research as a mitigation of the true-scale requirement A-008; it adds no new geometry.
+- Interface (in `src/patterns.js`):
+  ```js
+  export function tilePages(result, kind, { pageW = 180, pageH = 257, overlap = 10 } = {})
+  // kind: 'template' | 'hole'. Returns [{ row, col, rows, cols, svg }], row-major order.
+  ```
+- Each tile is a standalone SVG `width="{pageW}mm" height="{pageH}mm" viewBox="0 0 {pageW} {pageH}"` (written with `toFixed(3)`). Its top `pageH − 25` mm hold a nested `<svg x="0" y="0" width="{pageW}" height="{pageH − 25}" viewBox="{x0} {y0} {pageW} {pageH − 25}">` whose content is the same drawing body as the full sheet (paths in full-sheet coordinates), so the viewport clips it; a thin rectangle `data-role="tile-frame"` outlines that window. The bottom 25 mm hold a `<line data-role="scale-bar">` 100 mm long and the text `{Template|Hole} sheet {row+1}/{rows} × {col+1}/{cols}, overlap {overlap} mm — print at 100 %` plus `100 mm scale check`.
+- Windows: `x0 = col · (pageW − overlap)`, `y0 = row · (pageH − 25 − overlap)`; `cols = max(1, ceil((W − overlap)/(pageW − overlap)))`, `rows = max(1, ceil((H − overlap)/(pageH − 25 − overlap)))`, where W and H are the full sheet's width and height from D-006.
+- Page: a button `#print-tiles` ('Print on A4 pages') fills `#print-area` with one `<div class="sheet">` per tile (template tiles, then hole tiles) and calls `window.print()`. CSS: `@page { size: A4 portrait; margin: 10mm; }`; under `@media print` every body child except `#print-area` is `display: none` and `.sheet` has `break-after: page`; under `@media screen` `#print-area` is `display: none`. A 180 × 257 mm tile fits the 190 × 277 mm printable area, so nothing overflows.
+- The page help text says: print at 100 % ('Actual size'), with any 'Fit to page' option off, then measure the 100 mm scale bar on each sheet before cutting; Safari is known to print millimetres about 7 % large (C-013).
+
+### D-021 Out-of-scope requests during implementation
+Anything in A-012 is not built even if it looks easy; it is listed in `RETROSPECTIVE.md` as future work.
+
+## Decision rules (if → then)
+
+- **npm install fails for a pinned version** → retry twice with 30 s pauses; if it still fails, halt with `BLOCKED.md` (never change a pin without a `DEVIATIONS.md` entry and, for a major-version change, a halt).
+- **A frozen unit test fails after implementation and the code matches the formula in this file** → re-run the matching spike (`research/spikes/s01_symbolic.py`, `s02_worked_example.mjs`); if the spike passes and the test fails, write `TEST_CHALLENGE.md`; never edit the test.
+- **A Playwright test fails only in `firefox` or `webkit`** → read the check-run annotations; if the cause is an app defect, fix it; if it is an engine limitation outside the app (for example no WebGL), record it in `DEVIATIONS.md` with the annotation text and write `TEST_CHALLENGE.md`; do not weaken the test.
+- **T-011 or T-021 misses its budget** → profile and optimise (reduce adaptive depth only if T-006 still passes); if still missing after two attempts, halt at G-002 with the numbers.
+- **`npm audit --audit-level=high` reports a finding** → update the affected package within the same major version if a fix exists (log in `DEVIATIONS.md`); otherwise halt with `BLOCKED.md`.
+- **The pages `build` dry run fails on the pull request** → fix before S-INTEGRATE completes; never merge or ask for a merge with it red.
+- **The post-merge `pages.yml` run fails** → report at G-002 round 2 with the failing job and annotations; rollback is reverting the merge commit through a new pull request (plan/OPERATIONS.md).
+- **Default rule** → Choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — **unless** it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.

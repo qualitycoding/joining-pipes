@@ -1,13 +1,13 @@
 # Resume note
 
-**Where things stand.** Phase 0 of planning protocol core v4.0 for a GitHub Pages app that draws two intersecting circular pipes and the unrolled (flat-sheet) intersection templates. The environment diagnostic (0.1), tier map (0.2) and store-access check (0.3.7) are complete and recorded in `state.json`. The research note is on `main` at `docs/research/Pipe_Intersection_Geometry_Equations.pdf` (commit d4cc465). The intake batch (0.3.6) has been sent to the owner in chat.
+**Where things stand.** Planning protocol core v4.0, `light` rigour, profile `software`. Intake answered ("Take the defaults"); `plan/ASSUMPTIONS.md` holds A-001 to A-026 (A-008 amended by D-025). Research round 1 ran R0 to R6: claims C-001 to C-024 in `research/claims.json`, spikes S01 to S13 in `research/spikes/`, the R5 adversarial report in `research/rounds/round-1-r5-adversarial.md`. Interfaces and decisions D-001 to D-025 are in `plan/DECISIONS.md`; stubs in `src/`; frozen tests in `tests/` and `scripts/check-build.mjs`, red-verified (S08, S13), shown passable against a throwaway prototype (S09 to S12), and frozen in `tests/FROZEN_MANIFEST.sha256`.
 
-**Next action.** Record the owner's answers (or the proposed defaults for unanswered items) as `A-###` in `plan/ASSUMPTIONS.md`, write `plan/PROFILE.md`, read every module whose condition is then met (at least `protocols/modules/software-ci.md` and `protocols/modules/ephemeral.md`), and start Phase 1 research with R0.
+**Next action.** Write `research/rounds/round-1.md` (Sources checked), `research/SOURCES.md`, `research/PRIOR_KNOWLEDGE.md`, knowledge items for every claim, the R7 source register, `plan/ENVIRONMENT.md`, `plan/TRACEABILITY.md`; then Phase 3 (PLAN, GATES, HANDOFF, OPERATIONS, TEMPLATES, schema script) and the cold read.
 
-**Open questions.** The intake batch items, as sent in chat (see the planner's message of 2026-12-04).
+**Open questions.** None blocking. WebGL in headless Firefox/WebKit on ubuntu-24.04 (C-021) is resolved by design (D-016) and logged by the first CI run.
 
-**Candidate decisions.** Profiles `software` only; rigour `light` proposed; integration route `pull-request`; stack Vite + vanilla JS + three.js, Vitest and Playwright; deploy with a GitHub Actions Pages workflow.
+**Candidate decisions.** None open.
 
-**Do not redo.** The research PDF commit on `main`; the store clones (Lessons @ state.json lesson_store.commit_read, knowledge @ knowledge_store.commit_read).
+**Do not redo.** The spikes and the prototype runs (outputs committed); the freeze (re-freeze only through 2E.4); the R5 report.
 
-**Human answers still to apply.** All intake answers.
+**Human answers still to apply.** None.

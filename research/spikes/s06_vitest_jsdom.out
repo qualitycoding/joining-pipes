@@ -1,0 +1,8 @@
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:03:22
+   Duration  871ms (tests 50%, environment 43%, transform 5%, import 1%)
+

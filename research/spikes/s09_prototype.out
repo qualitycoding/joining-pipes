@@ -1,0 +1,46 @@
+
+ RUN  v5.1.2 /tmp/proto
+
+ ✓ tests/unit/patterns.test.js (8 tests) 399ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+stderr | tests/unit/app.test.js > T-012 page glue > 3D panel falls back without WebGL and patterns stay
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+stderr | tests/unit/app.test.js > T-012 page glue > download buttons create an SVG blob and revoke its URL
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+
+ ✓ tests/unit/app.test.js (8 tests) 275ms
+ ✓ tests/unit/geometry.test.js (33 tests) 170ms
+ ✓ tests/unit/tiles.test.js (5 tests) 400ms
+stdout | tests/unit/perf.test.js > T-011 computeAll default: best of 20 runs <= 20 ms
+T-011 default: best 1.69 ms
+
+stdout | tests/unit/perf.test.js > T-011 computeAll equalDiameters: best of 20 runs <= 20 ms
+T-011 equalDiameters: best 1.61 ms
+
+ ✓ tests/unit/perf.test.js (2 tests) 177ms
+ ✓ tests/unit/validate.test.js (56 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  112 passed (112)
+   Start at  17:18:33
+   Duration  3.13s (tests 56%, environment 38%, transform 2%, import 2%, worker 1%)
+
+    Isolate  6 workers spawned · ~248ms startup each (spawn + environment, per file)
+             at least ~1.24s faster with isolate: false — reuses workers across files instead of one per file
+

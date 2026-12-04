@@ -1,0 +1,32 @@
+
+ RUN  v5.1.2 /tmp/proto
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+stderr | tests/unit/app.test.js > T-012 page glue > 3D panel falls back without WebGL and patterns stay
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+stderr | tests/unit/app.test.js > T-012 page glue > download buttons create an SVG blob and revoke its URL
+THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+
+ ✓ tests/unit/app.test.js (8 tests) 306ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:14:39
+   Duration  830ms (environment 47%, tests 42%, transform 8%, import 2%)
+

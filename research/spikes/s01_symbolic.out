@@ -1,0 +1,10 @@
+PASS C-001 P(phi, L(phi)) lies on X^2+Y^2=R^2: residual simplifies to 0
+PASS C-001 X(phi) equals the near-side root sqrt(R^2-(e+r sin phi)^2): residual simplifies to 0
+PASS C-002 Z(phi) closed form: residual simplifies to 0
+PASS C-003 explicit Z_h(s_h) branch sign +1: max numeric error 5.761e-14 over 200 random points
+PASS C-003 explicit Z_h(s_h) branch sign -1: max numeric error 5.761e-14 over 200 random points
+PASS C-004 d2L/dr2 closed form (concavity in r): residual simplifies to 0
+PASS C-005 left slope = -tan(theta/2): residual simplifies to 0
+PASS C-005 right slope = +cot(theta/2): residual simplifies to 0
+PASS C-005 product of slopes = -1: residual simplifies to 0
+ALL PASS

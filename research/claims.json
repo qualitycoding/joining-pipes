@@ -1,0 +1,772 @@
+[
+ {
+  "id": "C-001",
+  "claim": "For branch radius r, main radius R, angle theta and offset e, L(phi)=(sqrt(R^2-(e+r sin phi)^2)-r cos phi cos theta)/sin theta places the branch surface point P(phi,L) on the main cylinder X^2+Y^2=R^2 on the near side (X>=0).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "pp. 1-2, master coping equation",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s01_symbolic.out",
+    "doi": "",
+    "title": "Planning spike s01_symbolic.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-002",
+   "T-001",
+   "T-004"
+  ]
+ },
+ {
+  "id": "C-002",
+  "claim": "The 3D intersection curve is C(phi)=(sqrt(R^2-(e+r sin phi)^2), e+r sin phi, (sqrt(R^2-(e+r sin phi)^2) cos theta - r cos phi)/sin theta).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "p. 2, C(phi)",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s01_symbolic.out",
+    "doi": "",
+    "title": "Planning spike s01_symbolic.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-007",
+   "T-004"
+  ]
+ },
+ {
+  "id": "C-003",
+  "claim": "The hole unrolled on a main-pipe cylinder of radius R is s_h=R asin((e+r sin phi)/R), Z_h=(sqrt(R^2-(e+r sin phi)^2) cos theta - r cos phi)/sin theta; equivalently Z_h(s_h)=(R cos(s_h/R) cos theta +- sqrt(r^2-(R sin(s_h/R)-e)^2))/sin theta, so each s_h has one axial interval.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "p. 2, header cutout",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s01_symbolic.out",
+    "doi": "",
+    "title": "Planning spike s01_symbolic.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-002",
+   "D-007",
+   "T-002"
+  ]
+ },
+ {
+  "id": "C-004",
+  "claim": "L(r,phi) is concave in r (d2L/dr2=-R^2 sin^2 phi/(sin theta (R^2-(e+r sin phi)^2)^(3/2)) <= 0), so its maximum over [r_i,r_o] is found exactly by ternary search and equals the radial-cut non-interference envelope.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "p. 6, radial-cut interference",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s01_symbolic.out",
+    "doi": "",
+    "title": "Planning spike s01_symbolic.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s02_worked_example.out",
+    "doi": "",
+    "title": "Planning spike s02_worked_example.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-003",
+   "T-003"
+  ]
+ },
+ {
+  "id": "C-005",
+  "claim": "For r=R, e=0 the coping template has a right-angle corner at phi=90 and 270 degrees (one-sided slopes -tan(theta/2) and +cot(theta/2)), so those azimuths must be explicit vertices.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "pp. 3-4, equal-diameter corners",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s01_symbolic.out",
+    "doi": "",
+    "title": "Planning spike s01_symbolic.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-002",
+   "T-005"
+  ]
+ },
+ {
+  "id": "C-006",
+  "claim": "IEEE-754 double arithmetic in JavaScript reproduces every L_OD, L_ID, s_b and set-in hole (s_h, Z_h) value of the note's worked-example table (R_o=100, r_o=50, r_i=42, 45 deg, e=0 and 25) to its printed 0.01 precision.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "p. 8, worked-example table",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s02_worked_example.out",
+    "doi": "",
+    "title": "Planning spike s02_worked_example.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "T-001",
+   "T-002"
+  ]
+ },
+ {
+  "id": "C-007",
+  "claim": "The mid-wall maxima quoted under the table (152.75 at e=0, phi=120; 148.21 at e=25, phi=135) and the heavy-wall r*=54.16 (protrusion 0.23 mm) are reproduced by ternary search; the note's r*(phi) formula agrees with the numerical maximiser.",
+  "kind": "numerical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "pp. 6 and 8",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s02_worked_example.out",
+    "doi": "",
+    "title": "Planning spike s02_worked_example.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-003",
+   "T-003"
+  ]
+ },
+ {
+  "id": "C-008",
+  "claim": "Every phi has a real near-side root iff |e|+r <= R (full penetration, or single internal tangency at equality).",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Geometric Equations for Zero-Gap Circular Pipe Intersections (owner's research note)",
+    "version": "sha256 e1362a61",
+    "locator": "pp. 2-3, regimes table",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s06_vitest_jsdom.out",
+    "doi": "",
+    "title": "Planning spike s06_vitest_jsdom.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-008",
+   "T-007"
+  ]
+ },
+ {
+  "id": "C-009",
+  "claim": "Computing 4096 samples of the OD, ID and envelope curves plus the hole takes 8.1 ms (best of 20) in Node v22.23.5 in the planning sandbox.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s02_worked_example.out",
+    "doi": "",
+    "title": "Planning spike s02_worked_example.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "T-011",
+   "D-014"
+  ]
+ },
+ {
+  "id": "C-010",
+  "claim": "A Vite 8.4.1 production build importing three 0.187.0 (WebGLRenderer, BufferGeometry, Line, OrbitControls from three/addons) loads and renders with WebGL in headless Chrome; a static import puts about 551 kB of minified JavaScript in one chunk.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s04_bundle.out",
+    "doi": "",
+    "title": "Planning spike s04_bundle.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-001",
+   "D-017",
+   "T-030"
+  ]
+ },
+ {
+  "id": "C-011",
+  "claim": "In the planning sandbox Playwright 1.65.2 runs tests with the system Chrome (channel 'chrome'); Firefox and WebKit browser downloads fail, so those engines can be exercised only in CI.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s04_bundle.out",
+    "doi": "",
+    "title": "Planning spike s04_bundle.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s03_pins.out",
+    "doi": "",
+    "title": "Planning spike s03_pins.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-013",
+   "D-016"
+  ]
+ },
+ {
+  "id": "C-012",
+  "claim": "An SVG element with width='100mm' renders 100*96/25.4=377.95 CSS px wide (Chrome measured 377.94); CSS fixes 1in=96px=25.4mm.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s04_bundle.out",
+    "doi": "",
+    "title": "Planning spike s04_bundle.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://www.w3.org/Style/Examples/007/units.html",
+    "doi": "",
+    "title": "CSS tips: em, px, pt, cm, in (W3C)",
+    "version": "",
+    "locator": "relation between absolute units",
+    "accessed": "2026-12-04",
+    "tier": 2
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-006",
+   "T-026"
+  ]
+ },
+ {
+  "id": "C-013",
+  "claim": "CSS recommends (should, not must) that absolute units be physical in print; Chrome prints an inline or standalone mm-sized SVG at true size when it fits the page; Safari/WebKit prints mm about 7 % large and has open bugs 164201 and 249886, so true scale cannot be assumed in every browser.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://www.w3.org/Style/Examples/007/units.html",
+    "doi": "",
+    "title": "CSS tips: em, px, pt, cm, in (W3C)",
+    "version": "",
+    "locator": "px in printed output",
+    "accessed": "2026-12-04",
+    "tier": 2
+   },
+   {
+    "url": "https://bugs.webkit.org/show_bug.cgi?id=249886",
+    "doi": "",
+    "title": "WebKit Bugzilla 249886: Images are scaled for printing",
+    "version": "",
+    "locator": "report body",
+    "accessed": "2026-12-04",
+    "tier": 2
+   },
+   {
+    "url": "https://www.w3.org/TR/css-values-4/#absolute-lengths",
+    "doi": "",
+    "title": "CSS Values and Units Level 4",
+    "version": "",
+    "locator": "\u00a7 absolute lengths",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://bugs.webkit.org/show_bug.cgi?id=164201",
+    "doi": "",
+    "title": "WebKit Bugzilla 164201: CSS millimeters don't correspond to printed millimeters",
+    "version": "",
+    "locator": "report body",
+    "accessed": "2026-12-04",
+    "tier": 2
+   },
+   {
+    "url": "research/rounds/round-1-r5-adversarial.md",
+    "doi": "",
+    "title": "R5 local print experiments (Chrome page.pdf)",
+    "version": "",
+    "locator": "C-013 evidence items 4-5",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-006"
+  ]
+ },
+ {
+  "id": "C-014",
+  "claim": "actions/deploy-pages v5.0.1 needs job permissions pages: write and id-token: write and the github-pages environment; it consumes the artifact named github-pages.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://github.com/actions/deploy-pages/blob/v5.0.1/README.md",
+    "doi": "",
+    "title": "actions/deploy-pages README",
+    "version": "v5.0.1",
+    "locator": "usage and permissions",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages",
+    "doi": "",
+    "title": "GitHub Docs: Using custom workflows with GitHub Pages",
+    "version": "",
+    "locator": "deploy-pages requirements",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-011"
+  ]
+ },
+ {
+  "id": "C-015",
+  "claim": "configure-pages v6.0.0 can enable Pages only with a token other than GITHUB_TOKEN, and the session proxy refuses the Pages API, so the owner must set the Pages source to 'GitHub Actions' in the repository settings.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://github.com/actions/configure-pages/blob/v6.0.0/action.yml",
+    "doi": "",
+    "title": "actions/configure-pages action.yml",
+    "version": "v6.0.0",
+    "locator": "input enablement",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s05_api_reach.out",
+    "doi": "",
+    "title": "Planning spike s05_api_reach.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-020",
+   "G-002"
+  ]
+ },
+ {
+  "id": "C-016",
+  "claim": "actions/upload-pages-artifact v5.0.0 uploads '_site/' by default, so the workflow must pass path: dist.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://github.com/actions/upload-pages-artifact/blob/v5.0.0/action.yml",
+    "doi": "",
+    "title": "actions/upload-pages-artifact action.yml",
+    "version": "v5.0.0",
+    "locator": "input path",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-011"
+  ]
+ },
+ {
+  "id": "C-017",
+  "claim": "These action tags exist as lightweight tags: checkout v7.0.1 3d3c42e5, setup-node v7.2.0 8fccf151, upload-pages-artifact v5.0.0 fc324d35, deploy-pages v5.0.1 368f8252, configure-pages v6.0.0 45bfe019, upload-artifact v7.0.2 cf430e03; all run on node24.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s03_pins.out",
+    "doi": "",
+    "title": "Planning spike s03_pins.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-011"
+  ]
+ },
+ {
+  "id": "C-018",
+  "claim": "npm has vite 8.4.1 (node ^20.19 or >=22.12), vitest 5.1.2 (node ^22.12, peer vite ^6.4/^7/^8), @playwright/test 1.65.2, three 0.187.0 (MIT), jsdom 31.0.1 (node ^22.22.2), @vitest/coverage-v8 5.1.2; Node v22.23.5 satisfies all.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://registry.npmjs.org/",
+    "doi": "",
+    "title": "npm registry metadata (npm view)",
+    "version": "",
+    "locator": "version, license, engines, peerDependencies",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s03_pins.out",
+    "doi": "",
+    "title": "Planning spike s03_pins.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-001"
+  ]
+ },
+ {
+  "id": "C-019",
+  "claim": "From the session, GitHub REST GET of actions/runs, commit check-runs and commit status works; Pages, Actions settings and environments paths are refused (HTTP 403); job logs are served from a host the sandbox cannot reach (knowledge K-20261009T160120Z).",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s05_api_reach.out",
+    "doi": "",
+    "title": "Planning spike s05_api_reach.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-011",
+   "D-019"
+  ]
+ },
+ {
+  "id": "C-020",
+  "claim": "ubuntu-24.04 is a current GA x64 GitHub-hosted runner label (ubuntu-latest maps to it); ubuntu-26.04 is in preview.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://github.com/actions/runner-images",
+    "doi": "",
+    "title": "actions/runner-images README",
+    "version": "",
+    "locator": "available images table",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-013"
+  ]
+ },
+ {
+  "id": "C-021",
+  "claim": "Playwright's own v1.65.2 suite expects a WebGL context in Chromium, Firefox and WebKit on headless Ubuntu 24 (on large custom runners under xvfb); on the standard ubuntu-24.04 image without xvfb this is likely but not shown, so only the 3D view may depend on WebGL and the first CI run records WebGL availability per project.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://raw.githubusercontent.com/microsoft/playwright/v1.65.2/tests/library/capabilities.spec.ts",
+    "doi": "",
+    "title": "Playwright capabilities tests",
+    "version": "",
+    "locator": "CA-008 should support webgl",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://raw.githubusercontent.com/microsoft/playwright/v1.65.2/.github/workflows/tests_primary.yml",
+    "doi": "",
+    "title": "Playwright CI workflow",
+    "version": "",
+    "locator": "job test_linux",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "single-source",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-016",
+   "T-023"
+  ]
+ },
+ {
+  "id": "C-022",
+  "claim": "Vitest 5.1.2 with jsdom 31.0.1 provides a DOM with the SVG namespace; canvas.getContext returns null there (no WebGL).",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/spikes/s06_vitest_jsdom.out",
+    "doi": "",
+    "title": "Planning spike s06_vitest_jsdom.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "T-012"
+  ]
+ },
+ {
+  "id": "C-023",
+  "claim": "The session proxy lets POST repos/<o>/<r>/pulls through (GitHub answered 422 to an empty body, so no pull request was created); a valid creation is untested; gh pr subcommands use GraphQL, which the proxy refuses, so gh api REST must be used.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/rounds/round-1-r5-adversarial.md",
+    "doi": "",
+    "title": "R5 probe of POST /pulls",
+    "version": "",
+    "locator": "C-023 evidence 1",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://code.claude.com/docs/en/cloud-environments.md",
+    "doi": "",
+    "title": "Claude Code docs: cloud environments",
+    "version": "",
+    "locator": "GitHub proxy section",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-019"
+  ]
+ },
+ {
+  "id": "C-024",
+  "claim": "Chrome and Firefox (Fit to page width on by default) shrink the whole print job when any content is wider than the printable page width; a 250 mm SVG printed on A4 came out at 84.1 % in Chrome with no warning. Templates wider than the paper must be tiled, and nothing in the print layout may overflow.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "research/rounds/round-1-r5-adversarial.md",
+    "doi": "",
+    "title": "R5 local experiment, Chrome page.pdf 250 mm SVG on A4",
+    "version": "",
+    "locator": "C-013 evidence 6",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://github.com/mozilla-firefox/firefox",
+    "doi": "",
+    "title": "Firefox source: nsPrintSettingsImpl.h mShrinkToFit, nsPageContentFrame.cpp",
+    "version": "",
+    "locator": "commit 4158417d",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/page/print_context.cc",
+    "doi": "",
+    "title": "Blink print_context.cc",
+    "version": "",
+    "locator": "printing maximum shrink factor",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-025",
+   "T-014",
+   "T-027"
+  ]
+ }
+]
