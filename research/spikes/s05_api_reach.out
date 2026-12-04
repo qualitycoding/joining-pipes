@@ -1,5 +1,0 @@
-actions/runs?per_page=1 -> total_count,workflow_runs
-commits/d4cc465f86115f9f28f66ac415c5dc54293b4450/check-runs -> check_runs,total_count
-commits/d4cc465f86115f9f28f66ac415c5dc54293b4450/status -> commit_url,repository,sha,state,statuses,total_count,url
-pulls?state=all&per_page=1 -> array len 0
-environments -> {"message":"Access to this GitHub API path is not permitted through this proxy.","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}gh: Access to this GitHub API path is not permitted through this proxy. (HTTP 403)

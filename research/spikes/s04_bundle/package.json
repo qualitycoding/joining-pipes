@@ -1,2 +1,0 @@
-{ "name": "s04-bundle", "private": true, "type": "module",
-  "devDependencies": { "vite": "8.4.1", "three": "0.187.0", "@playwright/test": "1.65.2" } }

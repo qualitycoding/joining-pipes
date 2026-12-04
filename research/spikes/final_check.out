@@ -1,7 +1,0 @@
-manifest: 11 files OK
-defined: S 14, D 29, G 5, T 34, A 26, SC 9, R 30, C 27
-steps: S-000 S-001 S-002 S-003 S-004 S-005 S-006 S-CI S-REVIEW S-ADVERSARIAL S-INTEGRATE S-RELEASE S-RETRO S-KNOW
-lessons loaded in R0: 91
-register rows 56: 9 corroborating, 10 not relevant, 1 rejected, 5 unreachable, 31 used; licence not read or none stated 26
-unit tests collected: 128
-0 problem(s)

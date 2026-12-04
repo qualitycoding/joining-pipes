@@ -1,3 +1,5 @@
+Planning records (research/, premortem/, .checkpoints/, lessons/, knowledge/) are on branches gen-20261204T153623Z-pipe-intersection-pages-app and impl-gen-20261204T153623Z-pipe-intersection-pages-app.
+
 # HANDOFF — joining-pipes implementation
 
 You are the implementing agent. This file and the files it names are your only instructions; no conversation history is needed. Pause only at the human gates in `plan/GATES.md`.
