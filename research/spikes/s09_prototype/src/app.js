@@ -14,6 +14,7 @@ export function startApp(doc, win) {
   let last = null;
   let scene = null;
   let sceneLoading = null;
+  let gen = 0;
   const view = $('view3d');
 
   const unavailable = () => { scene = null; view.replaceChildren(doc.createTextNode(FALLBACK)); view.dataset.state = 'unavailable'; };
@@ -21,8 +22,9 @@ export function startApp(doc, win) {
     if (no3d) { unavailable(); return; }
     if (scene) { scene.update(res); return; }
     if (sceneLoading) return;
+    const myGen = gen;
     sceneLoading = import('./scene3d.js').then((m) => {
-      if (!last) return;
+      if (!last || myGen !== gen) { if (last) update3d(last); return; }
       view.replaceChildren();
       try { scene = m.mountScene(view, last); view.dataset.state = 'ready'; } catch { unavailable(); }
     }).catch(unavailable).finally(() => { sceneLoading = null; });
@@ -32,6 +34,7 @@ export function startApp(doc, win) {
     const t0 = win.performance.now();
     const raw = {};
     for (const k of KEYS) raw[k] = $(k) ? $(k).value : DEFAULTS[k];
+    gen += 1;
     const res = validate(raw);
     const errors = $('errors');
     for (const k of KEYS) $(k)?.removeAttribute('aria-invalid');
@@ -42,10 +45,12 @@ export function startApp(doc, win) {
       view.replaceChildren(); delete view.dataset.state;
       errors.replaceChildren(...res.errors.map((e) => { const li = doc.createElement('li'); li.textContent = e.message; return li; }));
       errors.hidden = false;
+      for (const id of ['download-template', 'download-hole', 'print-tiles']) if ($(id)) $(id).disabled = true;
       for (const e of res.errors) $(e.field)?.setAttribute('aria-invalid', 'true');
       return;
     }
     errors.replaceChildren(); errors.hidden = true;
+    for (const id of ['download-template', 'download-hole', 'print-tiles']) if ($(id)) $(id).disabled = false;
     last = computeAll(res.params);
     $('template').innerHTML = templateSvg(last);
     $('hole').innerHTML = holeSvg(last);
@@ -65,8 +70,8 @@ export function startApp(doc, win) {
     const href = win.URL.createObjectURL(blob);
     const a = doc.createElement('a');
     a.href = href; a.download = name;
-    a.click();
-    win.URL.revokeObjectURL(href);
+    doc.body.append(a); a.click(); a.remove();
+    win.setTimeout(() => win.URL.revokeObjectURL(href), 1000);
   };
   for (const k of KEYS) { $(k)?.addEventListener('input', redraw); $(k)?.addEventListener('change', redraw); }
   $('download-template').addEventListener('click', save('branch-template.svg', templateSvg));
@@ -75,7 +80,9 @@ export function startApp(doc, win) {
     if (!last) return;
     const area = $('print-area');
     area.replaceChildren();
-    for (const kind of ['template', 'hole']) for (const t of tilePages(last, kind)) {
+    const all = [...tilePages(last, 'template'), ...tilePages(last, 'hole')];
+    if (all.length > 60) return;
+    for (const t of all) {
       const div = doc.createElement('div'); div.className = 'sheet'; div.innerHTML = t.svg; area.append(div);
     }
     win.print();

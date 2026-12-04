@@ -11,7 +11,7 @@
 | SC-4 3D and fallback | T-020 (WebGL in Chromium), T-023 (forced fallback, all projects), T-012 (fallback in jsdom) | S-004, S-005 | `unit`, `e2e` |
 | SC-5 SVG format and true scale | T-009, T-024, T-026 | S-003, S-004 | `unit`, `e2e` |
 | SC-5 A4 tiles | T-014, T-027 | S-003, S-004 | `unit`, `e2e` |
-| SC-6 performance (A-022) | T-011 (Node, 20 ms), T-021 (Chromium, 100 ms) | S-001, S-004 | `unit`, `e2e (chromium)`; misses handled by D-014 and G-002 |
+| SC-6 performance (A-022) | T-011 (Node, 20 ms), T-021 (Chromium, 100 ms) | S-001, S-004 | `unit`, `e2e (chromium)`; misses handled by D-014 and G-BUDGET |
 | SC-7 base path and bundle | T-030 (`scripts/check-build.mjs`), T-020 (served under `/joining-pipes/`) | S-005 | `ci.yml` `build`, `pages.yml` `build` |
 | SC-7 deployment | T-032 (`pages.yml` `smoke`) | S-RELEASE | G-002 |
 | SC-8 phone layout | T-025 (mobile-chromium, mobile-webkit, and desktop) | S-004 | `e2e` |

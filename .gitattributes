@@ -5,3 +5,4 @@ scripts/** text eol=lf
 *.json text eol=lf
 *.md text eol=lf
 *.pdf binary
+LICENSE text eol=lf

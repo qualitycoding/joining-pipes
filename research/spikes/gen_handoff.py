@@ -59,7 +59,7 @@ Build and release a static GitHub Pages app (`qualitycoding/joining-pipes`) that
 Run the commands under "Setup commands" in `plan/ENVIRONMENT.md`. In the sandbox only the system Chrome runs Playwright (`PW_LOCAL_CHROME=1`); Firefox and WebKit results come from CI.
 
 ## Frozen suite
-- Unit: `npx vitest run` (6 files, 112 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
+- Unit: `npx vitest run` (6 files, 115 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
 - Verify the freeze manifest: `sha256sum -c tests/FROZEN_MANIFEST.sha256` (10 files, all must print `OK`).
 - **Immutability Rule:** you cannot modify, skip, mark as expected-failure, or weaken frozen tests or any file in the manifest. If you find one invalid, halt and write `TEST_CHALLENGE.md` (item ID, evidence, proposed fix); the planning agent runs an amendment.
 
@@ -75,7 +75,7 @@ G-PR (conditional), G-BUDGET (conditional), G-002 (Pages enablement, merge, rele
 - `EXECUTION_LOG.md`: one line per step attempt: UTC time, step ID, attempt number, outcome (`pass`, `fail`, `blocked`), commit hash, short note.
 
 ## Resuming (ephemeral environment)
-At the start of every turn: `git -C <repo> rev-parse HEAD` (re-clone from the remote if it fails); read `.checkpoints/RESUME.md`: every implementer checkpoint writes a first line `Last commit: <hash>`; if that line is missing (the note is still the planner's) start at S-000, and if it names an older commit than `git log -1`, rebuild the note from the log; read every `GATE-*.md` first (`OPEN` means halted); re-run `npm ci` if `node_modules` is missing.
+At the start of every turn: `git -C <repo> rev-parse HEAD` (re-clone from the remote if it fails); read `.checkpoints/RESUME.md`: every implementer checkpoint writes a first line `Last commit: <hash of the commit before the checkpoint commit>`; if that line is missing (the note is still the planner's) start at S-000; if it differs from `git rev-parse HEAD~1`, commits were made after the last checkpoint, so rebuild the note from `git log`; read every `GATE-*.md` first (`OPEN` means halted); re-run `npm ci` if `node_modules` is missing.
 
 ## Global Rule 4: severity rubric (verbatim)
 {R[4]}
@@ -107,7 +107,7 @@ At the start of every turn: `git -C <repo> rev-parse HEAD` (re-clone from the re
 {R[16]}
 
 ## Adding or amending a frozen test (the 'Phase 2 machinery')
-Used when a review, the adversarial step or an amendment calls for a new or changed test. Procedure: (1) record the reason as a new `D-###` in `plan/DECISIONS.md`; (2) write the test with the `FROZEN — DO NOT MODIFY` header and a new `T-###`, add it to `plan/TRACEABILITY.md`; (3) red-verify it: run it against the code as it was before the fix (`git stash` the fix or check out the previous commit in a worktree) and confirm it fails with an assertion, not a syntax or import error; (4) apply the fix and confirm it passes; (5) regenerate the manifest with the command in `plan/ENVIRONMENT.md` ("Re-freeze") and commit test, manifest and fix together; (6) update the test counts quoted in `plan/PLAN.md` Done-when clauses and in this file, and the manifest file count, in the same commit. Existing frozen tests are never weakened by this procedure. The protocol text behind it:
+Used when a review, the adversarial step or an amendment calls for a new or changed test. Procedure: (1) record the reason as a new `D-###` in `plan/DECISIONS.md`; (2) write the test with the `FROZEN — DO NOT MODIFY` header and a new `T-###`, add it to `plan/TRACEABILITY.md`; (3) red-verify it: run it against the code as it was before the fix (`git stash` the fix or check out the previous commit in a worktree) and confirm it fails with an assertion, not a syntax or import error; (4) apply the fix and confirm it passes; (5) regenerate the manifest with the command in `plan/ENVIRONMENT.md` ("Re-freeze") and commit test, manifest and fix together; (6) update the test counts quoted in `plan/PLAN.md` Done-when clauses and in this file, and the manifest file count, in the same commit. Existing frozen tests are never weakened by this procedure, with one exception: a threshold change authorised by the owner at G-BUDGET, which skips step (3), quotes the owner's response and records the old and new values in the `D-###` and `DEVIATIONS.md`. The protocol text behind it:
 
 {frz}
 
@@ -122,6 +122,9 @@ Used when a review, the adversarial step or an amendment calls for a new or chan
 
 ## Ephemeral-environment protections (verbatim from module `ephemeral` v1.0, section 1.5)
 {eph}
+
+## Halt records (`BLOCKED.md`, `TEST_CHALLENGE.md`)
+Write them with the same sections as the gate record: `Status: OPEN`, opened (time, commit, step), what is blocked, evidence, the proposed fix or the decision needed, `Continues meanwhile` (steps that do not depend on it), and `Response`. Commit and push in its own command, report the path in chat, finish the independent steps, and stop. Resume only when the file has `Status: ANSWERED` with the owner's or planner's words copied in.
 
 ## Lessons, knowledge and templates
 - Lessons accumulate in `lessons/` and knowledge items in `knowledge/` on the working branch during the run; lessons ultimately go to the lesson store (`qualitycoding/Lessons`) and knowledge items to the knowledge store (`qualitycoding/knowledge`), only after gate G-003.

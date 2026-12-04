@@ -92,8 +92,10 @@ describe('T-012 page glue', () => {
     const errors = document.getElementById('errors');
     expect(errors.hidden).toBe(false);
     expect(errors.textContent.length).toBeGreaterThan(0);
+    expect(document.getElementById('download-template').disabled).toBe(true);
     setField('angle', '45');
     expect(svgIn('template')).not.toBeNull();
+    expect(document.getElementById('download-template').disabled).toBe(false);
     expect(document.getElementById('angle').getAttribute('aria-invalid')).not.toBe('true');
     expect(errors.hidden).toBe(true);
   });
@@ -130,7 +132,7 @@ describe('T-012 page glue', () => {
     expect(new URLSearchParams(window.location.search).get('no3d')).toBe('1');
   });
 
-  test('download buttons create an SVG blob and revoke its URL', () => {
+  test('download buttons create an SVG blob and revoke its URL', async () => {
     const created = [];
     const revoked = [];
     window.URL.createObjectURL = vi.fn((blob) => { created.push(blob); return `blob:test/${created.length}`; });
@@ -141,7 +143,7 @@ describe('T-012 page glue', () => {
     document.getElementById('download-hole').click();
     expect(created).toHaveLength(2);
     for (const b of created) expect(b.type).toBe('image/svg+xml');
-    expect(revoked).toEqual(['blob:test/1', 'blob:test/2']);
+    await vi.waitFor(() => expect(revoked).toEqual(['blob:test/1', 'blob:test/2']), { timeout: 3000 });
     expect(clicks).toHaveBeenCalledTimes(2);
     const names = clicks.mock.contexts.map((a) => a.download);
     expect(names).toEqual(['branch-template.svg', 'main-hole.svg']);

@@ -51,10 +51,15 @@ describe('T-007b validate', () => {
     [{ offset: '60' }, 'penetration', 'offset'],
     [{ seating: 'set-in', branchOd: '200', branchWall: '10' }, 'penetration', 'branchOd'],
     [{ seating: 'sideways' }, 'bad-choice', 'seating'],
+    [{ angle: '0.0001' }, 'too-long', 'angle'],
+    [{ angle: '0,5', mainOd: '2000', mainWall: '20', branchOd: '1000', branchWall: '10' }, 'too-long', 'angle'],
   ])('%j gives %s on %s', (o, code, field) => {
     const res = validate(raw(o));
     expect(res.ok).toBe(false);
     expect(res.errors.some((x) => x.code === code && x.field === field), JSON.stringify(res.errors)).toBe(true);
+  });
+  test('a small angle within the sheet-length limit is valid', () => {
+    expect(validate(raw({ angle: '1' })).ok).toBe(true);
   });
   test('angle of exactly 90 deg is valid', () => {
     expect(validate(raw({ angle: '90' })).ok).toBe(true);

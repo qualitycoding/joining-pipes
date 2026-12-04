@@ -36,6 +36,7 @@ export function validate(raw) {
   for (const [R, r, rn, Rn] of pairs) {
     if (Math.abs(e) + r > R) add(e !== 0 ? 'offset' : 'branchOd', 'penetration', `The ${rn} plus the offset (${f(r + Math.abs(e))} mm) must not exceed the ${Rn} (${f(R)} mm).`);
   }
+  if (2 * (Ro + ro) / Math.sin((v.angle * Math.PI) / 180) > 20000) add('angle', 'too-long', 'At this angle the flat patterns would be longer than 20 m; increase the angle or reduce the diameters.');
   if (errors.length) return { ok: false, errors };
   return { ok: true, params: { thetaDeg: v.angle, Dm: v.mainOd, tm: v.mainWall, Db: v.branchOd, tb: v.branchWall, e, seating: raw.seating } };
 }

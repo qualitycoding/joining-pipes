@@ -15,7 +15,7 @@ The deliverable is a static site on GitHub Pages: there is no server, database o
 - The `smoke` job is the health check; a failing `pages` run e-mails the owner by GitHub's default notification settings. No other monitoring is planned (D-022).
 
 ## Rollback
-- Rollback command (run by the owner, or by the implementer only on the owner's instruction at a gate): revert the merge commit on a branch and merge it through a pull request:
+- Rollback command (run by the owner, or by the implementer on the response `rollback` at G-002): revert the merge commit on a branch and merge it through a pull request:
   ```bash
   git fetch origin main
   git switch -c revert-<merge sha> origin/main
