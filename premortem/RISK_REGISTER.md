@@ -1,6 +1,6 @@
 # Risk register
 
-Severity per Global Rule 4; likelihood `expected` / `plausible` / `remote`; status `open`, `mitigated`, `accepted` or `speculative`. Risks R-001 to R-004 were recorded during research; pre-mortem rounds append below.
+A row whose ID already appears earlier updates that risk (the later row is current). Severity per Global Rule 4; likelihood `expected` / `plausible` / `remote`; status `open`, `mitigated`, `accepted` or `speculative`. Risks R-001 to R-004 were recorded during research; pre-mortem rounds append below.
 
 | ID | Description | Lens | Severity | Likelihood | Root cause | Traces to | Failure path | Mitigation (adds) | Status |
 |---|---|---|---|---|---|---|---|---|---|
