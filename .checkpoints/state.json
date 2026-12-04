@@ -83,7 +83,8 @@
   "S-006",
   "S-CI",
   "S-REVIEW",
-  "S-ADVERSARIAL"
+  "S-ADVERSARIAL",
+  "S-INTEGRATE"
  ],
  "pending": [],
  "not_applicable": [
@@ -166,5 +167,6 @@
    "at": "2026-12-04T21:30:58Z"
   }
  ],
- "ci_run": 47436809979
+ "ci_run": 47436809979,
+ "pull_request": 1
 }
