@@ -1,6 +1,6 @@
 ---
 id: K-20261204T180000Z-source-register-joining-pipes
-statement: "Source register for the joining-pipes planning research (run gen-20261204T153623Z-pipe-intersection-pages-app): 56 external sources checked, 9 corroborating, 10 not relevant, 1 rejected, 5 unreachable, 31 used; 26 have a licence not read or none stated."
+statement: "Source register for the joining-pipes planning research (run gen-20261204T153623Z-pipe-intersection-pages-app): 58 external sources checked, 9 corroborating, 10 not relevant, 1 rejected, 5 unreachable, 33 used; 28 have a licence not read, none stated or not shown (S-RETRO recount of the table; the R7 statement said 26 for 56 sources; rows 57 and 58 were added after R7 and have licences read from the source)."
 status: current
 supersedes: []
 tags: [subject:pipe-intersection-geometry, domain:pipe-fabrication, tech:github-pages, phase:research, kind:source-register]
@@ -70,3 +70,5 @@ recorded_at: 2026-12-04T18:00:00Z
 | 54 | Web search (R5): Chrome print scale default | search:Chrome print scale default | 2026-12-04 | 2026-12-04 | 4 | not relevant | Not decisive; replaced by experiment. | none | n/a | n/a | none |
 | 55 | Web search (R5): Playwright headless WebKit WebGL Linux | search:Playwright headless WebKit WebGL Linux | 2026-12-04 | 2026-12-04 | 4 | not relevant | Mostly browser-vendor bugs. | none | n/a | n/a | none |
 | 56 | Web search (R5): Playwright headless Firefox WebGL null Linux CI | search:Playwright headless Firefox WebGL null Linux CI | 2026-12-04 | 2026-12-04 | 4 | not relevant | Third-party aggregators. | none | n/a | n/a | none |
+| 57 | Apache License, Version 2.0 (text for LICENSE), Apache Software Foundation | https://www.apache.org/licenses/LICENSE-2.0.txt | 2.0, January 2004 | 2026-12-04 | 1 | used | The full licence text copied into the repository's LICENSE file at S-006 (URL taken from the plan's S-006 command; the log says 'fetched from apache.org'). | none | Apache-2.0 (the document is the licence; read: LICENSE header) | adapt with attribution | none |
+| 58 | three.js 0.187.0 MIT licence file (node_modules/three/LICENSE), three.js authors | npm package three@0.187.0 (https://github.com/mrdoob/three.js) | 0.187.0 | 2026-12-04 | 1 | used | The MIT licence text copied into THIRD_PARTY_NOTICES.md and public/THIRD_PARTY_NOTICES.txt so the deployed site carries the notice. | none | MIT (read: the licence file inside the installed package; matches THIRD_PARTY_NOTICES.md) | redistribute with the notice | none |

@@ -85,7 +85,8 @@
   "S-REVIEW",
   "S-ADVERSARIAL",
   "S-INTEGRATE",
-  "S-RELEASE"
+  "S-RELEASE",
+  "S-RETRO"
  ],
  "pending": [],
  "not_applicable": [
