@@ -1,3 +1,3 @@
-Last commit: b7d1ef56bcd1592b10b71ecc62082125e7299756
+Last commit: 8ed6427038a244d7ff438ae2096f8cdf8c50194e
 
-S-ADVERSARIAL fixes pushed; waiting for the ci run on the new head. Next: S-INTEGRATE (pull request pr-<run_id>; G-PR if the PR API is refused). No gates open.
+S-ADVERSARIAL done (ci run 47436809979 green). Next: S-INTEGRATE (pull request pr-<run_id>). No gates open.
