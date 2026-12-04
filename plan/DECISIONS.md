@@ -243,6 +243,12 @@ The two workflows are written at planning time as `plan/templates/ci.yml` and `p
 ### D-021 Out-of-scope requests during implementation
 Anything in A-012 is not built even if it looks easy; it is listed in `RETROSPECTIVE.md` as future work.
 
+### D-030 Frozen test T-034 for the 3D geometry (S-REVIEW finding M-2)
+- The independent code review (`reviews/CODE_REVIEW.md`, M-2) found that no test checked the 3D surfaces: a wrong hole position, a flipped winding or a wrong radius would pass every frozen test. `src/scene3d.js` therefore exports a pure `buildGeometry(result)` (no WebGL) in addition to `mountScene`; `mountScene` uses it.
+- New frozen file `tests/unit/scene3d.test.js` (T-034, 21 tests in 5 describe blocks: 4 cases x 5 checks plus the no-WebGL check): finite, indexed, unit-normal surfaces; triangle winding agrees with the normals; branch surfaces lie on the branch cylinder and start on the seat radius; main surfaces have the right radii and their hole-edge vertices equal `holeInterval`; the intersection curve lies on both cylinders; `mountScene` throws `WebGL unavailable` without a context.
+- Red verification (procedure in HANDOFF.md, step 3, by mutation because the function did not exist before): four mutations of `src/scene3d.js` each made the test fail with an assertion, not an import error: winding flip disabled; wrong bore radius on the inner main wall; branch cut on the outside radius instead of the seat radius; hole edges swapped. The unmutated code passes.
+- Counts after this amendment: 149 unit tests in 8 files; the manifest holds 12 files. The S-000 red check (128 tests, all 'not implemented') describes the suite as frozen at planning and is not re-quoted.
+
 ## Decision rules (if → then)
 
 - **npm install fails for a pinned version** → retry twice with 30 s pauses; if it still fails, halt with `BLOCKED.md` (never change a pin without a `DEVIATIONS.md` entry and, for a major-version change, a halt).

@@ -102,7 +102,13 @@ export function startApp(doc, win) {
       return;
     }
     if (scene) {
-      scene.update(result);
+      try {
+        scene.update(result);
+      } catch {
+        sceneFailed = true;
+        clearView();
+        showFallback3d();
+      }
       return;
     }
     import('./scene3d.js').then((mod) => {
@@ -125,7 +131,11 @@ export function startApp(doc, win) {
     const params = new URLSearchParams();
     for (const id of FIELD_IDS) params.set(id, raw[id]);
     if (no3d) params.set('no3d', '1');
-    win.history.replaceState(null, '', `${win.location.pathname}?${params}${win.location.hash}`);
+    try {
+      win.history.replaceState(null, '', `${win.location.pathname}?${params}${win.location.hash}`);
+    } catch {
+      // The address-bar state is a convenience (D-010); drawing must not depend on it.
+    }
   };
 
   const redraw = () => {
@@ -137,6 +147,7 @@ export function startApp(doc, win) {
     const verdict = validate(raw);
     if (!verdict.ok) {
       clearDrawings();
+      delete doc.body.dataset.renderError;
       markInvalid(new Set(verdict.errors.map((e) => e.field)));
       showErrors(verdict.errors.map((e) => e.message));
       return;

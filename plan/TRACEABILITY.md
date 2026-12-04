@@ -8,7 +8,7 @@
 | SC-2 on-cylinder, chord, corners | T-004, T-005, T-006, T-010 | S-001 | `unit` |
 | SC-2 seating radii | T-008 | S-001 | `unit` |
 | SC-3 inputs and validation | T-007 (parse and rules), T-012 (page errors, `aria-invalid`, clearing), T-022 (browser) | S-002, S-004 | `unit`, `e2e` |
-| SC-4 3D and fallback | T-020 (WebGL in Chromium), T-023 (forced fallback, all projects), T-012 (fallback in jsdom) | S-004, S-005 | `unit`, `e2e` |
+| SC-4 3D and fallback | T-020 (WebGL in Chromium), T-023 (forced fallback, all projects), T-012 (fallback in jsdom), T-034 (3D surfaces against the geometry oracles, D-030) | S-004, S-005 | `unit`, `e2e` |
 | SC-5 SVG format and true scale | T-009, T-024, T-026 | S-003, S-004 | `unit`, `e2e` |
 | SC-5 A4 tiles | T-014, T-027 | S-003, S-004 | `unit`, `e2e` |
 | SC-6 performance (A-022) | T-011 (Node, 20 ms), T-021 (Chromium, 100 ms) | S-001, S-004 | `unit`, `e2e (chromium)`; misses handled by D-014 and G-BUDGET |
@@ -60,6 +60,7 @@
 | T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, freeze rules in HANDOFF.md |
 | T-032 | pages.yml `pages-smoke` | SC-7, D-020 |
 | T-033 | ci.yml `audit` (`npm audit --audit-level=high`) | SC-9, A-023 |
+| T-034 | tests/unit/scene3d.test.js | SC-4, D-004, D-007, D-030 (shown failing under four mutations of `src/scene3d.js`) |
 
 ## CI platform mapping (3.9)
 

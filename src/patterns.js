@@ -196,8 +196,8 @@ export function tilePages(result, kind, { pageW = 180, pageH = 257, overlap = 10
     texts[1] = ['sheet-label', sheetLabel(row, col, rows, cols)];
     return texts.map(([role, text]) => [role, wrap(text, limit)]);
   };
-  // F depends only on the number of wrapped lines; the sheet label is one line for any realistic tile count.
-  const lineCount = footer(98, 98, 99, 99).reduce((n, [, lines]) => n + lines.length, 0);
+  // F depends only on the number of wrapped lines; the sheet label stays one line for any tile count the page allows.
+  const lineCount = footer(998, 998, 999, 999).reduce((n, [, lines]) => n + lines.length, 0);
   const F = Math.ceil(12 + 3.5 * lineCount);
   const winH = pageH - F;
   const cols = Math.max(1, Math.ceil((W - overlap) / (pageW - overlap)));

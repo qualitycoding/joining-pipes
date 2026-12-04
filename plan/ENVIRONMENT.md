@@ -81,6 +81,6 @@ In CI the browsers come from `npx playwright install --with-deps <browser>` (see
 ## Re-freeze (only inside the procedure 'Adding or amending a frozen test', HANDOFF.md)
 
 ```bash
-sha256sum tests/unit/app.test.js tests/unit/app-errors.test.js tests/unit/geometry.test.js tests/unit/patterns.test.js tests/unit/perf.test.js tests/unit/tiles.test.js tests/unit/validate.test.js tests/e2e/app.spec.js scripts/check-build.mjs vitest.config.js playwright.config.js <any new frozen file> > tests/FROZEN_MANIFEST.sha256
+sha256sum tests/unit/app.test.js tests/unit/app-errors.test.js tests/unit/geometry.test.js tests/unit/patterns.test.js tests/unit/perf.test.js tests/unit/tiles.test.js tests/unit/validate.test.js tests/unit/scene3d.test.js tests/e2e/app.spec.js scripts/check-build.mjs vitest.config.js playwright.config.js <any new frozen file> > tests/FROZEN_MANIFEST.sha256
 sha256sum -c tests/FROZEN_MANIFEST.sha256
 ```

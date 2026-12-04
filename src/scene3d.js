@@ -141,7 +141,7 @@ function mainSurface(result, R, zLo, zHi, sign) {
   return grid.geometry();
 }
 
-function build(result) {
+export function buildGeometry(result) {
   const { Ro, Ri, ro, ri } = result.radii;
   const { e, thetaRad: th } = result;
   const Lmax = result.template.Lref - 20;
@@ -174,7 +174,13 @@ export function mountScene(container, result) {
   const canvas = doc.createElement('canvas');
   const context = canvas.getContext('webgl2', { antialias: true }) || canvas.getContext('webgl', { antialias: true });
   if (!context) throw new Error('WebGL unavailable');
-  const renderer = new WebGLRenderer({ canvas, context, antialias: true });
+  let renderer;
+  try {
+    renderer = new WebGLRenderer({ canvas, context, antialias: true });
+  } catch (error) {
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+    throw error;
+  }
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 1, 1000);
@@ -199,7 +205,20 @@ export function mountScene(container, result) {
   const controls = new OrbitControls(camera, canvas);
 
   let disposed = false;
+  let observer = null;
   let direction = new Vector3(1, 0.5, 0.6).normalize();
+
+  const release = () => {
+    disposed = true;
+    if (observer) observer.disconnect();
+    controls.dispose();
+    clearGroup();
+    for (const m of Object.values(materials)) m.dispose();
+    curveMaterial.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    canvas.remove();
+  };
 
   const render = () => {
     if (!disposed) renderer.render(scene, camera);
@@ -241,18 +260,23 @@ export function mountScene(container, result) {
 
   const populate = (r) => {
     clearGroup();
-    const { parts, curve } = build(r);
+    const { parts, curve } = buildGeometry(r);
     for (const [name, geometry] of parts) group.add(new Mesh(geometry, materials[name]));
     group.add(new Line(curve, curveMaterial));
     frame();
     render();
   };
 
-  controls.addEventListener('change', render);
-  const observer = new ResizeObserver(resize);
-  observer.observe(container);
-  populate(result);
-  resize();
+  try {
+    controls.addEventListener('change', render);
+    observer = new ResizeObserver(resize);
+    observer.observe(container);
+    populate(result);
+    resize();
+  } catch (error) {
+    release();
+    throw error;
+  }
 
   return {
     update(next) {
@@ -260,16 +284,7 @@ export function mountScene(container, result) {
       populate(next);
     },
     dispose() {
-      if (disposed) return;
-      disposed = true;
-      observer.disconnect();
-      controls.dispose();
-      clearGroup();
-      for (const m of Object.values(materials)) m.dispose();
-      curveMaterial.dispose();
-      renderer.dispose();
-      renderer.forceContextLoss();
-      canvas.remove();
+      if (!disposed) release();
     },
   };
 }

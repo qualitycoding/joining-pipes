@@ -81,7 +81,8 @@
   "S-004",
   "S-005",
   "S-006",
-  "S-CI"
+  "S-CI",
+  "S-REVIEW"
  ],
  "pending": [],
  "not_applicable": [
