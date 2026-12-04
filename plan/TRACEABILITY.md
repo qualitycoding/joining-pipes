@@ -1,0 +1,75 @@
+# Traceability
+
+## Success criterion → evidence → step
+
+| Criterion | Tests / checks | Implemented in | Gated where |
+|---|---|---|---|
+| SC-1 worked example | T-001, T-002, T-003 | S-001 | `ci.yml` `unit` |
+| SC-2 on-cylinder, chord, corners | T-004, T-005, T-006, T-010 | S-001 | `unit` |
+| SC-2 seating radii | T-008 | S-001 | `unit` |
+| SC-3 inputs and validation | T-007 (parse and rules), T-012 (page errors, `aria-invalid`, clearing), T-022 (browser) | S-002, S-004 | `unit`, `e2e` |
+| SC-4 3D and fallback | T-020 (WebGL in Chromium), T-023 (forced fallback, all projects), T-012 (fallback in jsdom) | S-004, S-005 | `unit`, `e2e` |
+| SC-5 SVG format and true scale | T-009, T-024, T-026 | S-003, S-004 | `unit`, `e2e` |
+| SC-5 A4 tiles | T-014, T-027 | S-003, S-004 | `unit`, `e2e` |
+| SC-6 performance (A-022) | T-011 (Node, 20 ms), T-021 (Chromium, 100 ms) | S-001, S-004 | `unit`, `e2e (chromium)`; misses handled by D-014 and G-002 |
+| SC-7 base path and bundle | T-030 (`scripts/check-build.mjs`), T-020 (served under `/joining-pipes/`) | S-005 | `ci.yml` `build`, `pages.yml` `build` |
+| SC-7 deployment | T-032 (`pages.yml` `smoke`) | S-RELEASE | G-002 |
+| SC-8 phone layout | T-025 (mobile-chromium, mobile-webkit, and desktop) | S-004 | `e2e` |
+| SC-9 dependencies, freeze | T-033 (`ci.yml` `audit`), T-031 (`ci.yml` `freeze`) | S-CI | `ci.yml` |
+| Rendered-text sanity | T-013 | S-004 | `unit` |
+| URL state (A-024, D-010) | T-012 | S-004 | `unit` |
+
+## Test → requirement
+
+| Test | File | Enforces |
+|---|---|---|
+| T-001 | tests/unit/geometry.test.js | SC-1, C-001, C-006 |
+| T-002 | tests/unit/geometry.test.js | SC-1, C-003, C-006 |
+| T-003 | tests/unit/geometry.test.js | SC-1, C-004, C-007, D-003 |
+| T-004 | tests/unit/geometry.test.js | SC-2, C-001, C-002 |
+| T-005 | tests/unit/geometry.test.js | SC-2, C-005, D-002 |
+| T-006 | tests/unit/geometry.test.js | SC-2, D-002 |
+| T-007 | tests/unit/validate.test.js | SC-3, D-008, C-008, A-011, A-023 |
+| T-008 | tests/unit/geometry.test.js | D-004, A-006 |
+| T-009 | tests/unit/patterns.test.js | SC-5, D-005, D-006 |
+| T-010 | tests/unit/geometry.test.js | D-005, C-003 |
+| T-011 | tests/unit/perf.test.js | SC-6, A-022, D-014 |
+| T-012 | tests/unit/app.test.js | SC-3, SC-4, D-007 to D-010 |
+| T-013 | tests/unit/app.test.js | rendered-text sanity (lesson L-20261107T135500Z) |
+| T-014 | tests/unit/tiles.test.js | SC-5, D-025, C-024 |
+| T-020 | tests/e2e/app.spec.js | SC-4, SC-7, D-016 |
+| T-021 | tests/e2e/app.spec.js | SC-6, A-022, D-014 |
+| T-022 | tests/e2e/app.spec.js | SC-3 |
+| T-023 | tests/e2e/app.spec.js | SC-4, D-016 |
+| T-024 | tests/e2e/app.spec.js | SC-5, D-009 |
+| T-025 | tests/e2e/app.spec.js | SC-8, A-020 |
+| T-026 | tests/e2e/app.spec.js | SC-5, C-012 |
+| T-027 | tests/e2e/app.spec.js | SC-5, D-025 |
+| T-030 | scripts/check-build.mjs | SC-7, D-017 |
+| T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, 2E |
+| T-032 | pages.yml `smoke` | SC-7, D-020 |
+| T-033 | ci.yml `audit` (`npm audit --audit-level=high`) | SC-9, A-023 |
+
+## CI platform mapping (3.9)
+
+| Platform (A-020) | Job | Waiver |
+|---|---|---|
+| Desktop Chromium | `e2e (chromium)` | — |
+| Desktop Firefox | `e2e (firefox)` | — |
+| Desktop Safari | `e2e (webkit)` | real Safari not exercised: D-013, R-001 |
+| Mobile Chrome | `e2e (mobile-chromium)` | emulation only: D-013 |
+| Mobile Safari | `e2e (mobile-webkit)` | emulation only: D-013, R-001 |
+| ARM64, libc variant, oldest toolchain | none | D-013 |
+
+## Numeric intake targets and their gates (lesson L-20261130T165503Z)
+
+| Target | Test | Fails the build in |
+|---|---|---|
+| 20 ms geometry (A-022) | T-011 | `ci.yml` `unit` |
+| 100 ms redraw (A-022) | T-021 | `ci.yml` `e2e (chromium)` |
+| 0.05 mm chord (D-002) | T-006 | `unit` |
+| 60 kB entry, 800 kB chunk (D-017) | T-030 | `ci.yml` `build`, `pages.yml` `build` |
+| 10000 mm size limit (D-008) | T-007 | `unit` |
+
+## Integration
+Route `pull-request` (A-016); `S-INTEGRATE` opens it; what travels to `main` is D-015.

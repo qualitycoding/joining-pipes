@@ -22,7 +22,7 @@ Every intake item below was put to the owner in the Phase 0 intake batch (2026-1
 - **A-016 Integration route.** `pull-request`: the implementer opens a pull request from `impl-<run_id>` into `main`; the owner merges. `main` exists (created by commit d4cc465) and has no branch protection.
 - **A-017 Stores.** Lessons read from and pushed to `github.com/qualitycoding/Lessons`; knowledge items to `github.com/qualitycoding/knowledge`.
 - **A-018 Project nature.** `hobby` (Rule 15 default). Reference material: redistributable preferred; private references allowed under Rule 15. The plan uses one reference, the owner's research note, which is in the repository already (see R7 register).
-- **A-019 Subject and tags.** Subject: browser app for circular pipe intersection geometry and unrolled cutting templates. Tags: `domain:pipe-fabrication`, `domain:geometry`, `tech:javascript`, `tech:threejs`, `tech:svg`, `tech:vite`, `tech:vitest`, `tech:playwright`, `tech:github-actions`, `tech:github-pages`, `tech:nodejs`.
+- **A-019 Subject and tags.** Subject: browser app for circular pipe intersection geometry and unrolled cutting templates. Tags: `domain:pipe-fabrication`, `domain:geometry`, `domain:web`, `tech:javascript`, `tech:threejs`, `tech:svg`, `tech:vite`, `tech:vitest`, `tech:playwright`, `tech:github-actions`, `tech:github-pages`, `tech:nodejs`.
 
 ## Software intake (0.3.2)
 
@@ -33,3 +33,15 @@ Every intake item below was put to the owner in the Phase 0 intake batch (2026-1
 - **A-024 Data handling.** No data is stored or transmitted. The page may encode current inputs in the URL query string so a design can be shared; nothing else persists.
 - **A-025 Release channel and versioning.** Continuous deployment of `main` to Pages after the owner merges; semantic version in `package.json` starting at `0.1.0`; tag `v0.1.0` is out of scope.
 - **A-026 Maintenance.** Best-effort hobby maintenance by the owner; dependency updates via manual review.
+
+## Success criteria (0.3.1; measurable, traced in plan/TRACEABILITY.md)
+
+- **SC-1** The branch template and hole coordinates reproduce the research note's worked-example table (p. 8) within 0.006 mm (its printed precision), including the mid-wall maxima.
+- **SC-2** Every drawn intersection point lies on both cylinders to a relative 1e-9; every template curve deviates from the true curve by at most 0.05 mm between vertices; equal-diameter corners are exact vertices.
+- **SC-3** All seven inputs are entered as text fields (seating as a choice); every rule of D-008 rejects bad input with a visible message, marks the field, and leaves no drawing on screen.
+- **SC-4** The 3D view shows both pipes and the intersection curve in Chromium; where WebGL is missing a message replaces it and the flat patterns still work.
+- **SC-5** Both flat patterns download as standalone SVG files in millimetres whose 100 mm scale bar renders at 96/25.4 px per mm, and print as A4 tiles of 180 × 257 mm with overlap and a scale bar on every sheet.
+- **SC-6** A-022: `computeAll` ≤ 20 ms (best of 20, Node, ubuntu-24.04); redraw after an input change ≤ 100 ms (median of 10, Chromium, ubuntu-24.04).
+- **SC-7** The production build works under `/joining-pipes/`, keeps three.js out of the entry chunk within the D-017 budgets, deploys to Pages from `main`, and the deployed page answers with its title.
+- **SC-8** The page fits a 375 px wide phone viewport without horizontal scrolling.
+- **SC-9** No high or critical dependency vulnerability (`npm audit --audit-level=high`); the frozen suite is unchanged (manifest check).

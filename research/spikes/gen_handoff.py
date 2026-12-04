@@ -1,0 +1,110 @@
+"""Builds HANDOFF.md, inserting protocol text verbatim from qualitycoding/skills (core v4.0, module ephemeral v1.0).
+Run from the repository root: python3 research/spikes/gen_handoff.py <path to skills clone>
+"""
+import re, sys
+
+SK = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/qualitycoding/skills'
+P = open(f'{SK}/protocols/planning-protocol.md', encoding='utf-8').read().split('\n')
+E = open(f'{SK}/protocols/modules/ephemeral.md', encoding='utf-8').read()
+
+
+def block(start_pat, stop_pred):
+    i = next(k for k, l in enumerate(P) if re.match(start_pat, l))
+    out = [P[i]]
+    for l in P[i + 1:]:
+        if stop_pred(l):
+            break
+        out.append(l)
+    return '\n'.join(out).rstrip()
+
+
+def rule(n):
+    return block(rf'^{n}\. \*\*', lambda l: re.match(r'^\d+\. \*\*', l) or l.startswith('---'))
+
+
+R = {n: rule(n) for n in (6, 9, 11, 12, 13, 14, 15, 16)}
+gate = block(r'^\*\*Gate record\.\*\*', lambda l: l.startswith('### 3.4'))
+retro = block(r'^\*\*3\.7\.1 `S-RETRO`', lambda l: l.startswith('**3.7.2'))
+know = block(r'^\*\*3\.7\.2 `S-KNOW`', lambda l: l.startswith('These steps also push'))
+eph = E[E.index('### 1.5'):E.index('## Checks this module adds')].rstrip()
+
+doc = f"""# HANDOFF — joining-pipes implementation
+
+You are the implementing agent. This file and the files it names are your only instructions; no conversation history is needed. Pause only at the human gates in `plan/GATES.md`.
+
+## Purpose
+Build and release a static GitHub Pages app (`qualitycoding/joining-pipes`) that takes two round pipes' sizes, the angle between them, wall thicknesses, an offset and a seating choice, and shows the two pipes and their intersection in 3D plus the intersection unrolled onto flat sheets (the branch wrap-around template and the main-pipe hole), downloadable as true-scale SVG and printable as A4 tiles.
+
+## Active profile
+`software` only, with `software.deploys = true`; rigour `light`; environment class `ephemeral`. See `plan/PROFILE.md`.
+
+## Reading order
+1. This file. 2. `plan/PLAN.md` (steps). 3. `plan/DECISIONS.md` (interfaces, decisions, decision rules). 4. `plan/ASSUMPTIONS.md`. 5. `plan/GATES.md`. 6. `plan/ENVIRONMENT.md`. 7. `plan/TRACEABILITY.md`. 8. `plan/OPERATIONS.md`. 9. `premortem/RISK_REGISTER.md`. 10. `plan/TEMPLATES.md`. The research note is `docs/research/Pipe_Intersection_Geometry_Equations.pdf`.
+
+## Environment setup
+Run the commands under "Setup commands" in `plan/ENVIRONMENT.md`. In the sandbox only the system Chrome runs Playwright (`PW_LOCAL_CHROME=1`); Firefox and WebKit results come from CI.
+
+## Frozen suite
+- Unit: `npx vitest run` (6 files, 112 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
+- Verify the freeze manifest: `sha256sum -c tests/FROZEN_MANIFEST.sha256` (10 files, all must print `OK`).
+- **Immutability Rule:** you cannot modify, skip, mark as expected-failure, or weaken frozen tests or any file in the manifest. If you find one invalid, halt and write `TEST_CHALLENGE.md` (item ID, evidence, proposed fix); the planning agent runs an amendment.
+
+## Steps at a glance
+The plan begins with `S-000`, then S-001 to S-006, S-CI, S-REVIEW, S-ADVERSARIAL, `S-INTEGRATE` (pull request into `main`, route `pull-request`), S-RELEASE (gate G-002), and ends with the closing steps `S-RETRO` and `S-KNOW` (gate G-003). `S-MUTATE` is omitted (D-012). While halted at a gate you may continue any step that does not depend on that gate's outcome, but never an external or irreversible action.
+
+## Human gates
+G-PR (conditional), G-002 (Pages enablement, merge, release), G-003 (lessons and knowledge push). Definitions: `plan/GATES.md`.
+
+## Halt and deviation protocol
+- Unanticipated situation: **default rule** — choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — unless it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.
+- Every substitution of a planned tool, version pin, flag, timeout or config file goes into `DEVIATIONS.md` in the same commit that makes it.
+- `EXECUTION_LOG.md`: one line per step attempt: UTC time, step ID, attempt number, outcome (`pass`, `fail`, `blocked`), commit hash, short note.
+
+## Resuming (ephemeral environment)
+At the start of every turn: `git -C <repo> rev-parse HEAD` (re-clone from the remote if it fails); compare `.checkpoints/RESUME.md`'s last commit with `git log -1` and rebuild the note from the log if it is behind; read every `GATE-*.md` first (`OPEN` means halted); re-run `npm ci` if `node_modules` is missing.
+
+## Global Rule 9 (verbatim)
+{R[9]}
+
+## Global Rule 6 (verbatim)
+{R[6]}
+
+## Global Rule 11 (verbatim)
+{R[11]}
+
+## Global Rule 12 (verbatim)
+{R[12]}
+
+## Global Rule 13 (verbatim)
+{R[13]}
+
+## Global Rule 14 (verbatim)
+{R[14]}
+
+## Global Rule 15 (verbatim)
+The plan's only reference material is the owner's research note in the repository (redistributable; source register row 1).
+
+{R[15]}
+
+## Global Rule 16 (verbatim)
+{R[16]}
+
+## Gate record template and rules (verbatim from 3.3)
+{gate}
+
+## Ephemeral-environment protections (verbatim from module `ephemeral` v1.0, section 1.5)
+{eph}
+
+## Lessons, knowledge and templates
+- Lessons accumulate in `lessons/` and knowledge items in `knowledge/` on the working branch during the run; lessons ultimately go to the lesson store (`qualitycoding/Lessons`) and knowledge items to the knowledge store (`qualitycoding/knowledge`), only after gate G-003.
+- Templates and tag rules: `plan/TEMPLATES.md`. Schema check: `python3 scripts/check_knowledge_schema.py` (run from the repository root; exit 0 means every entry is valid).
+- New tags for the stores are listed in `knowledge/TAXONOMY_ADDITIONS.md`.
+
+## S-RETRO (verbatim from 3.7.1)
+{retro}
+
+## S-KNOW (verbatim from 3.7.2)
+{know}
+"""
+open('HANDOFF.md', 'w', encoding='utf-8').write(doc)
+print('HANDOFF.md written', len(doc))

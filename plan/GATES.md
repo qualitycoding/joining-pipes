@@ -1,0 +1,29 @@
+# Human gates
+
+At every gate the implementer writes `GATE-<id>.md` from the template in `HANDOFF.md`, commits and pushes it in its own command (never in the same batch as the guarded action, lesson L-20261129T005500Z), reports its path and questions in chat, finishes the steps listed under "Continues meanwhile", and stops. Silence is never a response.
+
+`G-001` does not apply (no `math` or `computational` profile). `G-INT` does not apply (integration route `pull-request`).
+
+## G-PR — open the pull request by hand (conditional)
+- **Trigger:** S-INTEGRATE, only if `gh api -X POST repos/qualitycoding/joining-pipes/pulls` is refused by the session proxy (HTTP 403) or fails twice for a reason other than validation of the request body.
+- **Evidence bundle:** the compare URL `https://github.com/qualitycoding/joining-pipes/compare/main...pr-<run_id>?expand=1`; the head SHA of `pr-<run_id>`; the CI check-run conclusions for that SHA; the prepared pull-request title and body (file `PR_BODY.md` on `impl-<run_id>`).
+- **Questions:** Please open the pull request from the compare URL with the prepared title and body, and reply with its number.
+- **Allowed responses:** `opened: <number>`, `stop`.
+- **Branches:** `opened: <number>` → S-INTEGRATE continues with that pull request; `stop` → write `BLOCKED.md` and end before S-RELEASE (S-RETRO and S-KNOW still run).
+
+## G-002 — enable Pages, merge and release (external, irreversible publication)
+- **Trigger:** S-RELEASE, after S-INTEGRATE is done (pull request open, every check green).
+- **Evidence bundle:** pull-request URL; head SHA; the check-run conclusions for every `ci` job and the `pages` `build` job on that SHA; `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md` summaries (open findings by severity); the T-011 and T-021 timings from the CI annotations or job summaries if readable, otherwise "passed within budget"; the repository visibility (public), so that merging publishes the site.
+- **Questions:**
+  1. In Settings → Pages → Build and deployment, set Source to "GitHub Actions" (needed once; the session cannot change this setting).
+  2. Review and merge the pull request (merge commit, not squash), or say what to change.
+  3. After the `pages` workflow on `main` finishes, open `https://qualitycoding.github.io/joining-pipes/` and say whether the page loads and draws both patterns (the session cannot reach `*.github.io`).
+- **Allowed responses:** `merged-pages-enabled`, `merged-pages-enabled; site-ok`, `hold: <notes>`, `relax-budget: <test id> <new value>` (only for T-011 or T-021 misses, D-014), `stop`.
+- **Branches:** `merged-pages-enabled` or `merged-pages-enabled; site-ok` → S-RELEASE reads the `pages` run for the merge commit and records its conclusion; `hold: <notes>` → apply the notes on `impl-<run_id>` (new commits, re-run CI, update the pull request), then reopen this gate as round 2; `relax-budget` → record a `D-###` amendment and a `DEVIATIONS.md` row, then reopen as the next round; `stop` → no merge; S-RETRO and S-KNOW still run. Round limit: 3.
+
+## G-003 — lessons and knowledge push
+- **Trigger:** S-KNOW, after S-RETRO.
+- **Evidence bundle:** list of `lessons/L-*.md` and `knowledge/K-*.md` (IDs, titles or statements, tags); the source register named on its own line with its source count and the number of rows whose licence was not read or is none stated; `knowledge/TAXONOMY_ADDITIONS.md`.
+- **Questions:** Push lessons to `qualitycoding/Lessons` and knowledge items to `qualitycoding/knowledge`?
+- **Allowed responses:** `push-to-proposed`, `push-to: <lesson-target> [knowledge-target]`, `do-not-push`.
+- **Branches:** as in HANDOFF.md, S-KNOW.

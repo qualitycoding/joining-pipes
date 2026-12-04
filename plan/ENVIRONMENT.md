@@ -1,0 +1,72 @@
+# Environment
+
+Every pin below was looked up at planning time (1.3.6); the lookup outputs are committed under `research/spikes/`.
+
+## Runtimes and tools
+
+| Item | Pin | Existence check | Used for |
+|---|---|---|---|
+| Node.js | 22.23.5 | sandbox `node --version` (s14); `actions/node-versions` tag `22.23.5-43134205651` (s03) | build, tests, CI (`setup-node` `node-version: 22.23.5`) |
+| npm | 10.9.9 (ships with Node 22.23.5 in the sandbox) | s14 | `npm ci` |
+| Python | 3.13.x (any 3.10 or later runs the schema script) | s14 | `scripts/check_knowledge_schema.py` |
+| GNU coreutils `sha256sum` | 9.4 | s14 | freeze check |
+| git | 2.43.0 | s14 | all steps |
+| Google Chrome (system, sandbox only) | Chrome for Testing 158.0.8127.88 | s14 | local Playwright runs with `PW_LOCAL_CHROME=1` (C-011) |
+| actionlint (review aid, optional) | 1.7.9 via `pip install --break-system-packages actionlint-py==1.7.9.24` | s07 | linting workflow files in S-REVIEW |
+
+## npm packages (exact, with `package-lock.json` committed)
+
+| Package | Pin | Licence | Check |
+|---|---|---|---|
+| three | 0.187.0 | MIT | s03 (`npm view`) |
+| vite | 8.4.1 | MIT | s03; engines node ^20.19.0 or >=22.12.0 |
+| vitest | 5.1.2 | MIT | s03; engines node ^22.12.0; peer vite ^6.4/^7/^8 |
+| jsdom | 31.0.1 | MIT | s03; engines node ^22.22.2 |
+| @playwright/test | 1.65.2 | Apache-2.0 | s03 |
+
+`npm audit --audit-level=high` reported 0 vulnerabilities for this set on 2026-12-04 (planning run).
+
+## GitHub Actions (pinned to commit SHAs; all lightweight tags, so the SHA is the commit)
+
+| Action | Tag | Commit | Check |
+|---|---|---|---|
+| actions/checkout | v7.0.1 | 3d3c42e5aac5ba805825da76410c181273ba90b1 | s03 |
+| actions/setup-node | v7.2.0 | 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | s03 |
+| actions/upload-pages-artifact | v5.0.0 | fc324d3547104276b827a68afc52ff2a11cc49c9 | s03 |
+| actions/deploy-pages | v5.0.1 | 368f82528645a54fb793d4d04e342629a3f51346 | s03 |
+
+Runner label: `ubuntu-24.04` (C-020). The workflows are `plan/templates/ci.yml` and `plan/templates/pages.yml`, linted with actionlint 1.7.9 (s07, no findings).
+
+## CI platform matrix (3.9)
+
+| Platform at intake (A-020) | CI job | Notes |
+|---|---|---|
+| Desktop Chromium-based browsers | `ci.yml` `e2e` project `chromium` on `ubuntu-24.04` | also the T-021 performance budget |
+| Desktop Firefox | `e2e` project `firefox` | |
+| Desktop Safari | `e2e` project `webkit` | Playwright WebKit is not Safari: waived, D-013, R-001 |
+| Mobile Chrome ≥ 375 px | `e2e` project `mobile-chromium` (Pixel 7) | emulation only |
+| Mobile Safari ≥ 375 px | `e2e` project `mobile-webkit` (iPhone 15) | emulation only, D-013 |
+| Node unit tests | `ci.yml` `unit` | T-011 budget |
+
+ARM64, libc-variant and oldest-toolchain jobs (3.9 default extras): waived by D-013 (browser-only static site; no native code; one supported Node pin).
+
+## Setup commands (verified in the planning sandbox, s14)
+
+```bash
+cd <repository root>
+npm ci                                   # installs the exact lockfile set
+npx vitest run                           # unit suite
+npm run build && node scripts/check-build.mjs
+PW_LOCAL_CHROME=1 npx playwright test --project=chromium --project=mobile-chromium   # sandbox: system Chrome only
+sha256sum -c tests/FROZEN_MANIFEST.sha256
+python3 scripts/check_knowledge_schema.py
+```
+
+In CI the browsers come from `npx playwright install --with-deps <browser>` (see `plan/templates/ci.yml`). In the sandbox, Playwright's browser downloads are blocked (C-011); Firefox and WebKit run only in CI.
+
+## Tool configuration files (part of the pin, 1.3.6 item 3)
+
+- `vite.config.js`: `base: '/joining-pipes/'`, `outDir: 'dist'` (read by Vite; confirmed by the prototype build in s10, whose asset URLs start with `/joining-pipes/`).
+- `vitest.config.js` (frozen): test include pattern, jsdom URL, reporters.
+- `playwright.config.js` (frozen): projects, base URL, web server.
+- `.gitattributes`: LF line endings for tests and scripts (knowledge K-20261029T030600Z).
