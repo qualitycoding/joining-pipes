@@ -1,0 +1,4 @@
+| UTC time | step | attempt | outcome | commit | note |
+|---|---|---|---|---|---|
+| 2026-12-04T21:33:30Z | S-000 | 1 | blocked | 973baee | node v26.13.0 failed the old Node 22 check; owner amended plan (D-029), BLOCKED.md withdrawn |
+| 2026-12-04T21:33:30Z | S-000 | 2 | pass | pending | probes: node v26.13.0, npm 11.20.0, python 3.12.3, sha256sum 9.4, git 2.43.0, gh 2.103.0; google-chrome absent (browser tests wait for CI); actionlint absent (S-REVIEW installs); npm ci 0 vulnerabilities; freeze 11/11 OK; red check 128 0; access: push true, Actions readable, Lessons and knowledge push true |

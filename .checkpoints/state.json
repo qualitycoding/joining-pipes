@@ -48,7 +48,7 @@
   "T4": "claude-opus-5-5"
  },
  "tier_substitutions": [],
- "phase": "complete",
+ "phase": "implementation",
  "subphase": "Phase 5 done: plan READY; execution halted",
  "rounds": {
   "research": 1,
@@ -73,7 +73,8 @@
   "4 round 1",
   "4 round 2",
   "4.7",
-  "5"
+  "5",
+  "S-000"
  ],
  "pending": [],
  "not_applicable": [
