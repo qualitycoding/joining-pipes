@@ -1,13 +1,13 @@
 ---
 id: K-20261204T180000Z-source-register-joining-pipes
-statement: "Source register for the joining-pipes planning research (run gen-20261204T153623Z-pipe-intersection-pages-app): 50 external sources checked, 7 corroborating, 10 not relevant, 1 rejected, 5 unreachable, 27 used; 21 have a licence not read or none stated."
+statement: "Source register for the joining-pipes planning research (run gen-20261204T153623Z-pipe-intersection-pages-app): 56 external sources checked, 9 corroborating, 10 not relevant, 1 rejected, 5 unreachable, 31 used; 26 have a licence not read or none stated."
 status: current
 supersedes: []
 tags: [subject:pipe-intersection-geometry, domain:pipe-fabrication, tech:github-pages, phase:research, kind:source-register]
 applies_to_version: version-independent
 source: { url: "", doi: "", title: "Source register, run gen-20261204T153623Z-pipe-intersection-pages-app", locator: "table below", accessed: 2026-12-04, tier: n/a }
 confidence: verified
-derived_from: [C-001, C-002, C-003, C-004, C-005, C-006, C-007, C-008, C-009, C-010, C-011, C-012, C-013, C-014, C-015, C-016, C-017, C-018, C-019, C-020, C-021, C-022, C-023, C-024, C-025, C-026]
+derived_from: [C-001, C-002, C-003, C-004, C-005, C-006, C-007, C-008, C-009, C-010, C-011, C-012, C-013, C-014, C-015, C-016, C-017, C-018, C-019, C-020, C-021, C-022, C-023, C-024, C-025, C-026, C-027]
 discovered_by: planner
 run: gen-20261204T153623Z-pipe-intersection-pages-app
 recorded_at: 2026-12-04T18:00:00Z
@@ -56,11 +56,17 @@ recorded_at: 2026-12-04T18:00:00Z
 | 40 | actions/runner-images README, GitHub | https://github.com/actions/runner-images | 2026-12-04 | 2026-12-04 | 1 | used | ubuntu-24.04 is a current x64 label; ubuntu-latest maps to it. | C-020 | not read | read only | none |
 | 41 | actionlint-py 1.7.9.24 (PyPI) | https://pypi.org/project/actionlint-py/ | 1.7.9.24 | 2026-12-04 | 1 | used | Wrapper that installs actionlint 1.7.9, used to lint the workflow templates. | none | not read | read only | pip install |
 | 42 | SymPy 1.14.0 (PyPI) | https://pypi.org/project/sympy/ | 1.14.0 | 2026-12-04 | 1 | used | Computer algebra used by spike S01. | C-001 to C-005 | not read | read only | pip install |
-| 43 | Web search: CSS absolute length units mm 96 px per inch | search:CSS absolute length units mm 96 px per inch W3C CSS Values | 2026-12-04 | 2026-12-04 | 4 | used | Led to the W3C tips page. | C-012 | n/a | n/a | none |
-| 44 | Web search: GitHub Pages custom workflow deploy-pages permissions | search:GitHub Pages custom workflow deploy-pages permissions pages write id-token | 2026-12-04 | 2026-12-04 | 4 | used | Led to GitHub Docs and the deploy-pages README. | C-014 | n/a | n/a | none |
-| 45 | Web search: print SVG actual size browser scale | search:print SVG actual size browser scale 100% fit to page millimetres | 2026-12-04 | 2026-12-04 | 4 | used | Led to WebKit bug 249886. | C-013 | n/a | n/a | none |
-| 46 | Web search (R5): Safari print SVG mm | search:Safari print SVG mm | 2026-12-04 | 2026-12-04 | 4 | used | Led to WebKit bug 164201. | C-013 | n/a | n/a | none |
-| 47 | Web search (R5): Firefox print fit-to-page-width SVG mm | search:Firefox print fit-to-page-width SVG mm | 2026-12-04 | 2026-12-04 | 4 | not relevant | Bugzilla items, none decisive. | none | n/a | n/a | none |
-| 48 | Web search (R5): Chrome print scale default | search:Chrome print scale default | 2026-12-04 | 2026-12-04 | 4 | not relevant | Not decisive; replaced by experiment. | none | n/a | n/a | none |
-| 49 | Web search (R5): Playwright headless WebKit WebGL Linux | search:Playwright headless WebKit WebGL Linux | 2026-12-04 | 2026-12-04 | 4 | not relevant | Mostly browser-vendor bugs. | none | n/a | n/a | none |
-| 50 | Web search (R5): Playwright headless Firefox WebGL null Linux CI | search:Playwright headless Firefox WebGL null Linux CI | 2026-12-04 | 2026-12-04 | 4 | not relevant | Third-party aggregators. | none | n/a | n/a | none |
+| 43 | Node.js Releases, OpenJS Foundation | https://nodejs.org/about/releases/ | 2026-12-04 | 2026-12-04 | 1 | used | Release table lists v26 'Lithium' as LTS and describes the move to one major release a year from 27. | C-027 | not read | read only | search result text |
+| 44 | Evolving the Node.js Release Schedule, Node.js Releasers | https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule | 2026 | 2026-12-04 | 1 | corroborating | Node 26 released April 2026 and enters LTS in October 2026; from 27 every release becomes LTS. | C-027 | not read | read only | search result text |
+| 45 | Node.js 26.0.0 (Current) release notes | https://nodejs.org/en/blog/release/v26.0.0 | 2026-05-05 | 2026-12-04 | 1 | corroborating | Announces Node 26 and its planned October LTS entry. | C-027 | not read | read only | search result text |
+| 46 | endoflife.date: Node.js | https://endoflife.date/nodejs | 2026-10 | 2026-12-04 | 3 | used | Node 26 security support ends 30 April 2029. | C-027 | not read | read only | search result text |
+| 47 | npm package node@26.14.0 | https://registry.npmjs.org/node | 26.14.0 | 2026-12-04 | 1 | used | Installs the Node 26.14.0 binary in the sandbox (s24). | C-027 | not read | read only | npm install |
+| 48 | Web search: Node.js 26 LTS release schedule end of life | search:Node.js 26 LTS release schedule end of life | 2026-12-04 | 2026-12-04 | 4 | used | Led to the Node.js release pages and endoflife.date. | C-027 | n/a | n/a | none |
+| 49 | Web search: CSS absolute length units mm 96 px per inch | search:CSS absolute length units mm 96 px per inch W3C CSS Values | 2026-12-04 | 2026-12-04 | 4 | used | Led to the W3C tips page. | C-012 | n/a | n/a | none |
+| 50 | Web search: GitHub Pages custom workflow deploy-pages permissions | search:GitHub Pages custom workflow deploy-pages permissions pages write id-token | 2026-12-04 | 2026-12-04 | 4 | used | Led to GitHub Docs and the deploy-pages README. | C-014 | n/a | n/a | none |
+| 51 | Web search: print SVG actual size browser scale | search:print SVG actual size browser scale 100% fit to page millimetres | 2026-12-04 | 2026-12-04 | 4 | used | Led to WebKit bug 249886. | C-013 | n/a | n/a | none |
+| 52 | Web search (R5): Safari print SVG mm | search:Safari print SVG mm | 2026-12-04 | 2026-12-04 | 4 | used | Led to WebKit bug 164201. | C-013 | n/a | n/a | none |
+| 53 | Web search (R5): Firefox print fit-to-page-width SVG mm | search:Firefox print fit-to-page-width SVG mm | 2026-12-04 | 2026-12-04 | 4 | not relevant | Bugzilla items, none decisive. | none | n/a | n/a | none |
+| 54 | Web search (R5): Chrome print scale default | search:Chrome print scale default | 2026-12-04 | 2026-12-04 | 4 | not relevant | Not decisive; replaced by experiment. | none | n/a | n/a | none |
+| 55 | Web search (R5): Playwright headless WebKit WebGL Linux | search:Playwright headless WebKit WebGL Linux | 2026-12-04 | 2026-12-04 | 4 | not relevant | Mostly browser-vendor bugs. | none | n/a | n/a | none |
+| 56 | Web search (R5): Playwright headless Firefox WebGL null Linux CI | search:Playwright headless Firefox WebGL null Linux CI | 2026-12-04 | 2026-12-04 | 4 | not relevant | Third-party aggregators. | none | n/a | n/a | none |

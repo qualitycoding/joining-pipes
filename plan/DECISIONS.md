@@ -166,7 +166,7 @@ export function startApp(doc, win) // wires the form; returns { redraw() }
 - CI: Playwright projects `chromium`, `firefox`, `webkit` (desktop viewport 1280×800) and `mobile-chromium` (`devices['Pixel 7']`), `mobile-webkit` (`devices['iPhone 15']`), all on `ubuntu-24.04`.
 - Waived: real Safari (macOS, iOS) and real Android Chrome. Playwright's WebKit is not Safari (knowledge K-20261009T160116Z); there is no hosted runner for iOS Safari. Accepted as risk R-001 (Medium).
 - Waived: Windows and macOS runners; the deliverable is browser-only, and engine coverage on Linux is what matters.
-- Waived (3.9 default extras): an ARM64 Linux job, a libc-variant container job and an oldest-toolchain job. The artefact is static HTML, CSS and JavaScript with no native code, so CPU architecture and libc do not affect it; there is one supported Node pin (22.23.5) used only to build and test, so there is no range whose lower bound needs testing.
+- Waived (3.9 default extras): an ARM64 Linux job, a libc-variant container job and an oldest-toolchain job. The artefact is static HTML, CSS and JavaScript with no native code, so CPU architecture and libc do not affect it; there is one supported Node pin (26.14.0, D-029) used only to build and test, so there is no range whose lower bound needs testing.
 - Locally (sandbox), only Chrome via `channel: 'chrome'` can run (C-011); Firefox and WebKit results come from CI only.
 
 ### D-014 Performance measurement
@@ -228,7 +228,19 @@ The two workflows are written at planning time as `plan/templates/ci.yml` and `p
 - **Print area** (P2-10): `buildPrintArea()` replaces the contents of `#print-area` (never appends); building twice gives the same tiles.
 - **Help text**: an element `#help` on the page states the torch instruction (`parallel to the branch axis`), the right-hand-side definition, printing at 100 % and measuring the bar, and the Safari caveat.
 
-### D-021 Out-of-scope### D-021 Out-of-scope requests during implementation
+### D-029 Node 26 instead of Node 22 (owner's instruction, 2026-12-04 21:28)
+- The owner asked for Node 26 in place of Node 22. Pin: Node 26.14.0, the newest 26.x release (s23); `package.json` `engines.node` `>=26.0.0 <27`; both workflows `node-version: 26.14.0`.
+- Node 26 is an LTS line with security support until 30 April 2029 (C-027). Every pinned package accepts Node 26 (vitest ^22.12, ^24 or >=26; jsdom ^22.22.2, ^24.15 or >=26; vite ^20.19 or >=22.12; Playwright >=20; s23).
+- Verified under Node 26.14.0 in the sandbox from a clean `npm ci`: 128 unit tests, the build check, 15 Chrome browser tests against the planning prototype, and `npm audit` with 0 vulnerabilities (s24). The frozen files are unchanged. Firefox and WebKit run only in CI, as before.
+- The sandbox's default Node is 22; S-000 installs 26.14.0 from the npm registry when needed (plan/ENVIRONMENT.md).
+
+### D-021 Out-of-scope### D-029 Node 26 instead of Node 22 (owner's instruction, 2026-12-04 21:28)
+- The owner asked for Node 26 in place of Node 22. Pin: Node 26.14.0, the newest 26.x release (s23); `package.json` `engines.node` `>=26.0.0 <27`; both workflows `node-version: 26.14.0`.
+- Node 26 is an LTS line with security support until 30 April 2029 (C-027). Every pinned package accepts Node 26 (vitest ^22.12, ^24 or >=26; jsdom ^22.22.2, ^24.15 or >=26; vite ^20.19 or >=22.12; Playwright >=20; s23).
+- Verified under Node 26.14.0 in the sandbox from a clean `npm ci`: 128 unit tests, the build check, 15 Chrome browser tests against the planning prototype, and `npm audit` with 0 vulnerabilities (s24). The frozen files are unchanged. Firefox and WebKit run only in CI, as before.
+- The sandbox's default Node is 22; S-000 installs 26.14.0 from the npm registry when needed (plan/ENVIRONMENT.md).
+
+### D-021 Out-of-scope requests during implementation
 Anything in A-012 is not built even if it looks easy; it is listed in `RETROSPECTIVE.md` as future work.
 
 ## Decision rules (if → then)
@@ -237,7 +249,7 @@ Anything in A-012 is not built even if it looks easy; it is listed in `RETROSPEC
 - **A frozen unit test fails after implementation and the code matches the formula in this file** → re-run the matching spike (`research/spikes/s01_symbolic.py`, `s02_worked_example.mjs`); if the spike passes and the test fails, write `TEST_CHALLENGE.md`; never edit the test.
 - **T-020 fails in CI `chromium` because `#view3d` is `unavailable`** (WebGL missing in Playwright's bundled Chromium, contrary to C-010 and C-021) → confirm from the annotation, then write `TEST_CHALLENGE.md`; do not weaken the test (risk R-006).
 - **A polling loop reaches its limit** (40 polls) → record `timeout` in `EXECUTION_LOG.md`, poll once more up to the same limit; if still not complete, halt with `BLOCKED.md` naming the run id.
-- **Local Node is another 22.x version within the allowed range** → record it in `EXECUTION_LOG.md`; no `DEVIATIONS.md` row (CI uses the pin).
+- **Local Node is another 26.x version within the allowed range** → record it in `EXECUTION_LOG.md`; no `DEVIATIONS.md` row (CI uses the pin).
 - **T-029 fails in any project because of text width** (runner fonts wider than the 0.65 em rule) → this is an app defect: lower the character factor in `src/patterns.js` (a code change), never the test.
 - **A Playwright test fails only in `firefox` or `webkit`** → read the check-run annotations; if the cause is an app defect, fix it; if it is an engine limitation outside the app (for example no WebGL), record it in `DEVIATIONS.md` with the annotation text and write `TEST_CHALLENGE.md`; do not weaken the test.
 - **T-011 or T-021 misses its budget** → profile and optimise (reduce adaptive depth only if T-006 still passes); if still missing after two attempts, halt at gate `G-BUDGET` with the numbers. A relaxed budget changes a frozen test, so it goes through "Adding or amending a frozen test" (HANDOFF.md) with the owner's response quoted in the new `D-###`.

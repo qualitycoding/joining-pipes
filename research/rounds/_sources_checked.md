@@ -44,11 +44,17 @@
 | 40 | actions/runner-images README, GitHub | https://github.com/actions/runner-images | 2026-12-04 | used | ubuntu-24.04 is a current x64 label; ubuntu-latest maps to it. |
 | 41 | actionlint-py 1.7.9.24 (PyPI) | https://pypi.org/project/actionlint-py/ | 2026-12-04 | used | Wrapper that installs actionlint 1.7.9, used to lint the workflow templates. |
 | 42 | SymPy 1.14.0 (PyPI) | https://pypi.org/project/sympy/ | 2026-12-04 | used | Computer algebra used by spike S01. |
-| 43 | Web search: CSS absolute length units mm 96 px per inch | search:CSS absolute length units mm 96 px per inch W3C CSS Values | 2026-12-04 | used | Led to the W3C tips page. |
-| 44 | Web search: GitHub Pages custom workflow deploy-pages permissions | search:GitHub Pages custom workflow deploy-pages permissions pages write id-token | 2026-12-04 | used | Led to GitHub Docs and the deploy-pages README. |
-| 45 | Web search: print SVG actual size browser scale | search:print SVG actual size browser scale 100% fit to page millimetres | 2026-12-04 | used | Led to WebKit bug 249886. |
-| 46 | Web search (R5): Safari print SVG mm | search:Safari print SVG mm | 2026-12-04 | used | Led to WebKit bug 164201. |
-| 47 | Web search (R5): Firefox print fit-to-page-width SVG mm | search:Firefox print fit-to-page-width SVG mm | 2026-12-04 | not relevant | Bugzilla items, none decisive. |
-| 48 | Web search (R5): Chrome print scale default | search:Chrome print scale default | 2026-12-04 | not relevant | Not decisive; replaced by experiment. |
-| 49 | Web search (R5): Playwright headless WebKit WebGL Linux | search:Playwright headless WebKit WebGL Linux | 2026-12-04 | not relevant | Mostly browser-vendor bugs. |
-| 50 | Web search (R5): Playwright headless Firefox WebGL null Linux CI | search:Playwright headless Firefox WebGL null Linux CI | 2026-12-04 | not relevant | Third-party aggregators. |
+| 43 | Node.js Releases, OpenJS Foundation | https://nodejs.org/about/releases/ | 2026-12-04 | used | Release table lists v26 'Lithium' as LTS and describes the move to one major release a year from 27. |
+| 44 | Evolving the Node.js Release Schedule, Node.js Releasers | https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule | 2026-12-04 | corroborating | Node 26 released April 2026 and enters LTS in October 2026; from 27 every release becomes LTS. |
+| 45 | Node.js 26.0.0 (Current) release notes | https://nodejs.org/en/blog/release/v26.0.0 | 2026-12-04 | corroborating | Announces Node 26 and its planned October LTS entry. |
+| 46 | endoflife.date: Node.js | https://endoflife.date/nodejs | 2026-12-04 | used | Node 26 security support ends 30 April 2029. |
+| 47 | npm package node@26.14.0 | https://registry.npmjs.org/node | 2026-12-04 | used | Installs the Node 26.14.0 binary in the sandbox (s24). |
+| 48 | Web search: Node.js 26 LTS release schedule end of life | search:Node.js 26 LTS release schedule end of life | 2026-12-04 | used | Led to the Node.js release pages and endoflife.date. |
+| 49 | Web search: CSS absolute length units mm 96 px per inch | search:CSS absolute length units mm 96 px per inch W3C CSS Values | 2026-12-04 | used | Led to the W3C tips page. |
+| 50 | Web search: GitHub Pages custom workflow deploy-pages permissions | search:GitHub Pages custom workflow deploy-pages permissions pages write id-token | 2026-12-04 | used | Led to GitHub Docs and the deploy-pages README. |
+| 51 | Web search: print SVG actual size browser scale | search:print SVG actual size browser scale 100% fit to page millimetres | 2026-12-04 | used | Led to WebKit bug 249886. |
+| 52 | Web search (R5): Safari print SVG mm | search:Safari print SVG mm | 2026-12-04 | used | Led to WebKit bug 164201. |
+| 53 | Web search (R5): Firefox print fit-to-page-width SVG mm | search:Firefox print fit-to-page-width SVG mm | 2026-12-04 | not relevant | Bugzilla items, none decisive. |
+| 54 | Web search (R5): Chrome print scale default | search:Chrome print scale default | 2026-12-04 | not relevant | Not decisive; replaced by experiment. |
+| 55 | Web search (R5): Playwright headless WebKit WebGL Linux | search:Playwright headless WebKit WebGL Linux | 2026-12-04 | not relevant | Mostly browser-vendor bugs. |
+| 56 | Web search (R5): Playwright headless Firefox WebGL null Linux CI | search:Playwright headless Firefox WebGL null Linux CI | 2026-12-04 | not relevant | Third-party aggregators. |

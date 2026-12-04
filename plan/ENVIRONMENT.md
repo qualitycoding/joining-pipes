@@ -6,8 +6,8 @@ Every pin below was looked up at planning time (1.3.6); the lookup outputs are c
 
 | Item | Pin | Existence check | Used for |
 |---|---|---|---|
-| Node.js | 22.23.5 | sandbox `node --version` (s14); `actions/node-versions` tag `22.23.5-43134205651` (s03) | build, tests, CI (`setup-node` `node-version: 22.23.5`) |
-| npm | 10.9.9 (ships with Node 22.23.5 in the sandbox) | s14 | `npm ci` |
+| Node.js | 26.14.0 (LTS line 26 'Lithium'; changed from 22.23.5 at the owner's request, D-029) | `actions/node-versions` tag `26.14.0-46561881984` (s23); npm package `node@26.14.0` installs and runs in the sandbox (s24) | build, tests, CI (`setup-node` `node-version: 26.14.0`) |
+| npm | the npm bundled with Node 26.14.0 in CI; in the sandbox the system npm 10.9.9 ran under Node 26.14.0 (s24) | s24 | `npm ci` (lockfileVersion 3) |
 | Python | 3.13.x (any 3.10 or later runs the schema script) | s14 | `scripts/check_knowledge_schema.py` |
 | GNU coreutils `sha256sum` | 9.4 | s14 | freeze check |
 | git | 2.43.0 | s14 | all steps |
@@ -19,9 +19,9 @@ Every pin below was looked up at planning time (1.3.6); the lookup outputs are c
 | Package | Pin | Licence | Check |
 |---|---|---|---|
 | three | 0.187.0 | MIT | s03 (`npm view`) |
-| vite | 8.4.1 | MIT | s03; engines node ^20.19.0 or >=22.12.0 |
-| vitest | 5.1.2 | MIT | s03; engines node ^22.12.0; peer vite ^6.4/^7/^8 |
-| jsdom | 31.0.1 | MIT | s03; engines node ^22.22.2 |
+| vite | 8.4.1 | MIT | s03, s23; engines node ^20.19.0 or >=22.12.0 |
+| vitest | 5.1.2 | MIT | s03, s23; engines node ^22.12.0, ^24.0.0 or >=26.0.0; peer vite ^6.4/^7/^8 |
+| jsdom | 31.0.1 | MIT | s03, s23; engines node ^22.22.2, ^24.15.0 or >=26.0.0 |
 | @playwright/test | 1.65.2 | Apache-2.0 | s03 |
 
 `npm audit --audit-level=high` reported 0 vulnerabilities for this set on 2026-12-04 (s21).
@@ -50,7 +50,14 @@ Runner label: `ubuntu-24.04` (C-020). The workflows are `plan/templates/ci.yml` 
 
 ARM64, libc-variant and oldest-toolchain jobs (3.9 default extras): waived by D-013 (browser-only static site; no native code; one supported Node pin).
 
-## Setup commands (verified in the planning sandbox, s14)
+## Setup commands (verified in the planning sandbox under Node 22 (s14) and under Node 26.14.0 (s24))
+
+If `node --version` in the sandbox is not 26.x, install the pin from the npm registry first (verified, s24):
+
+```bash
+mkdir -p "$HOME/node26" && npm install --prefix "$HOME/node26" --no-audit --no-fund node@26.14.0
+export PATH="$HOME/node26/node_modules/node/bin:$PATH"   # then: node --version  →  v26.14.0
+```
 
 ```bash
 cd <repository root>

@@ -9,5 +9,6 @@ Knowledge store (`qualitycoding/knowledge`):
 - `subject:svg-print-scale`: printing SVG at true physical size in browsers
 - `subject:vite-threejs-bundling`: bundling three.js with Vite and splitting it out of the entry chunk
 - `subject:playwright-headless-webgl`: WebGL availability in headless Playwright browsers
+- `subject:nodejs-release-lines`: Node.js release lines, LTS status and end-of-life dates
 
 Lesson store (`qualitycoding/Lessons`): `domain:geometry`, `domain:pipe-fabrication`, `tech:threejs`, `tech:svg`, `tech:github-pages`, with the same meanings.

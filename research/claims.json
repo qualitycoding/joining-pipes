@@ -561,7 +561,7 @@
  },
  {
   "id": "C-018",
-  "claim": "npm has vite 8.4.1 (node ^20.19 or >=22.12), vitest 5.1.2 (node ^22.12, peer vite ^6.4/^7/^8), @playwright/test 1.65.2, three 0.187.0 (MIT), jsdom 31.0.1 (node ^22.22.2), @vitest/coverage-v8 5.1.2; Node v22.23.5 satisfies all.",
+  "claim": "npm has vite 8.4.1 (node ^20.19 or >=22.12), vitest 5.1.2 (node ^22.12, ^24 or >=26; peer vite ^6.4/^7/^8), @playwright/test 1.65.2 (node >=20), three 0.187.0 (MIT), jsdom 31.0.1 (node ^22.22.2, ^24.15 or >=26); Node 26.14.0 satisfies all (and so did 22.23.5).",
   "kind": "software",
   "load_bearing": true,
   "sources": [
@@ -580,6 +580,15 @@
     "title": "Planning spike s03_pins.out",
     "version": "",
     "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s23_node26_pins.out",
+    "doi": "",
+    "title": "Planning spike s23_node26_pins.out",
+    "version": "",
+    "locator": "engines",
     "accessed": "2026-12-04",
     "tier": 1
    }
@@ -852,6 +861,65 @@
   "informs": [
    "D-028",
    "T-015"
+  ]
+ },
+ {
+  "id": "C-027",
+  "claim": "Node.js 26 ('Lithium') is an LTS line (released May 2026, LTS from October 2026, security support until 30 April 2029); 26.14.0 is its newest release on 2026-12-04, available to actions/setup-node (node-versions tag 26.14.0-46561881984) and installable in the sandbox from the npm package node@26.14.0, under which the full planning green proof passes.",
+  "kind": "software",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "https://nodejs.org/about/releases/",
+    "doi": "",
+    "title": "Node.js Releases",
+    "version": "",
+    "locator": "release table: v26 Lithium LTS",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "https://endoflife.date/nodejs",
+    "doi": "",
+    "title": "endoflife.date: Node.js",
+    "version": "",
+    "locator": "row 26",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "https://nodejs.org/en/blog/release/v26.0.0",
+    "doi": "",
+    "title": "Node.js 26.0.0 (Current)",
+    "version": "",
+    "locator": "announcement",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s23_node26_pins.out",
+    "doi": "",
+    "title": "Planning spike s23_node26_pins.out",
+    "version": "",
+    "locator": "node-versions tags, npm node@26",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "research/spikes/s24_node26_green.out",
+    "doi": "",
+    "title": "Planning spike s24_node26_green.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "corroborated",
+  "evidence_class": "n/a",
+  "contradicted_by": [],
+  "informs": [
+   "D-029"
   ]
  }
 ]

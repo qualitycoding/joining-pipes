@@ -51,6 +51,12 @@ S = [
  ("actions/runner-images README, GitHub", "https://github.com/actions/runner-images", "2026-12-04", "1", "used", "ubuntu-24.04 is a current x64 label; ubuntu-latest maps to it.", "C-020", NR, "read only", "none"),
  ("actionlint-py 1.7.9.24 (PyPI)", "https://pypi.org/project/actionlint-py/", "1.7.9.24", "1", "used", "Wrapper that installs actionlint 1.7.9, used to lint the workflow templates.", "none", NR, "read only", "pip install"),
  ("SymPy 1.14.0 (PyPI)", "https://pypi.org/project/sympy/", "1.14.0", "1", "used", "Computer algebra used by spike S01.", "C-001 to C-005", NR, "read only", "pip install"),
+ ("Node.js Releases, OpenJS Foundation", "https://nodejs.org/about/releases/", "2026-12-04", "1", "used", "Release table lists v26 'Lithium' as LTS and describes the move to one major release a year from 27.", "C-027", NR, "read only", "search result text"),
+ ("Evolving the Node.js Release Schedule, Node.js Releasers", "https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule", "2026", "1", "corroborating", "Node 26 released April 2026 and enters LTS in October 2026; from 27 every release becomes LTS.", "C-027", NR, "read only", "search result text"),
+ ("Node.js 26.0.0 (Current) release notes", "https://nodejs.org/en/blog/release/v26.0.0", "2026-05-05", "1", "corroborating", "Announces Node 26 and its planned October LTS entry.", "C-027", NR, "read only", "search result text"),
+ ("endoflife.date: Node.js", "https://endoflife.date/nodejs", "2026-10", "3", "used", "Node 26 security support ends 30 April 2029.", "C-027", NR, "read only", "search result text"),
+ ("npm package node@26.14.0", "https://registry.npmjs.org/node", "26.14.0", "1", "used", "Installs the Node 26.14.0 binary in the sandbox (s24).", "C-027", NR, "read only", "npm install"),
+ ("Web search: Node.js 26 LTS release schedule end of life", "search:Node.js 26 LTS release schedule end of life", ACC, "4", "used", "Led to the Node.js release pages and endoflife.date.", "C-027", "n/a", "n/a", "none"),
  ("Web search: CSS absolute length units mm 96 px per inch", "search:CSS absolute length units mm 96 px per inch W3C CSS Values", ACC, "4", "used", "Led to the W3C tips page.", "C-012", "n/a", "n/a", "none"),
  ("Web search: GitHub Pages custom workflow deploy-pages permissions", "search:GitHub Pages custom workflow deploy-pages permissions pages write id-token", ACC, "4", "used", "Led to GitHub Docs and the deploy-pages README.", "C-014", "n/a", "n/a", "none"),
  ("Web search: print SVG actual size browser scale", "search:print SVG actual size browser scale 100% fit to page millimetres", ACC, "4", "used", "Led to WebKit bug 249886.", "C-013", "n/a", "n/a", "none"),
@@ -77,7 +83,7 @@ def register():
             "tags: [subject:pipe-intersection-geometry, domain:pipe-fabrication, tech:github-pages, phase:research, kind:source-register]",
             "applies_to_version: version-independent",
             f"source: {{ url: \"\", doi: \"\", title: \"Source register, run {RUN}\", locator: \"table below\", accessed: {ACC}, tier: n/a }}",
-            "confidence: verified", "derived_from: [" + ", ".join(f"C-{i:03d}" for i in range(1, 27)) + "]",
+            "confidence: verified", "derived_from: [" + ", ".join(f"C-{i:03d}" for i in range(1, 28)) + "]",
             "discovered_by: planner", f"run: {RUN}", "recorded_at: 2026-12-04T18:00:00Z", "---"]
     tbl = ["| # | Source (title, owner) | URL or DOI | Version or date | Accessed | Tier | Outcome | Content (own words) | Claims | Licence or terms (read where) | Permitted use | Access notes |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -89,6 +95,7 @@ SUBJ = {
  "mathematical": "subject:pipe-intersection-geometry", "numerical": "subject:pipe-intersection-geometry",
 }
 TAGS = {
+ "C-027": "subject:nodejs-release-lines, tech:nodejs",
  "C-009": "subject:pipe-intersection-geometry, tech:nodejs", "C-010": "subject:vite-threejs-bundling, tech:vite, tech:threejs",
  "C-011": "subject:sandbox-environment, tech:playwright", "C-012": "subject:svg-print-scale, tech:svg", "C-013": "subject:svg-print-scale, tech:svg",
  "C-014": "subject:github-pages, tech:github-actions", "C-015": "subject:github-pages, tech:github-actions", "C-016": "subject:github-pages, tech:github-actions",
@@ -97,7 +104,7 @@ TAGS = {
  "C-021": "subject:playwright-headless-webgl, tech:playwright", "C-022": "subject:vite-vitest-node-compat, tech:vitest",
  "C-023": "subject:github-access-from-sandbox, tech:github", "C-024": "subject:svg-print-scale, tech:svg",
 }
-VER = {"C-010": "vite 8.4.1, three 0.187.0", "C-011": "Playwright 1.65.2", "C-014": "actions/deploy-pages v5.0.1", "C-015": "actions/configure-pages v6.0.0",
+VER = {"C-027": "Node.js 26.14.0 (2026-12-04)", "C-010": "vite 8.4.1, three 0.187.0", "C-011": "Playwright 1.65.2", "C-014": "actions/deploy-pages v5.0.1", "C-015": "actions/configure-pages v6.0.0",
        "C-016": "actions/upload-pages-artifact v5.0.0", "C-017": "tags as listed", "C-018": "npm registry 2026-12-04", "C-019": "session proxy 2026-12-04",
        "C-020": "runner-images 2026-12-04", "C-021": "Playwright 1.65.2", "C-022": "vitest 5.1.2, jsdom 31.0.1", "C-023": "session proxy 2026-12-04",
        "C-009": "Node v22.23.5", "C-024": "Chrome 158, Firefox main 4158417d"}
