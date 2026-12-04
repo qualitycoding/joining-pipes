@@ -23,12 +23,12 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   3. Probe every tool named in `plan/ENVIRONMENT.md` and write present/absent with its version to `EXECUTION_LOG.md`: `node --version` (must print `v22.y.z` with `v22.22.2` ≤ version < `v23`, the narrowest engines range of the pinned packages; otherwise halt with BLOCKED.md naming the version found), `npm --version`, `python3 --version`, `sha256sum --version | head -1`, `git --version`, `gh --version | head -1`, `google-chrome --version` (absence only disables local browser runs), `actionlint -version` (optional; absent means S-REVIEW installs it per ENVIRONMENT.md).
   4. `npm ci`
   5. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
-  6. Red check (the stubs are still in place): `npx vitest run --reporter=json --outputFile=/tmp/red.json; python3 -c "import json; d=json.load(open('/tmp/red.json')); m=[a for f in d['testResults'] for a in f['assertionResults']]; bad=[a['fullName'] for a in m if a['status']!='failed' or not any('not implemented' in x for x in a['failureMessages'])]; print(d['numTotalTests'], len(bad)); raise SystemExit(0 if d['numTotalTests']==115 and not bad else 1)"` must print `115 0` and exit 0 (a crash that collects no tests fails it).
+  6. Red check (the stubs are still in place): `npx vitest run --reporter=json --outputFile=/tmp/red.json; python3 -c "import json; d=json.load(open('/tmp/red.json')); m=[a for f in d['testResults'] for a in f['assertionResults']]; bad=[a['fullName'] for a in m if a['status']!='failed' or not any('not implemented' in x for x in a['failureMessages'])]; print(d['numTotalTests'], len(bad)); raise SystemExit(0 if d['numTotalTests']==123 and not bad else 1)"` must print `123 0` and exit 0 (a crash that collects no tests fails it).
   7. Access: `git ls-remote origin HEAD`; `gh api repos/qualitycoding/joining-pipes --jq '.permissions.push'` must print `true`; `gh api "repos/qualitycoding/joining-pipes/actions/runs?per_page=1" --jq .total_count` must print a number; for each store `qualitycoding/Lessons` and `qualitycoding/knowledge`: make it reachable with push rights in your environment (in a Claude Code cloud session that means the session's repository tool with push access; elsewhere, your GitHub credentials), then `git ls-remote https://github.com/qualitycoding/<store> HEAD` must answer and `gh api repos/qualitycoding/<store> --jq .permissions.push` must print `true` (if push is missing, record it; it matters only at S-KNOW, whose bundle fallback covers it).
   8. push-and-verify.
 - Outputs: `impl-<run_id>` on the remote; `EXECUTION_LOG.md`; `DEVIATIONS.md`
 - Evidence produced: none
-- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 10 files; action 6 prints `115 0` and exits 0; every access check in action 7 passes except a missing push right on a store, which is recorded and does not fail this step (S-KNOW's bundle fallback covers it); `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
+- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 11 files; action 6 prints `123 0` and exits 0; every access check in action 7 passes except a missing push right on a store, which is recorded and does not fail this step (S-KNOW's bundle fallback covers it); `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
 - Checkpoint: `state.json` `phase: "implementation"`, `completed += ["S-000"]`, `environment_class` re-probed (ephemeral unless shown otherwise)
 - On failure: halt and write `BLOCKED.md` listing each failed check with its output; start no delivery work.
 - Gate: none
@@ -47,8 +47,8 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   3. `npx vitest run tests/unit/geometry.test.js tests/unit/perf.test.js`
   4. push-and-verify.
 - Outputs: `src/geometry.js`
-- Evidence produced: T-001, T-002, T-003, T-004, T-005, T-006, T-008, T-010, T-011
-- Done when: action 3 reports 35 tests passed and none failed or skipped (geometry.test.js 33, perf.test.js 2; counts taken from the planning prototype run, `research/spikes/s09_prototype.out`; a different count means a test was not collected, lesson L-20261128T012000Z); perf 2 tests passed with the logged best times ≤ 20 ms; `src/geometry.js` exports the seven names.
+- Evidence produced: T-001, T-002, T-003, T-004, T-005, T-006, T-008 (including `result.params`, D-026), T-010, T-011
+- Done when: action 3 reports 36 tests passed and none failed or skipped (geometry.test.js 34, perf.test.js 2; counts taken from the planning prototype run, `research/spikes/s09_prototype.out`; a different count means a test was not collected, lesson L-20261128T012000Z); perf 2 tests passed with the logged best times ≤ 20 ms; `src/geometry.js` exports the seven names.
 - Checkpoint: `completed += ["S-001"]`
 - On failure: compare with the spike formulas (`research/spikes/s02_worked_example.mjs`); if the code matches the formula and a test still fails, follow the first decision rule on frozen-test failures in `plan/DECISIONS.md`, section "Decision rules" — write `TEST_CHALLENGE.md`, never edit the test.
 - Gate: G-BUDGET (conditional, budget miss only)
@@ -81,16 +81,16 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Depends on: S-002
 - Inputs: `src/patterns.js` (stub); D-005, D-006, D-025
 - Actions:
-  1. Implement `templateSvg`, `holeSvg` and `tilePages` per D-005, D-006 and D-025: root `width`/`height` in mm, `viewBox` in mm, paths with `data-curve` and `M`/`L` commands, every coordinate through one formatter that throws `Error('non-finite coordinate')`, 20 mm margins, scale bar `line[data-role="scale-bar"]` 100 mm long, the wrap-width text with one decimal, tile frames and footers.
+  1. Implement `templateSvg`, `holeSvg`, `tilePages` and the `VERSION` constant per D-005, D-006, D-025 and D-026 (design line, orientation texts, labelled ticks, datum, centreline and work-plane lines, torch instruction, 35 mm tile footer): root `width`/`height` in mm, `viewBox` in mm, paths with `data-curve` and `M`/`L` commands, every coordinate through one formatter that throws `Error('non-finite coordinate')`, 20 mm margins, scale bar `line[data-role="scale-bar"]` 100 mm long, the wrap-width text with one decimal, tile frames and footers.
   2. `npx vitest run tests/unit/patterns.test.js tests/unit/tiles.test.js`
   3. push-and-verify.
 - Outputs: `src/patterns.js`
-- Evidence produced: T-009, T-014
-- Done when: the run reports 13 tests passed (patterns.test.js 8, tiles.test.js 5) and none failed or skipped; no field input string can reach the output (the functions take only the `computeAll` result).
+- Evidence produced: T-009, T-014, T-015
+- Done when: the run reports 18 tests passed (patterns.test.js 13, tiles.test.js 5) and none failed or skipped; no field input string can reach the output (the functions take only the `computeAll` result).
 - Checkpoint: `completed += ["S-003"]`
 - On failure: as S-001.
 - Gate: none
-- Relevant decisions/claims: D-005, D-006, D-025, C-012, C-013, C-024
+- Relevant decisions/claims: D-005, D-006, D-025, D-026, C-012, C-013, C-024
 - Lessons applied: none
 - Exclusive resources: none
 
@@ -100,18 +100,18 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Depends on: S-002, S-003
 - Inputs: `index.html` (stub); `src/app.js` (stub); `src/main.js`; D-007 to D-010, D-023, D-025
 - Actions:
-  1. Write `index.html` (British English, `lang="en-GB"`, keep `<title>Joining pipes</title>` and `<link rel="icon" href="data:,">`): a heading; a short help paragraph (what the patterns are; set-on and set-in; print at 100 % / Actual size with 'Fit to page' off, measure the 100 mm bar on every sheet before cutting; Safari prints millimetres about 7 % large, so use another browser for printing; the templates show the outside (solid), inside (dashed) and safe cutting line (thick)); a form with text inputs `#angle`, `#mainOd`, `#mainWall`, `#branchOd`, `#branchWall`, `#offset` (each with a `<label>` and units, `inputmode="decimal"`) and `<select id="seating">` with options `set-on` (label 'Set-on: branch rests on the main pipe') and `set-in` (label 'Set-in: branch passes through the wall'); `<ul id="errors" hidden>`; sections with `#template`, `#download-template`, `#hole`, `#download-hole`; `<button id="print-tiles">Print on A4 pages</button>`; `#view3d`; `<div id="print-area"></div>`; CSS: pattern SVGs `width: 100%; height: auto` (D-023), a layout with no horizontal overflow at 375 px, and the print rules of D-025.
-  2. Implement `startApp(doc, win)` in `src/app.js` per D-007 (3D lazy load and fallback, `no3d=1`), D-008 (errors, `aria-invalid`, clearing every drawing), D-009 (ids, dataset `ready`, `renderCount`, `renderMs`, downloads with object URLs revoked after `a.click()`), D-010 (URL state with `history.replaceState`, fields filled from the URL through `.value` only), D-025 (`#print-tiles` fills `#print-area` and calls `win.print()`). Use `textContent` or `replaceChildren` with nodes for all text; `innerHTML` only for SVG strings produced by `src/patterns.js`.
+  1. Write `index.html` (British English, `lang="en-GB"`, keep `<title>Joining pipes</title>` and `<link rel="icon" href="data:,">`): a heading; a short help paragraph (what the patterns are; set-on and set-in; print at 100 % / Actual size with 'Fit to page' off, measure the 100 mm bar on every sheet before cutting; Safari prints millimetres about 7 % large, so use another browser for printing; the templates show the outside (solid), inside (dashed) and safe cutting line (thick)); a form with text inputs `#angle`, `#mainOd`, `#mainWall`, `#branchOd`, `#branchWall`, `#offset` (each with a `<label for=…>` and units, `inputmode="decimal"`; the angle and offset labels exactly as D-026) and `<select id="seating">` with options `set-on` (label 'Set-on: branch rests on the main pipe') and `set-in` (label 'Set-in: branch passes through the wall'); `<ul id="errors" hidden>`; sections with `#template`, `#download-template`, `#hole`, `#download-hole`; `<button id="print-tiles">Print on A4 pages</button>`; `#view3d`; `<div id="print-area"></div>`; CSS: pattern SVGs `width: 100%; height: auto` (D-023), a layout with no horizontal overflow at 375 px, and the print rules of D-025.
+  2. Implement `startApp(doc, win)` in `src/app.js` per D-007 (3D lazy load and fallback, `no3d=1`), D-008 (errors, `aria-invalid`, clearing every drawing), D-009 (ids, dataset `ready`, `renderCount`, `renderMs`, downloads with object URLs revoked after `a.click()`), D-010 (URL state with `history.replaceState`, fields filled from the URL through `.value` only), D-025 and D-027 (`#print-area` emptied on every redraw, rebuilt by `#print-tiles` and on `beforeprint`, 60-tile cap, `try`/`catch` around drawing with the fixed failure message and `data-render-error`). Use `textContent` or `replaceChildren` with nodes for all text; `innerHTML` only for SVG strings produced by `src/patterns.js`.
   3. `npx vitest run` (whole unit suite).
   4. `npm run build` (must succeed although `src/scene3d.js` is still the stub; `scripts/check-build.mjs` is not expected to pass until S-005).
   5. push-and-verify.
 - Outputs: `index.html`, `src/app.js`
-- Evidence produced: T-012, T-013
-- Done when: the whole unit suite reports 115 tests passed in 6 files and none failed or skipped (app.test.js 8); `npm run build` exits 0.
+- Evidence produced: T-012, T-013, T-016, T-017; T-028 (browser, S-005 onwards)
+- Done when: the whole unit suite reports 123 tests passed in 7 files and none failed or skipped (app.test.js 9, app-errors.test.js 1); `npm run build` exits 0.
 - Checkpoint: `completed += ["S-004"]`
 - On failure: as S-001.
 - Gate: G-BUDGET (conditional, budget miss only)
-- Relevant decisions/claims: D-007 to D-010, D-023, D-025, C-022
+- Relevant decisions/claims: D-007 to D-010, D-023, D-025, D-026, D-027, C-022
 - Lessons applied: L-20261128T175500Z-page-wiring-untested-below-pure-helpers (T-012 drives the page script), L-20261102T230300Z-dom-append-given-arrays-dropped-content, L-20261107T135500Z-shallow-flatten-rendered-object-text (T-013), L-20261009T191400Z-worker-never-terminated-and-cancel-paths-untested-until-fake-session-tests (object URLs revoked, scene disposed on error)
 - Exclusive resources: none
 
@@ -127,7 +127,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   4. push-and-verify.
 - Outputs: `src/scene3d.js`
 - Evidence produced: T-030; T-020 to T-027 in Chromium (local)
-- Done when: `check-build.mjs` exits 0 and prints the entry and three chunk sizes; the unit suite still passes; if Chrome is present, every Chromium and mobile-Chromium test passes (skips as designed: T-021 in mobile, T-024, T-026, T-027 in mobile); if Chrome is absent, the browser tests are listed as "implemented, unverified" in `EXECUTION_LOG.md` until S-CI.
+- Done when: `check-build.mjs` exits 0 and prints the entry and three chunk sizes; the unit suite still passes; if Chrome is present, every Chromium and mobile-Chromium test passes (skips as designed: T-021, T-024, T-026, T-027 in mobile-chromium); if Chrome is absent, the browser tests are listed as "implemented, unverified" in `EXECUTION_LOG.md` until S-CI.
 - Checkpoint: `completed += ["S-005"]`
 - On failure: as S-001; for a bundle-size miss, move code out of the entry chunk (never raise the budget without a gate).
 - Gate: G-BUDGET (conditional, budget miss only)
@@ -143,7 +143,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Actions:
   1. `LICENSE`: the Apache License 2.0 text. Obtain it with `curl -fsSL https://www.apache.org/licenses/LICENSE-2.0.txt -o LICENSE`; if that host is unreachable, copy `node_modules/@playwright/test/LICENSE` (Apache-2.0 full text); then run `sed -i 's/\r$//' LICENSE` and, as its own command, `grep -q 'Apache License' LICENSE && grep -q 'TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION' LICENSE` (exit 0 required; leading blank lines or spaces are fine); record which source was used in `DEVIATIONS.md` if the fallback was taken. `.gitattributes` keeps `LICENSE` at LF.
   2. `THIRD_PARTY_NOTICES.md`: three.js 0.187.0, MIT, with the copyright notice and licence text copied from `node_modules/three/LICENSE`.
-  3. `README.md` in British English: what the app does; the live URL `https://qualitycoding.github.io/joining-pipes/`; inputs and their limits (D-008); set-on and set-in; how to print (A4 tiles, 100 %, measure the bar; Safari caveat); out-of-scope items (A-012); development commands from `plan/ENVIRONMENT.md`; the research note's path; licence.
+  3. `README.md` in British English: what the app does; the live URL `https://qualitycoding.github.io/joining-pipes/`; inputs and their limits (D-008); set-on and set-in; how to print (A4 tiles, 100 %, measure the bar; Safari caveat); out-of-scope items (A-012); that set-on with equal outside diameters needs the branch wall at least as thick as the main wall (D-008 `penetration`, pre-mortem P1-10); maintenance notes (Node 22 reaches end of life in April 2027: update the Node pin and engines together; `npm audit` failures in CI need a dependency update — pre-mortem P1-15); development commands from `plan/ENVIRONMENT.md`; the research note's path; licence.
   4. Write every repository path in `README.md` inside backticks (do not mention `.github/workflows` files; they arrive in S-CI); then `git add -A` and run, as its own command, `python3 scripts/check-readme-paths.py`. It must exit 0 (it fails if no path is found, so it cannot pass vacuously).
   5. push-and-verify.
 - Outputs: `LICENSE`, `THIRD_PARTY_NOTICES.md`, `README.md`
@@ -225,14 +225,14 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Inputs: `impl-<run_id>`; D-015, D-019
 - Actions:
   1. `git fetch origin main:refs/remotes/origin/main`; if `origin/main` is not an ancestor of HEAD (`git merge-base --is-ancestor origin/main HEAD` fails), `git merge origin/main`, then `sha256sum -c tests/FROZEN_MANIFEST.sha256` and `npx vitest run`; a conflict in a frozen file → `TEST_CHALLENGE.md`.
-  2. `git switch -c pr-<run_id>`; `git rm -r --cached --quiet --ignore-unmatch research premortem .checkpoints lessons knowledge PR_BODY.md` (D-015; files stay on `impl-<run_id>`); add those five paths to `.gitignore` on this branch only; commit; `git -c push.negotiate=true push -u origin pr-<run_id>`; verify with `git ls-remote`.
+  2. `git switch -c pr-<run_id>`; `git rm -r --cached --quiet --ignore-unmatch research premortem .checkpoints lessons knowledge PR_BODY.md` (D-015; files stay on `impl-<run_id>`); add those five paths to `.gitignore` on this branch only, anchored to the root (`/research/`, `/premortem/`, `/.checkpoints/`, `/lessons/`, `/knowledge/`, `/PR_BODY.md`, so `docs/research/` is unaffected); add at the top of `HANDOFF.md` on this branch only the line `Planning records (research/, premortem/, .checkpoints/, lessons/, knowledge/) are on branches gen-<run_id> and impl-<run_id>.`; commit; `git -c push.negotiate=true push -u origin pr-<run_id>`; verify with `git ls-remote`.
   3. `git switch impl-<run_id>`; write `PR_BODY.md` there (it never goes on `pr-<run_id>`): steps completed, gate records, `DEVIATIONS.md` summary, review report summaries, links to `gen-<run_id>` and `impl-<run_id>`, and the line "Before merging: set Settings → Pages → Source to GitHub Actions."
   4. `gh api -X POST repos/qualitycoding/joining-pipes/pulls -f title="Pipe intersection app with flat cutting templates" -f head=pr-<run_id> -f base=main -F body=@PR_BODY.md --jq '.number'` (C-023; `gh pr create` uses GraphQL and fails here). If refused with HTTP 403, or it fails twice otherwise, open gate G-PR.
   5. Poll the check-runs for the head SHA of `pr-<run_id>` until all are completed (every 30 s, at most 40 polls): `gh api repos/qualitycoding/joining-pipes/commits/<sha>/check-runs --jq '.check_runs[] | {name, status, conclusion}'`. Expected: every check-run `success` — the `ci` jobs appear twice (push and pull_request events) and `pages` `build` once (the release dry run, D-011) — except `deploy` and `smoke`, which are `skipped` on pull requests.
   6. Record the pull-request URL and the check results in `EXECUTION_LOG.md` (on `impl-<run_id>`), push-and-verify.
 - Outputs: `pr-<run_id>` branch; pull request; `PR_BODY.md`
 - Evidence produced: none
-- Done when: the pull request exists, every check on its head SHA is `success` (skipped only for `deploy` and `smoke`), and its URL is in `EXECUTION_LOG.md`.
+- Done when: the pull request exists; the check-runs on its head SHA include, by name, `freeze`, `unit`, `build`, `audit`, `e2e (chromium)`, `e2e (firefox)`, `e2e (webkit)`, `e2e (mobile-chromium)`, `e2e (mobile-webkit)` and the `pages` `build`, each with at least one `success` and none `failure` (a missing name fails this step); only `deploy` and `smoke` are `skipped`; the pull-request URL is in `EXECUTION_LOG.md`.
 - Checkpoint: `completed += ["S-INTEGRATE"]`, `pull_request: <number>`
 - On failure: fix on `impl-<run_id>`, then re-create the pull-request branch: `git switch -C pr-<run_id> impl-<run_id>`, repeat the `git rm --cached` and `.gitignore` edit of action 2 (its list includes `PR_BODY.md`), commit, `git push --force-with-lease origin pr-<run_id>` (force-pushing this branch only is allowed; never force-push `main`); never merge.
 - Gate: G-PR (conditional)
@@ -281,7 +281,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Profile: software
 - Depends on: S-RETRO
 - Inputs: `lessons/`, `knowledge/`, `knowledge/TAXONOMY_ADDITIONS.md`
-- Actions: follow "S-KNOW" in `HANDOFF.md` (gate G-003, store layout, indexes, retries, bundle fallback). Regenerate indexes with each store's own script: `python3 scripts/build_index.py` run from the store's root (both stores ship it), then `python3 scripts/check_knowledge_schema.py` there; add the tags in `knowledge/TAXONOMY_ADDITIONS.md` to each store's `TAXONOMY.md` in the same commit.
+- Actions: follow "S-KNOW" in `HANDOFF.md` (gate G-003, store layout, indexes, retries, bundle fallback). Read each store's `scripts/build_index.py` and `scripts/check_knowledge_schema.py` before running them (Rule 16: they come from a repository, and the session holds push credentials); then regenerate indexes with `python3 scripts/build_index.py` run from the store's root (both stores ship it), then `python3 scripts/check_knowledge_schema.py` there; add the tags in `knowledge/TAXONOMY_ADDITIONS.md` to each store's `TAXONOMY.md` in the same commit.
 - Outputs: commits in `qualitycoding/Lessons` and `qualitycoding/knowledge`, or bundles
 - Evidence produced: none
 - Done when: as stated in HANDOFF.md, S-KNOW.

@@ -9,28 +9,46 @@ Not implemented: HTMLCanvasElement's getContext() method: without installing the
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
- ✓ tests/unit/app.test.js (8 tests) 1295ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ tests/unit/app.test.js (9 tests) 1857ms
    ✓ T-012 page glue (7)
+     ✓ 3D panel falls back without WebGL and patterns stay 349ms
      ✓ download buttons create an SVG blob and revoke its URL 1021ms
- ✓ tests/unit/validate.test.js (59 tests) 11ms
- ✓ tests/unit/geometry.test.js (33 tests) 202ms
- ✓ tests/unit/patterns.test.js (8 tests) 405ms
- ✓ tests/unit/tiles.test.js (5 tests) 435ms
-   ✓ T-014 tiled A4 pages (5)
-     ✓ template, large pipes 307ms
+ ✓ tests/unit/geometry.test.js (34 tests) 165ms
+ ✓ tests/unit/validate.test.js (59 tests) 9ms
+ ✓ tests/unit/tiles.test.js (5 tests) 437ms
+ ✓ tests/unit/patterns.test.js (13 tests) 383ms
+ ✓ tests/unit/app-errors.test.js (1 test) 69ms
 stdout | tests/unit/perf.test.js > T-011 computeAll default: best of 20 runs <= 20 ms
-T-011 default: best 1.61 ms
+T-011 default: best 1.62 ms
 
 stdout | tests/unit/perf.test.js > T-011 computeAll equalDiameters: best of 20 runs <= 20 ms
-T-011 equalDiameters: best 1.60 ms
+T-011 equalDiameters: best 1.50 ms
 
- ✓ tests/unit/perf.test.js (2 tests) 131ms
+ ✓ tests/unit/perf.test.js (2 tests) 120ms
 
- Test Files  6 passed (6)
-      Tests  115 passed (115)
-   Start at  17:51:53
-   Duration  4.20s (tests 67%, environment 29%, transform 2%, import 1%)
+ Test Files  7 passed (7)
+      Tests  123 passed (123)
+   Start at  18:11:16
+   Duration  5.85s (tests 57%, environment 39%, transform 2%, import 1%)
 
-    Isolate  6 workers spawned · ~254ms startup each (spawn + environment, per file)
-             at least ~1.27s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  7 workers spawned · ~363ms startup each (spawn + environment, per file)
+             at least ~2.18s faster with isolate: false — reuses workers across files instead of one per file
 

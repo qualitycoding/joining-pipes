@@ -151,6 +151,33 @@ describe('T-012 page glue', () => {
   });
 });
 
+describe('T-016 print area follows the current design (D-027)', () => {
+  test('beforeprint builds tiles of the current design; invalid input empties it', () => {
+    const area = document.createElement('div');
+    area.id = 'print-area';
+    document.body.append(area);
+    const btn = document.createElement('button');
+    btn.id = 'print-tiles';
+    btn.type = 'button';
+    document.body.append(btn);
+    startApp(document, window);
+    window.dispatchEvent(new window.Event('beforeprint'));
+    expect(area.querySelectorAll('.sheet').length).toBeGreaterThanOrEqual(3);
+    expect(area.textContent).toContain('angle 45°');
+    setField('angle', 'abc');
+    expect(area.querySelectorAll('.sheet').length).toBe(0);
+    window.dispatchEvent(new window.Event('beforeprint'));
+    expect(area.querySelectorAll('.sheet').length).toBe(0);
+    expect(area.textContent).toContain('No valid design to print.');
+    expect(btn.disabled).toBe(true);
+    setField('angle', '30');
+    expect(area.querySelectorAll('.sheet').length).toBe(0);
+    window.dispatchEvent(new window.Event('beforeprint'));
+    expect(area.textContent).toContain('angle 30°');
+    expect(area.textContent).not.toContain('angle 45°');
+  });
+});
+
 describe('T-013 rendered text never shows stringified values', () => {
   test('valid and invalid states', () => {
     startApp(document, window);

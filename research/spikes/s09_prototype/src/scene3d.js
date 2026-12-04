@@ -22,5 +22,5 @@ export function mountScene(container, result) {
     line = new Line(g, new LineBasicMaterial({ color: 0xcc0000 })); scene.add(line); renderer.render(scene, cam);
   };
   build(result);
-  return { update: build, dispose: () => { renderer.dispose(); renderer.domElement.remove(); } };
+  return { update: build, dispose: () => { renderer.forceContextLoss(); renderer.dispose(); renderer.domElement.remove(); } };
 }

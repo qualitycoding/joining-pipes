@@ -1,6 +1,6 @@
 // FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // End-to-end tests against the production build served at /joining-pipes/ (playwright.config.js).
-// IDs: T-020 to T-027 (plan/TRACEABILITY.md). WebGL is asserted only in Chromium (D-016, C-021).
+// IDs: T-020 to T-028 (plan/TRACEABILITY.md). WebGL is asserted only in Chromium (D-016, C-021).
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -122,4 +122,11 @@ test('T-027 "Print on A4 pages" lays out 180 mm sheets and calls print once', as
   for (const w of widths) expect(Math.abs(w - (180 * 96) / 25.4)).toBeLessThanOrEqual(1);
   await page.emulateMedia({ media: 'screen' });
   await expect(page.locator('#print-area')).toBeHidden();
+});
+
+test('T-028 the angle and offset are defined in their labels and the hole sheet says how to cut', async ({ page }) => {
+  await ready(page);
+  await expect(page.locator('label[for="angle"]')).toContainText('Angle between the pipe centrelines (degrees, 90 = square tee)');
+  await expect(page.locator('label[for="offset"]')).toContainText('Offset of the branch centreline (mm, positive towards the offset side)');
+  await expect(page.locator('#hole svg text[data-role="torch"]')).toContainText('parallel to the branch axis');
 });

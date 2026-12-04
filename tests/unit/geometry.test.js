@@ -202,6 +202,10 @@ describe('T-008 seating selects the radii of D-004', () => {
     const r = computeAll(params()).radii;
     expect(r).toMatchObject({ Ro: 100, Ri: 90, ro: 50, ri: 42, Rseat: 100, rHole: 42 });
   });
+  test('computeAll returns the validated params unchanged', () => {
+    const p = params({ e: 12.5 });
+    expect(computeAll(p).params).toEqual(p);
+  });
   test('set-in', () => {
     const r = computeAll(params({ seating: 'set-in' })).radii;
     expect(r).toMatchObject({ Ro: 100, Ri: 90, ro: 50, ri: 42, Rseat: 90, rHole: 50 });

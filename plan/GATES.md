@@ -17,7 +17,8 @@ At every gate the implementer writes `GATE-<id>.md` from the template in `HANDOF
 - **Questions:**
   1. In Settings → Pages → Build and deployment, set Source to "GitHub Actions" (needed once; the session cannot change this setting).
   2. Review and merge the pull request (merge commit, not squash), or say what to change.
-  3. After the `pages` workflow on `main` finishes, open `https://qualitycoding.github.io/joining-pipes/` and say whether the page loads and draws both patterns (the session cannot reach `*.github.io`).
+  3. Optional but recommended: protect `main` (Settings → Branches) so that the `ci` checks must pass before merging (pre-mortem P1-8).
+  4. After the `pages` workflow on `main` finishes, open `https://qualitycoding.github.io/joining-pipes/` and say whether the page loads and draws both patterns (the session cannot reach `*.github.io`).
 - **Allowed responses:** round 1: `merged-pages-enabled`, `merged-pages-enabled; site-ok`, `hold: <notes>`, `stop`. A later round opened because the post-merge `pages` run failed asks 'The deployment failed in job <name> with <annotation>. Roll back, retry, or leave it?' and allows `rollback`, `retry`, `leave`.
 - **Branches:** `merged-pages-enabled` or `merged-pages-enabled; site-ok` → S-RELEASE reads the `pages` run for the merge commit and records its conclusion; `hold: <notes>` → apply the notes on `impl-<run_id>` (new commits, re-run CI, update the pull request), then reopen this gate as round 2; `stop` → no merge; S-RETRO and S-KNOW still run; `rollback` → run the rollback in `plan/OPERATIONS.md` (revert pull request; the owner merges it); `retry` → poll the re-run; `leave` → record the failure in `EXECUTION_LOG.md` and continue to S-RETRO. Round limit: 3.
 

@@ -25,7 +25,7 @@ describe('T-014 tiled A4 pages', () => {
   ])('%s', (name, p, kind, full) => {
     const res = computeAll(p);
     const { W, H } = fullSize(full(res));
-    const pageW = 180, pageH = 257, overlap = 10, winH = pageH - 25;
+    const pageW = 180, pageH = 257, overlap = 10, winH = pageH - 35;
     const tiles = tilePages(res, kind);
     const cols = Math.max(1, Math.ceil((W - overlap) / (pageW - overlap)));
     const rows = Math.max(1, Math.ceil((H - overlap) / (winH - overlap)));
@@ -54,6 +54,8 @@ describe('T-014 tiled A4 pages', () => {
       expect(root.textContent).toContain(`${t.row + 1}/${rows}`);
       expect(root.textContent).toContain(`${t.col + 1}/${cols}`);
       expect(root.textContent).toContain('100 mm scale check');
+      expect(root.querySelector(':scope > text[data-role="design"]').textContent).toContain(`angle ${p.thetaDeg}°`);
+      expect(root.querySelector(':scope > text[data-role="orientation"]')).not.toBeNull();
     });
     // The windows cover the whole sheet.
     expect((cols - 1) * (pageW - overlap) + pageW).toBeGreaterThanOrEqual(W - 1e-9);

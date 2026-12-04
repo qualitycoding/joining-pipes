@@ -17,6 +17,9 @@
 | SC-8 phone layout | T-025 (mobile-chromium, mobile-webkit, and desktop) | S-004 | `e2e` |
 | SC-9 dependencies, freeze | T-033 (`ci.yml` `audit`), T-031 (`ci.yml` `freeze`) | S-CI | `ci.yml` |
 | Rendered-text sanity | T-013 | S-004 | `unit` |
+| Sheet data, orientation, torch instruction, reference lines (D-026, pre-mortem P1-1, P1-3, P1-4, P1-6) | T-015, T-028 | S-003, S-004 | `unit`, `e2e` |
+| Print area follows the design; drawing failures leave nothing stale (D-027, P1-2, P1-11) | T-016, T-017 | S-004 | `unit` |
+| Release workflow runs the tests before deploying (P1-8) | `pages.yml` freeze and unit steps | S-CI | `pages.yml` `build` |
 | URL state (A-024, D-010) | T-012 | S-004 | `unit` |
 
 ## Test → requirement
@@ -36,7 +39,10 @@
 | T-011 | tests/unit/perf.test.js | SC-6, A-022, D-014 |
 | T-012 | tests/unit/app.test.js | SC-3, SC-4, D-007 to D-010 |
 | T-013 | tests/unit/app.test.js | rendered-text sanity (lesson L-20261107T135500Z) |
-| T-014 | tests/unit/tiles.test.js | SC-5, D-025, C-024 |
+| T-014 | tests/unit/tiles.test.js | SC-5, D-025, D-026, C-024 |
+| T-015 | tests/unit/patterns.test.js | SC-5, D-005, D-026 |
+| T-016 | tests/unit/app.test.js | SC-5, D-027 |
+| T-017 | tests/unit/app-errors.test.js | SC-3, D-027 |
 | T-020 | tests/e2e/app.spec.js | SC-4, SC-7, D-016 |
 | T-021 | tests/e2e/app.spec.js | SC-6, A-022, D-014 |
 | T-022 | tests/e2e/app.spec.js | SC-3 |
@@ -45,6 +51,7 @@
 | T-025 | tests/e2e/app.spec.js | SC-8, A-020 |
 | T-026 | tests/e2e/app.spec.js | SC-5, C-012 |
 | T-027 | tests/e2e/app.spec.js | SC-5, D-025 |
+| T-028 | tests/e2e/app.spec.js | SC-3, D-026 |
 | T-030 | scripts/check-build.mjs | SC-7, D-017 |
 | T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, freeze rules in HANDOFF.md |
 | T-032 | pages.yml `smoke` | SC-7, D-020 |

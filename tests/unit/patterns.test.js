@@ -3,7 +3,8 @@
 // T-009: SVG output format of plan/DECISIONS.md D-005 and D-006 (claim C-012).
 import { describe, test, expect } from 'vitest';
 import { computeAll } from '../../src/geometry.js';
-import { templateSvg, holeSvg } from '../../src/patterns.js';
+import { templateSvg, holeSvg, VERSION } from '../../src/patterns.js';
+import { readFileSync } from 'node:fs';
 
 const P = (o = {}) => ({ thetaDeg: 45, Dm: 200, tm: 10, Db: 100, tb: 8, e: 0, seating: 'set-on', ...o });
 
@@ -108,5 +109,46 @@ describe('T-009 non-finite input is refused', () => {
     const res = computeAll(P());
     const broken = { ...res, template: { ...res.template, od: [[0, NaN], ...res.template.od.slice(1)] } };
     expect(() => templateSvg(broken)).toThrow('non-finite coordinate');
+  });
+});
+
+describe('T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026)', () => {
+  const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version;
+  test('VERSION matches package.json and appears on the template', () => {
+    expect(templateSvg(computeAll(P()))).toContain(`joining-pipes ${VERSION}`);
+    expect(VERSION).toBe(pkgVersion);
+  });
+  test('template carries design line, orientation, labelled ticks and the datum', () => {
+    const res = computeAll(P({ e: -12.25, thetaDeg: 22.5 }));
+    const root = parse(templateSvg(res));
+    const design = root.querySelector('text[data-role="design"]').textContent;
+    for (const s of [`joining-pipes ${pkgVersion}`, 'angle 22.5°', 'main OD 200 × 10', 'branch OD 100 × 8', 'offset -12.25', 'set-on']) expect(design).toContain(s);
+    const orient = root.querySelector('text[data-role="orientation"]').textContent;
+    expect(orient).toContain('printed side out');
+    expect(orient).toContain('offset side');
+    for (const s of ['toe 0°', 'saddle 90° (offset side)', 'heel 180°', 'saddle 270°', 'toe 360°']) expect(root.textContent).toContain(s);
+    const datum = root.querySelector('line[data-role="datum"]');
+    expect(datum).not.toBeNull();
+    expect(Number(datum.getAttribute('x2')) - Number(datum.getAttribute('x1'))).toBeCloseTo(2 * Math.PI * res.radii.ro, 2);
+    expect(Number(datum.getAttribute('y1'))).toBeCloseTo(20, 3);
+  });
+  test.each([['centred', P()], ['offset beyond the bore', P({ e: 48 })], ['set-in, 90 deg', P({ seating: 'set-in', thetaDeg: 90 })]])('hole sheet: %s', (name, p) => {
+    const res = computeAll(p);
+    const root = parse(holeSvg(res));
+    const W = Number(root.getAttribute('viewBox').split(/\s+/)[2]);
+    expect(root.querySelector('text[data-role="design"]').textContent).toContain(p.seating);
+    expect(root.querySelector('text[data-role="orientation"]').textContent).toContain('right-hand side = offset side');
+    const torch = root.querySelector('text[data-role="torch"]').textContent;
+    expect(torch).toContain('parallel to the branch axis');
+    const g = (a) => ((Math.acos(Math.sin((p.thetaDeg * Math.PI) / 180) * Math.cos(a)) * 180) / Math.PI).toFixed(1);
+    const aMax = Math.max(Math.abs(res.hole.sMin), Math.abs(res.hole.sMax)) / res.radii.Ro;
+    expect(torch).toContain(`${g(0)}°`);
+    expect(torch).toContain(`${g(aMax)}°`);
+    const cl = root.querySelector('line[data-role="centreline"]');
+    expect(cl).not.toBeNull();
+    const x = Number(cl.getAttribute('x1'));
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(x).toBeLessThanOrEqual(W);
+    expect(Number(cl.getAttribute('x2'))).toBeCloseTo(x, 6);
   });
 });

@@ -99,5 +99,6 @@ export function computeAll(p) {
     radii: { Ro, Ri, ro, ri, Rseat, rHole },
     thetaRad: theta,
     e,
+    params: p,
   };
 }
