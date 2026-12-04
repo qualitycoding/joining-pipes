@@ -1,7 +1,7 @@
 {
  "run_id": "gen-20261204T153623Z-pipe-intersection-pages-app",
  "branch": "gen-20261204T153623Z-pipe-intersection-pages-app",
- "sequence": 2,
+ "sequence": 3,
  "protocol_versions": {
   "core": "4.0 (qualitycoding/skills@3f33f54fa962ea91910d57d92a2365a7ae9a591f protocols/planning-protocol.md)",
   "software-ci": "1.0",
@@ -27,8 +27,8 @@
    "default_branch": "main (created this run by the research-PDF commit)",
    "branch_protection": "none on main (404 Branch not protected)",
    "pages_api": "refused by session proxy (HTTP 403)",
-   "actions_api": "refused by session proxy (HTTP 403)",
-   "gh_cli": "GH_TOKEN invalid; git transport and repo REST reads work"
+   "actions_api": "settings path (actions/permissions) refused by the proxy (HTTP 403); actions/runs, jobs, check-runs and annotations readable (s05, s15)",
+   "gh_cli": "gh auth status reports GH_TOKEN invalid, but gh api REST calls succeed through the session proxy (s05, s15); GraphQL refused (C-023)"
   },
   "sandbox": {
    "code_execution": true,
@@ -48,13 +48,13 @@
   "T4": "claude-opus-5-5"
  },
  "tier_substitutions": [],
- "phase": "2",
- "subphase": "2E freeze done; traceability, round log, knowledge items pending",
+ "phase": "3",
+ "subphase": "3.6 cold read pass 1 resolved; pass 2 pending",
  "rounds": {
   "research": 1,
   "exploration": 0,
   "proof_review": 0,
-  "cold_read": 0,
+  "cold_read": 1,
   "premortem": 0,
   "audit": 0
  },
@@ -63,16 +63,17 @@
   "0.2",
   "0.3.6",
   "0.3.7",
-  "1.3 round 1 R0-R6 (R7 pending)",
+  "1.3 round 1 R0-R7",
+  "1.4",
   "2B",
-  "2E.2 freeze"
+  "2E",
+  "3.1-3.5",
+  "3.6 pass 1"
  ],
  "pending": [
-  "1.3 R7 source register",
-  "1.4 ENVIRONMENT.md",
-  "2E.1 traceability",
-  "3",
+  "3.6 pass 2",
   "4",
+  "4.7",
   "5"
  ],
  "not_applicable": [
@@ -104,5 +105,5 @@
  "lessons_loaded": [],
  "lessons_recorded": [],
  "knowledge_added": [],
- "updated_at": "2026-12-04T17:21:26Z"
+ "updated_at": "2026-12-04T17:40:38Z"
 }

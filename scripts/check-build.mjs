@@ -1,4 +1,4 @@
-// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; plan/HANDOFF.md, rule 2E.3)
+// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // T-030: production build checks of plan/DECISIONS.md D-017 (claim C-010).
 // Run after `npm run build`: node scripts/check-build.mjs   (exit status 0 only if every check holds)
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';

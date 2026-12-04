@@ -1,17 +1,17 @@
 
  RUN  v5.1.2 /home/claude/joining-pipes
 
- ❯ tests/unit/tiles.test.js (5 tests | 5 failed) 9ms
+ ❯ tests/unit/tiles.test.js (5 tests | 5 failed) 16ms
    ❯ T-014 tiled A4 pages (5)
-     × template, default 6ms
+     × template, default 8ms
      × hole, default 1ms
      × template, large pipes 0ms
      × hole, large pipes 0ms
      × the default template needs more than one A4 column 0ms
- ❯ tests/unit/patterns.test.js (8 tests | 8 failed) 9ms
+ ❯ tests/unit/patterns.test.js (8 tests | 8 failed) 10ms
    ❯ T-009 branch template SVG (3)
      × default 6ms
-     × equal diameters 1ms
+     × equal diameters 0ms
      × set-in offset 0ms
    ❯ T-009 main pipe hole SVG (4)
      × default 0ms
@@ -20,30 +20,27 @@
      × default set-on hole: bore 42 mm on R_o = 100 mm at 45 deg 0ms
    ❯ T-009 non-finite input is refused (1)
      × templateSvg throws on a NaN coordinate 0ms
- ❯ tests/unit/app.test.js (8 tests | 8 failed) 47ms
+ ❯ tests/unit/app.test.js (8 tests | 8 failed) 29ms
    ❯ T-012 page glue (7)
-     × first draw: both patterns, ready flag, render count and time 30ms
+     × first draw: both patterns, ready flag, render count and time 15ms
      × editing a field redraws and updates the URL 3ms
      × invalid input clears every drawing and marks the field 2ms
      × values in the URL fill the fields at start; invalid URL values show as errors 2ms
-     × 3D panel falls back without WebGL and patterns stay 2ms
+     × 3D panel falls back without WebGL and patterns stay 1ms
      × no3d=1 forces the fallback and is kept in the URL 2ms
      × download buttons create an SVG blob and revoke its URL 2ms
    ❯ T-013 rendered text never shows stringified values (1)
-     × valid and invalid states 2ms
- ❯ tests/unit/perf.test.js (2 tests | 2 failed) 7ms
-   × T-011 computeAll default: best of 20 runs <= 20 ms 5ms
-   × T-011 computeAll equalDiameters: best of 20 runs <= 20 ms 1ms
- ❯ tests/unit/geometry.test.js (33 tests | 33 failed) 18ms
+     × valid and invalid states 1ms
+ ❯ tests/unit/geometry.test.js (33 tests | 33 failed) 17ms
    ❯ T-001 coping L(phi) against the worked-example table (C-001, C-006) (8)
      × phi=0 deg 7ms
-     × phi=45 deg 0ms
+     × phi=45 deg 1ms
      × phi=90 deg 0ms
      × phi=120 deg 0ms
      × phi=135 deg 0ms
-     × phi=180 deg 0ms
+     × phi=180 deg 2ms
      × phi=270 deg 0ms
-     × returns NaN where the radicand is negative 3ms
+     × returns NaN where the radicand is negative 0ms
    ❯ T-002 unrolled hole against the worked-example table (C-003, C-006) (9)
      × phi=0 deg 1ms
      × phi=45 deg 0ms
@@ -61,7 +58,7 @@
    ❯ T-004 intersection points lie on both cylinders (C-001, C-002) (1)
      × random full-penetration cases 0ms
    ❯ T-005 equal diameters keep exact right-angle corners (C-005, D-002) (1)
-     × vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1 0ms
+     × vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1 1ms
    ❯ T-006 chord deviation of every template curve <= 0.05 mm (D-002) (7)
      × default 0ms
      × equalDiameters 0ms
@@ -76,25 +73,28 @@
    ❯ T-010 template sheet coordinates and datum (D-005) (2)
      × set-on 0ms
      × set-in offset 0ms
- ❯ tests/unit/validate.test.js (56 tests | 56 failed) 24ms
+ ❯ tests/unit/perf.test.js (2 tests | 2 failed) 6ms
+   × T-011 computeAll default: best of 20 runs <= 20 ms 4ms
+   × T-011 computeAll equalDiameters: best of 20 runs <= 20 ms 1ms
+ ❯ tests/unit/validate.test.js (56 tests | 56 failed) 14ms
    ❯ T-007a parseNumber syntax (36)
-     × accepts "45" 6ms
-     × accepts " 45 " 1ms
-     × accepts "1.5" 1ms
+     × accepts "45" 5ms
+     × accepts " 45 " 0ms
+     × accepts "1.5" 0ms
      × accepts "1,5" 0ms
-     × accepts ".5" 1ms
+     × accepts ".5" 0ms
      × accepts ",5" 0ms
      × accepts "10." 0ms
      × accepts "007" 0ms
-     × rejects "" (unsigned) 1ms
+     × rejects "" (unsigned) 0ms
      × rejects " " (unsigned) 0ms
      × rejects "abc" (unsigned) 0ms
      × rejects "1e3" (unsigned) 0ms
      × rejects "1E3" (unsigned) 0ms
-     × rejects "Infinity" (unsigned) 3ms
+     × rejects "Infinity" (unsigned) 0ms
      × rejects "-Infinity" (unsigned) 0ms
      × rejects "NaN" (unsigned) 0ms
-     × rejects "1.2.3" (unsigned) 0ms
+     × rejects "1.2.3" (unsigned) 2ms
      × rejects "1,000.5" (unsigned) 0ms
      × rejects "1 000" (unsigned) 0ms
      × rejects "0x10" (unsigned) 0ms
@@ -733,9 +733,9 @@ Error: not implemented: validate
 
  Test Files  6 failed (6)
       Tests  112 failed (112)
-   Start at  17:18:53
-   Duration  2.14s (environment 79%, tests 8%, transform 7%, import 5%, worker 2%)
+   Start at  17:37:05
+   Duration  1.87s (environment 81%, tests 7%, transform 6%, import 4%, worker 2%)
 
-    Isolate  6 workers spawned · ~291ms startup each (spawn + environment, per file)
-             at least ~1.46s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  6 workers spawned · ~256ms startup each (spawn + environment, per file)
+             at least ~1.28s faster with isolate: false — reuses workers across files instead of one per file
 

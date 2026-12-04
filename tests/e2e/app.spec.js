@@ -1,6 +1,6 @@
-// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; plan/HANDOFF.md, rule 2E.3)
+// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // End-to-end tests against the production build served at /joining-pipes/ (playwright.config.js).
-// IDs: T-020 to T-026 (plan/TRACEABILITY.md). WebGL is asserted only in Chromium (D-016, C-021).
+// IDs: T-020 to T-027 (plan/TRACEABILITY.md). WebGL is asserted only in Chromium (D-016, C-021).
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 

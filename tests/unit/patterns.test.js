@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; plan/HANDOFF.md, rule 2E.3)
+// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // T-009: SVG output format of plan/DECISIONS.md D-005 and D-006 (claim C-012).
 import { describe, test, expect } from 'vitest';
 import { computeAll } from '../../src/geometry.js';

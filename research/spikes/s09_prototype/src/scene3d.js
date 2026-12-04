@@ -4,7 +4,10 @@ import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, Float32BufferA
 import { curve3d } from './geometry.js';
 
 export function mountScene(container, result) {
-  const renderer = new WebGLRenderer({ antialias: true }); // throws without WebGL
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2') || canvas.getContext('webgl');
+  if (!context) throw new Error('WebGL unavailable');
+  const renderer = new WebGLRenderer({ canvas, context, antialias: true });
   renderer.setSize(container.clientWidth || 400, 300);
   container.append(renderer.domElement);
   const scene = new Scene();

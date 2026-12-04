@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; plan/HANDOFF.md, rule 2E.3)
+// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // T-012 and T-013: page glue (src/app.js) in a minimal DOM, per plan/DECISIONS.md D-007 to D-010.
 // jsdom has no WebGL (C-022), so the 3D panel must fall back while the patterns still draw.
 import { describe, test, expect, beforeEach, vi } from 'vitest';

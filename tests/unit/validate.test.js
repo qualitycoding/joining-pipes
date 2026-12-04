@@ -1,4 +1,4 @@
-// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; plan/HANDOFF.md, rule 2E.3)
+// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // T-007: parsing and validation rules of plan/DECISIONS.md D-008 (claim C-008, A-011, A-023).
 import { describe, test, expect } from 'vitest';
 import { DEFAULTS, parseNumber, validate } from '../../src/validate.js';

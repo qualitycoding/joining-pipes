@@ -12,14 +12,21 @@ At every gate the implementer writes `GATE-<id>.md` from the template in `HANDOF
 - **Branches:** `opened: <number>` → S-INTEGRATE continues with that pull request; `stop` → write `BLOCKED.md` and end before S-RELEASE (S-RETRO and S-KNOW still run).
 
 ## G-002 — enable Pages, merge and release (external, irreversible publication)
-- **Trigger:** S-RELEASE, after S-INTEGRATE is done (pull request open, every check green).
+- **Trigger:** S-RELEASE, after S-INTEGRATE is done (pull request open, every check on its head SHA green).
 - **Evidence bundle:** pull-request URL; head SHA; the check-run conclusions for every `ci` job and the `pages` `build` job on that SHA; `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md` summaries (open findings by severity); the T-011 and T-021 timings from the CI annotations or job summaries if readable, otherwise "passed within budget"; the repository visibility (public), so that merging publishes the site.
 - **Questions:**
   1. In Settings → Pages → Build and deployment, set Source to "GitHub Actions" (needed once; the session cannot change this setting).
   2. Review and merge the pull request (merge commit, not squash), or say what to change.
   3. After the `pages` workflow on `main` finishes, open `https://qualitycoding.github.io/joining-pipes/` and say whether the page loads and draws both patterns (the session cannot reach `*.github.io`).
-- **Allowed responses:** `merged-pages-enabled`, `merged-pages-enabled; site-ok`, `hold: <notes>`, `relax-budget: <test id> <new value>` (only for T-011 or T-021 misses, D-014), `stop`.
-- **Branches:** `merged-pages-enabled` or `merged-pages-enabled; site-ok` → S-RELEASE reads the `pages` run for the merge commit and records its conclusion; `hold: <notes>` → apply the notes on `impl-<run_id>` (new commits, re-run CI, update the pull request), then reopen this gate as round 2; `relax-budget` → record a `D-###` amendment and a `DEVIATIONS.md` row, then reopen as the next round; `stop` → no merge; S-RETRO and S-KNOW still run. Round limit: 3.
+- **Allowed responses:** `merged-pages-enabled`, `merged-pages-enabled; site-ok`, `hold: <notes>`, `stop`.
+- **Branches:** `merged-pages-enabled` or `merged-pages-enabled; site-ok` → S-RELEASE reads the `pages` run for the merge commit and records its conclusion; `hold: <notes>` → apply the notes on `impl-<run_id>` (new commits, re-run CI, update the pull request), then reopen this gate as round 2; `stop` → no merge; S-RETRO and S-KNOW still run. Round limit: 3.
+
+## G-BUDGET — performance budget missed (conditional)
+- **Trigger:** S-001, S-004, S-005 or S-CI, when T-011 or T-021 still misses its budget after two optimisation attempts (decision rule in DECISIONS.md).
+- **Evidence bundle:** the measured values (T-011 log line, T-021 log line or the CI annotation), the runner class, what was tried, the commits.
+- **Questions:** Relax the budget, and to what value, or stop?
+- **Allowed responses:** `relax-budget: <T-011|T-021> <new value>`, `keep-trying: <notes>`, `stop`.
+- **Branches:** `relax-budget` → change the threshold through "Adding or amending a frozen test" (HANDOFF.md), quoting the response in the new `D-###`, and log it in `DEVIATIONS.md`; `keep-trying` → continue optimising and reopen this gate as the next round if still missing; `stop` → write `BLOCKED.md`; S-RETRO and S-KNOW still run. Round limit: 3.
 
 ## G-003 — lessons and knowledge push
 - **Trigger:** S-KNOW, after S-RETRO.

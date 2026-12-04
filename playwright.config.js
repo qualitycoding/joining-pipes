@@ -23,7 +23,8 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, ...(localChrome ? { channel: 'chrome' } : {}) } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } } },
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } },
-    { name: 'mobile-chromium', use: { ...devices['Pixel 7'], ...(localChrome ? { channel: 'chrome' } : {}) } },
+    // 375 px is the narrowest width promised at intake (A-020); Pixel 7's own viewport is 412 px.
+    { name: 'mobile-chromium', use: { ...devices['Pixel 7'], viewport: { width: 375, height: 740 }, ...(localChrome ? { channel: 'chrome' } : {}) } },
     { name: 'mobile-webkit', use: { ...devices['iPhone 15'] } },
   ],
 });

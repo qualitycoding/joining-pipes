@@ -1,4 +1,4 @@
-// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; plan/HANDOFF.md, rule 2E.3)
+// FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // Geometry tests. Oracle values come from the research note's worked-example table
 // (docs/research/Pipe_Intersection_Geometry_Equations.pdf, p. 8), reproduced independently
 // by research/spikes/s02_worked_example.mjs (claims C-006, C-007).

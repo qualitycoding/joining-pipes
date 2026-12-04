@@ -6,23 +6,23 @@
 
 Running 16 tests using 1 worker
 
-  ✓   1 [chromium] › tests/e2e/app.spec.js:19:1 › T-020 loads under the Pages base path with both patterns and no console errors (530ms)
-T-021 render times ms: 7.7, 9, 10.8, 11.6, 11.8, 13.8, 14.2, 14.8, 18.9, 24.1; median 12.8
-  ✓   2 [chromium] › tests/e2e/app.spec.js:34:1 › T-021 redraw after an input change takes <= 100 ms (median of 10) (885ms)
-  ✓   3 [chromium] › tests/e2e/app.spec.js:51:1 › T-022 invalid input shows an error and removes the drawings; fixing it restores them (406ms)
-  ✓   4 [chromium] › tests/e2e/app.spec.js:63:1 › T-023 no3d=1 shows the fallback and keeps the patterns (230ms)
-  ✓   5 [chromium] › tests/e2e/app.spec.js:78:1 › T-024 downloads are standalone SVG files sized in millimetres (391ms)
-  ✓   6 [chromium] › tests/e2e/app.spec.js:90:1 › T-025 the page fits a phone-width viewport without horizontal scrolling (309ms)
-  ✓   7 [chromium] › tests/e2e/app.spec.js:98:1 › T-026 the downloaded template renders its 100 mm scale bar at 96/25.4 px per mm (543ms)
-  ✓   8 [chromium] › tests/e2e/app.spec.js:110:1 › T-027 "Print on A4 pages" lays out 180 mm sheets and calls print once (362ms)
-  ✓   9 [mobile-chromium] › tests/e2e/app.spec.js:19:1 › T-020 loads under the Pages base path with both patterns and no console errors (399ms)
+  ✓   1 [chromium] › tests/e2e/app.spec.js:19:1 › T-020 loads under the Pages base path with both patterns and no console errors (409ms)
+T-021 render times ms: 6.4, 6.9, 7.3, 8.3, 8.5, 10.9, 11, 13.4, 14.5, 14.7; median 9.7
+  ✓   2 [chromium] › tests/e2e/app.spec.js:34:1 › T-021 redraw after an input change takes <= 100 ms (median of 10) (576ms)
+  ✓   3 [chromium] › tests/e2e/app.spec.js:51:1 › T-022 invalid input shows an error and removes the drawings; fixing it restores them (265ms)
+  ✓   4 [chromium] › tests/e2e/app.spec.js:63:1 › T-023 no3d=1 shows the fallback and keeps the patterns (154ms)
+  ✓   5 [chromium] › tests/e2e/app.spec.js:78:1 › T-024 downloads are standalone SVG files sized in millimetres (296ms)
+  ✓   6 [chromium] › tests/e2e/app.spec.js:90:1 › T-025 the page fits a phone-width viewport without horizontal scrolling (231ms)
+  ✓   7 [chromium] › tests/e2e/app.spec.js:98:1 › T-026 the downloaded template renders its 100 mm scale bar at 96/25.4 px per mm (355ms)
+  ✓   8 [chromium] › tests/e2e/app.spec.js:110:1 › T-027 "Print on A4 pages" lays out 180 mm sheets and calls print once (273ms)
+  ✓   9 [mobile-chromium] › tests/e2e/app.spec.js:19:1 › T-020 loads under the Pages base path with both patterns and no console errors (274ms)
   -  10 [mobile-chromium] › tests/e2e/app.spec.js:34:1 › T-021 redraw after an input change takes <= 100 ms (median of 10)
-  ✓  11 [mobile-chromium] › tests/e2e/app.spec.js:51:1 › T-022 invalid input shows an error and removes the drawings; fixing it restores them (335ms)
-  ✓  12 [mobile-chromium] › tests/e2e/app.spec.js:63:1 › T-023 no3d=1 shows the fallback and keeps the patterns (223ms)
+  ✓  11 [mobile-chromium] › tests/e2e/app.spec.js:51:1 › T-022 invalid input shows an error and removes the drawings; fixing it restores them (263ms)
+  ✓  12 [mobile-chromium] › tests/e2e/app.spec.js:63:1 › T-023 no3d=1 shows the fallback and keeps the patterns (166ms)
   -  13 [mobile-chromium] › tests/e2e/app.spec.js:78:1 › T-024 downloads are standalone SVG files sized in millimetres
-  ✓  14 [mobile-chromium] › tests/e2e/app.spec.js:90:1 › T-025 the page fits a phone-width viewport without horizontal scrolling (264ms)
+  ✓  14 [mobile-chromium] › tests/e2e/app.spec.js:90:1 › T-025 the page fits a phone-width viewport without horizontal scrolling (205ms)
   -  15 [mobile-chromium] › tests/e2e/app.spec.js:98:1 › T-026 the downloaded template renders its 100 mm scale bar at 96/25.4 px per mm
   -  16 [mobile-chromium] › tests/e2e/app.spec.js:110:1 › T-027 "Print on A4 pages" lays out 180 mm sheets and calls print once
 
   4 skipped
-  12 passed (7.9s)
+  12 passed (6.0s)
