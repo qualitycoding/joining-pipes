@@ -8,3 +8,5 @@ gh version 2.89.0 (2026-03-26)
      -F 'properties[][allowed_values][]=production'
 runs query for main: 0
 check-runs query: 0
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/checks/runs#list-check-run-annotations","status":"404"}gh: Not Found (HTTP 404)
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run","status":"404"}gh: Not Found (HTTP 404)

@@ -11,7 +11,7 @@ The full list, with licences, outcomes and permitted use, is the source register
 | `sha256sum -c tests/FROZEN_MANIFEST.sha256` | planning freeze (state.json) and S-000 |
 | `gh api ... -F body=@file`, `--jq`, `-X POST` | s15_gh_api.out (gh 2.89.0 help); POST /pulls path permitted (R5 report) |
 | `gh api repos/.../actions/runs?head_sha=...`, `.../commits/<sha>/check-runs` | s05_api_reach.out, s15_gh_api.out |
-| `gh api repos/.../check-runs/<id>/annotations` | GitHub REST docs (Checks API, list check run annotations); same proxy rule as check-runs (unverified path, risk R-004) |
+| `gh api repos/.../check-runs/<id>/annotations`, `.../actions/runs/<id>/jobs` | s15_gh_api.out: both paths reach GitHub (404 for a non-existent id, not the proxy's 403) |
 | `actionlint` | s07_actionlint.out |
 | Workflow action pins | s03_pins.out |
 | `curl --fail --retry 5 --retry-delay 10 --retry-all-errors --max-time 30` (runner) | curl 7.71+ options; ubuntu-24.04 ships curl 8.x (inference; runs only in CI, R-004) |
