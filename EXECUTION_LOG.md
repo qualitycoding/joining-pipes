@@ -6,3 +6,4 @@
 | 2026-12-04T21:34:53Z | S-002 | 1 | pass | pending | validation module implemented; validate.test.js 59 passed |
 | 2026-12-04T21:36:33Z | S-003 | 1 | pass | pending | SVG patterns and A4 tiles implemented; patterns 17 + tiles 5 passed |
 | 2026-12-04T21:38:00Z | S-004 | 1 | pass | pending | page and page glue implemented; whole unit suite 128 passed in 7 files; npm run build ok |
+| 2026-12-04T21:41:03Z | S-005 | 1 | pass | pending | 3D view implemented; unit 128 passed; check-build ok (entry 16.8 kB, three chunk 559.5 kB); chromium 10 passed, mobile-chromium 5 passed 5 skipped as designed (bundled Chromium, see DEVIATIONS) |
