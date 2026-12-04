@@ -1,5 +1,5 @@
 # GATE G-003 (round 1 of no limit)
-- Status: OPEN
+- Status: ANSWERED
 - Opened: 2026-12-04T23:29:17Z, commit 71aa1bb, step S-KNOW
 - Blocks: the pushes to the lesson and knowledge stores (implementation itself is complete once S-RETRO is done)
 - Continues meanwhile: none
@@ -96,7 +96,9 @@ Push lessons to `qualitycoding/Lessons` and knowledge items to `qualitycoding/kn
 Each store is cloned, its `scripts/build_index.py` and `scripts/check_knowledge_schema.py` are read before being run, the files are copied in the store's layout, the run's new tags are added to its `TAXONOMY.md`, indexes are regenerated and checked, and the result is pushed to the store's default branch (up to 3 retries if the target moved on; a git bundle is written instead if a push still fails).
 
 ## Response
-- Response:
-- Given by:
-- Verbatim:
-- Recorded by:
+- Response: push-to-proposed
+- Given by: the repository owner, via chat (after the list in this file was shown)
+- Verbatim: "push-to-proposed"
+- Recorded by: implementer agent
+- Result: lessons pushed to qualitycoding/Lessons (main, commit ea10fc9, 30 entries, indexes regenerated and list every pushed ID, schema check exit 0); knowledge items pushed to qualitycoding/knowledge (main, commit 0c243bd, 37 items including the source register, indexes list every pushed ID, schema check exit 0). New tags added to each store's TAXONOMY.md in the same commit (5 and 9). Both remote heads were read back after the push and equal the local commits. The store scripts were read before they were run; they only read entries and write INDEX.md.
+- Note: the Lessons commit message says "15 kind:protocol or process lessons added at the retrospective"; the accurate wording is 15 lessons added at the retrospective, of which 5 are kind:protocol. The message was not rewritten because that would need a force-push to a shared store.

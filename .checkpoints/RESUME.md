@@ -1,3 +1,3 @@
-Last commit: d932e129617a27205a24e62c2f245252aecafdda
+Last commit: 213661667672d5993beb393ff0417b8fd09ceb19
 
-S-RETRO done. Next: S-KNOW, gate G-003 (GATE-G-003.md written; waiting for the owner to confirm the list). Nothing has been pushed to the Lessons or knowledge stores.
+All plan steps done (S-000 to S-KNOW). Merged to main (3190d09), Pages deployed, lessons and knowledge pushed. Remaining owner actions: revoke the GitHub tokens; optionally protect main.
