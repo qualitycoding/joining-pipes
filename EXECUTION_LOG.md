@@ -10,4 +10,4 @@
 | 2026-12-04T21:41:25Z | S-006 | 1 | pass | 0309bee | licence, third-party notices and README written; readme path check exits 0; LICENSE fetched from apache.org |
 | 2026-12-04T21:41:33Z | S-CI-push | 1 | pass | 8858084 | workflows copied unchanged from plan/templates; awaiting CI run |
 | 2026-12-04T21:43:24Z | S-CI | 1 | pass | 8858084 | ci run 47431084547 on 8858084: freeze, unit, build, audit, e2e chromium/firefox/webkit/mobile-chromium/mobile-webkit all success; annotations path read OK (1 notice) |
-| 2026-12-04T21:50:32Z | S-REVIEW | 1 | pass | pending-ci | reviewer agent: 0 Critical, 0 High, 3 Medium, 9 Low; all fixed or accepted (R-031, R-032); new frozen test T-034 (D-030), 149 tests in 8 files; local: unit, build, chromium 15 passed 5 skipped |
+| 2026-12-04T21:50:32Z | S-REVIEW | 1 | pass | 601f964 | ci run 47432503587 green on all nine jobs; reviewer agent: 0 Critical, 0 High, 3 Medium, 9 Low; all fixed or accepted (R-031, R-032); new frozen test T-034 (D-030), 149 tests in 8 files; local: unit, build, chromium 15 passed 5 skipped |
