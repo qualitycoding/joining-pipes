@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+research/spikes/*/node_modules/
+research/spikes/*/dist/
+research/spikes/*/test-results/
+research/spikes/*/preview.log
+*.log
+
+# Planning records stay on the generation and implementation branches (D-015)
+/research/
+/premortem/
+/.checkpoints/
+/lessons/
+/knowledge/
+/PR_BODY.md

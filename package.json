@@ -1,0 +1,27 @@
+{
+  "name": "joining-pipes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Draws two intersecting round pipes and their unrolled cutting templates.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=26.0.0 <27" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:build": "node scripts/check-build.mjs",
+    "check:frozen": "sha256sum -c tests/FROZEN_MANIFEST.sha256"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "jsdom": "31.0.1",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

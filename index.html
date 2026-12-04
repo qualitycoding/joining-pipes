@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Joining pipes</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d2026; --muted: #555b66; --bg: #ffffff; --panel: #f4f5f7; --line: #c9ccd3; --accent: #0b5cad; --error: #b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6e8ec; --muted: #a3a8b3; --bg: #15171b; --panel: #1f2228; --line: #3a3e47; --accent: #6db3f2; --error: #ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+  header, main, footer { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+  h1 { margin: 1rem 0 0.25rem; font-size: 1.6rem; }
+  h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+  p { margin: 0.5rem 0; overflow-wrap: anywhere; }
+  #help { color: var(--muted); }
+  footer { margin-bottom: 1rem; font-size: 0.85rem; color: var(--muted); }
+  footer a { color: var(--accent); }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem 1rem; margin: 1rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  label { font-size: 0.9rem; overflow-wrap: anywhere; }
+  input, select { width: 100%; min-width: 0; padding: 0.5rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+  input[aria-invalid="true"] { border-color: var(--error); outline: 1px solid var(--error); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #errors { margin: 0 0 1rem; padding: 0.75rem 1rem 0.75rem 2rem; color: var(--error); border: 1px solid var(--error); border-radius: 8px; }
+  #errors[hidden] { display: none; }
+  section { margin: 1rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+  .drawing { overflow: hidden; background: #fff; border-radius: 4px; }
+  #template svg, #hole svg { display: block; width: 100%; height: auto; }
+  button { padding: 0.5rem 0.9rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--accent); border-radius: 4px; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+  #view3d { width: 100%; height: 22rem; max-height: 70vh; overflow: hidden; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+  #view3d canvas { display: block; }
+  #view3d:not([data-state="ready"]) { height: auto; min-height: 3rem; padding: 0.75rem; color: var(--muted); }
+  @page { size: A4 portrait; margin: 10mm; }
+  @media screen { #print-area { display: none; } }
+  @media print {
+    body > :not(#print-area) { display: none !important; }
+    body { margin: 0; background: #fff; }
+    .sheet { break-after: page; }
+    .sheet svg { display: block; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Joining pipes</h1>
+  <p id="help">Enter two round pipes, the angle between them and how the branch sits on the main pipe. The app draws the join in 3D and unrolls it onto two flat patterns: the wrap-around template for the end of the branch pipe, and the hole to cut in the main pipe. The torch instruction is to cut with the torch parallel to the branch axis, not square to the pipe. Right-hand side means right when looking along the main pipe in the direction the branch leans, with the branch on top. At 90° the branch does not lean: look along the main pipe in either direction, and use that same direction for the offset and for both sheets. Set-on means the branch rests on the outside of the main pipe; set-in means it passes through the wall. On each template the solid line is the outside surface, the dashed line is the inside surface and the thick line is the safe cutting line. Print the A4 pages at 100 % (Actual size) with any "Fit to page" option off, and measure the 100 mm scale bar on every sheet before cutting. Safari prints millimetres about 7 % large, so use another browser for printing.</p>
+</header>
+<main>
+  <form id="inputs" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="angle">Angle between the pipe centrelines (degrees, 90 = square tee)</label>
+      <input id="angle" name="angle" type="text" inputmode="decimal" value="45">
+    </div>
+    <div class="field">
+      <label for="mainOd">Main pipe outside diameter (mm)</label>
+      <input id="mainOd" name="mainOd" type="text" inputmode="decimal" value="200">
+    </div>
+    <div class="field">
+      <label for="mainWall">Main pipe wall thickness (mm)</label>
+      <input id="mainWall" name="mainWall" type="text" inputmode="decimal" value="10">
+    </div>
+    <div class="field">
+      <label for="branchOd">Branch pipe outside diameter (mm)</label>
+      <input id="branchOd" name="branchOd" type="text" inputmode="decimal" value="100">
+    </div>
+    <div class="field">
+      <label for="branchWall">Branch pipe wall thickness (mm)</label>
+      <input id="branchWall" name="branchWall" type="text" inputmode="decimal" value="8">
+    </div>
+    <div class="field">
+      <label for="offset">Offset of the branch centreline (mm, positive = to the right when looking along the main pipe in the direction the branch leans) with the branch on top; at 90° choose either direction and keep to it</label>
+      <input id="offset" name="offset" type="text" inputmode="decimal" value="0">
+    </div>
+    <div class="field">
+      <label for="seating">Seating</label>
+      <select id="seating" name="seating">
+        <option value="set-on" selected>Set-on: branch rests on the main pipe</option>
+        <option value="set-in">Set-in: branch passes through the wall</option>
+      </select>
+    </div>
+  </form>
+  <ul id="errors" role="alert" hidden></ul>
+
+  <section aria-labelledby="h-template">
+    <h2 id="h-template">Branch pipe template</h2>
+    <div id="template" class="drawing"></div>
+    <div class="actions"><button type="button" id="download-template">Download template SVG</button></div>
+  </section>
+
+  <section aria-labelledby="h-hole">
+    <h2 id="h-hole">Hole in the main pipe</h2>
+    <div id="hole" class="drawing"></div>
+    <div class="actions"><button type="button" id="download-hole">Download hole SVG</button></div>
+  </section>
+
+  <section aria-labelledby="h-print">
+    <h2 id="h-print">Print</h2>
+    <p>The patterns on screen are scaled to fit. For a true-scale copy, print them on A4 pages or download the SVG files.</p>
+    <div class="actions"><button type="button" id="print-tiles">Print on A4 pages</button></div>
+  </section>
+
+  <section aria-labelledby="h-3d">
+    <h2 id="h-3d">3D view</h2>
+    <div id="view3d"></div>
+  </section>
+</main>
+<footer><p><a href="/joining-pipes/THIRD_PARTY_NOTICES.txt">Third-party licences</a> (three.js, MIT)</p></footer>
+<div id="print-area"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
