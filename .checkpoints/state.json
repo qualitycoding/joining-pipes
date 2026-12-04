@@ -84,7 +84,8 @@
   "S-CI",
   "S-REVIEW",
   "S-ADVERSARIAL",
-  "S-INTEGRATE"
+  "S-INTEGRATE",
+  "S-RELEASE"
  ],
  "pending": [],
  "not_applicable": [
@@ -168,5 +169,6 @@
   }
  ],
  "ci_run": 47436809979,
- "pull_request": 1
+ "pull_request": 1,
+ "pages_run": 47445378118
 }

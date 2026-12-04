@@ -1,5 +1,5 @@
 # GATE G-002 (round 1 of 3)
-- Status: OPEN
+- Status: ANSWERED
 - Opened: 2026-12-04T22:50:43Z, commit be36cc3, step S-RELEASE
 - Blocks: the merge, publication of the site, S-RETRO and S-KNOW (the closing steps wait for the outcome of this gate)
 - Continues meanwhile: none
@@ -22,7 +22,8 @@
 Round 1: `merged-pages-enabled`, `merged-pages-enabled; site-ok`, `hold: <notes>`, `stop`.
 
 ## Response
-- Response:
-- Given by:
-- Verbatim:
-- Recorded by:
+- Response: merged-pages-enabled; site-ok
+- Given by: the repository owner (account qualitycoding merged pull request 1 at 2026-12-04T23:16:22Z), via chat
+- Verbatim: "merged-pages-enabled; site-ok"
+- Recorded by: implementer agent, on branch impl-gen-20261204T153623Z-pipe-intersection-pages-app
+- Verified by the session: pull request 1 state closed, merged true, merge commit 3190d09acfeea6ebc1c48e92018dd97c775c4951 (a merge commit, not a squash); `pages` run 47445378118 on that commit: pages-build, pages-deploy and pages-smoke success; `ci` run on the same commit: success. The site itself was checked by the owner ("site-ok"); the session cannot reach *.github.io.

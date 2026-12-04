@@ -1,3 +1,3 @@
-Last commit: 2c9ebafc5478d2a844c13a7412c2e09f356102a7
+Last commit: 98a3e1828b259450562c2458e95c3a49b67c08ce
 
-S-INTEGRATE done: pull request #1 open, all checks green. Next: S-RELEASE, which opens gate G-002 (owner enables Pages, merges, checks the live site). Never merge, tag or release.
+S-RELEASE done: merged (3190d09), Pages deployed and smoke-tested, owner confirmed site-ok. Next: S-RETRO (fresh context; digest first), then S-KNOW with gate G-003 before anything is pushed to the Lessons and knowledge stores.
