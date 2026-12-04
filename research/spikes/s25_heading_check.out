@@ -1,0 +1,5 @@
+Check of the duplicate/glued-heading test (lesson L-20261204T235900Z):
+- against plan/DECISIONS.md at 973baee:
+- plan/DECISIONS.md: D-021 defined more than once
+- plan/DECISIONS.md: glued heading: ### D-021 Out-of-scope### D-029 Node 26 instead of Node 22 (owner's in
+- against the fixed file: 0 problem(s)

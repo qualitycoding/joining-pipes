@@ -35,6 +35,12 @@ defined = {
     'C': claims,
 }
 notes.append('defined: ' + ', '.join(f'{k} {len(v)}' for k, v in defined.items()))
+# Every ID is defined once, and no heading is glued to another (lesson L-20261204T235900Z)
+for f, txt, rx in [('plan/DECISIONS.md', dec, r'^### (D-\d{3})'), ('plan/PLAN.md', plan, r'^### (S-[A-Z0-9]+)'), ('plan/GATES.md', gates, r'^## (G-[A-Z0-9]+)')]:
+    ids = re.findall(rx, txt, re.M)
+    for d in sorted({i for i in ids if ids.count(i) > 1}): bad(f'{f}: {d} defined more than once')
+    for line in txt.splitlines():
+        if line.startswith('#') and line.count('### ') + line.count('## ') > 1 and re.search(r'#{2,3} [A-Z]-', line[3:]): bad(f'{f}: glued heading: {line[:70]}')
 scan = ['HANDOFF.md', 'plan/PLAN.md', 'plan/DECISIONS.md', 'plan/GATES.md', 'plan/TRACEABILITY.md', 'plan/ASSUMPTIONS.md', 'plan/ENVIRONMENT.md',
         'plan/OPERATIONS.md', 'plan/PROFILE.md', 'premortem/RISK_REGISTER.md', 'premortem/ASSUMPTION_AUDIT.md', 'research/PRIOR_KNOWLEDGE.md', 'research/SOURCES.md',
         'research/REFERENCES.md'] + [str(p) for p in pathlib.Path('tests').rglob('*.js')] + ['scripts/check-build.mjs']
