@@ -46,7 +46,7 @@
 | T-026 | tests/e2e/app.spec.js | SC-5, C-012 |
 | T-027 | tests/e2e/app.spec.js | SC-5, D-025 |
 | T-030 | scripts/check-build.mjs | SC-7, D-017 |
-| T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, 2E |
+| T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, freeze rules in HANDOFF.md |
 | T-032 | pages.yml `smoke` | SC-7, D-020 |
 | T-033 | ci.yml `audit` (`npm audit --audit-level=high`) | SC-9, A-023 |
 

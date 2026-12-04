@@ -18,11 +18,25 @@ def block(start_pat, stop_pred):
     return '\n'.join(out).rstrip()
 
 
+GLOBAL = next(k for k, l in enumerate(P) if l.startswith('## Global Rules'))
+
+
 def rule(n):
-    return block(rf'^{n}\. \*\*', lambda l: re.match(r'^\d+\. \*\*', l) or l.startswith('---'))
+    # Global Rules only (Rule 0 has its own numbered items 1 to 9).
+    i = next(k for k in range(GLOBAL, len(P)) if re.match(rf'^{n}\. \*\*', P[k]))
+    out = [P[i]]
+    for l in P[i + 1:]:
+        if re.match(r'^\d+\. \*\*', l) or l.startswith('---'):
+            break
+        out.append(l)
+    return '\n'.join(out).rstrip()
 
 
-R = {n: rule(n) for n in (6, 9, 11, 12, 13, 14, 15, 16)}
+R = {n: rule(n) for n in (4, 6, 9, 11, 12, 13, 14, 15, 16)}
+e3 = block(r'^3\. \*\*Immutability Rule:\*\*', lambda l: l.startswith('4. **Test Challenge Rule'))
+e4 = block(r'^4\. \*\*Test Challenge Rule:\*\*', lambda l: l.startswith('---') or l.startswith('## '))
+red = block(r'^5\. \*\*Red Verification\*\*', lambda l: l.startswith('### 2C'))
+frz = block(r'^2\. \*\*Freeze:\*\*', lambda l: l.startswith('3. **Immutability'))
 gate = block(r'^\*\*Gate record\.\*\*', lambda l: l.startswith('### 3.4'))
 retro = block(r'^\*\*3\.7\.1 `S-RETRO`', lambda l: l.startswith('**3.7.2'))
 know = block(r'^\*\*3\.7\.2 `S-KNOW`', lambda l: l.startswith('These steps also push'))
@@ -63,6 +77,9 @@ G-PR (conditional), G-002 (Pages enablement, merge, release), G-003 (lessons and
 ## Resuming (ephemeral environment)
 At the start of every turn: `git -C <repo> rev-parse HEAD` (re-clone from the remote if it fails); compare `.checkpoints/RESUME.md`'s last commit with `git log -1` and rebuild the note from the log if it is behind; read every `GATE-*.md` first (`OPEN` means halted); re-run `npm ci` if `node_modules` is missing.
 
+## Global Rule 4: severity rubric (verbatim)
+{R[4]}
+
 ## Global Rule 9 (verbatim)
 {R[9]}
 
@@ -82,12 +99,23 @@ At the start of every turn: `git -C <repo> rev-parse HEAD` (re-clone from the re
 {R[14]}
 
 ## Global Rule 15 (verbatim)
-The plan's only reference material is the owner's research note in the repository (redistributable; source register row 1).
-
 {R[15]}
+
+(Plan note, not part of the rule: the plan's only reference material is the owner's research note in the repository, redistributable, source register row 1.)
 
 ## Global Rule 16 (verbatim)
 {R[16]}
+
+## Adding or amending a frozen test (the 'Phase 2 machinery')
+Used when a review, the adversarial step or an amendment calls for a new or changed test. Procedure: (1) record the reason as a new `D-###` in `plan/DECISIONS.md`; (2) write the test with the `FROZEN — DO NOT MODIFY` header and a new `T-###`, add it to `plan/TRACEABILITY.md`; (3) red-verify it: run it against the code as it was before the fix (`git stash` the fix or check out the previous commit in a worktree) and confirm it fails with an assertion, not a syntax or import error; (4) apply the fix and confirm it passes; (5) regenerate the manifest with the command in `plan/ENVIRONMENT.md` ("Re-freeze") and commit test, manifest and fix together. Existing frozen tests are never weakened by this procedure. The protocol text behind it:
+
+{frz}
+
+{red}
+
+{e3}
+
+{e4}
 
 ## Gate record template and rules (verbatim from 3.3)
 {gate}

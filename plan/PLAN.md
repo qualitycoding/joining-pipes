@@ -1,7 +1,7 @@
 <!-- STATUS HEADER (Phase 5) -->
 # Plan: joining-pipes GitHub Pages app
 
-Read `HANDOFF.md` first. `<run_id>` below is `gen-20261204T153623Z-pipe-intersection-pages-app`; the implementation branch is `impl-<run_id>`. Every command runs from the repository root with `bash` (not `sh`: the sandbox's `sh` is dash, knowledge K-20261004T162307Z). Every step ends by appending a line to `EXECUTION_LOG.md`, updating `.checkpoints/state.json` and `.checkpoints/RESUME.md`, committing, pushing, and checking `git ls-remote origin refs/heads/impl-<run_id>` equals `git rev-parse HEAD` (Global Rule 6).
+Read `HANDOFF.md` first. `<run_id>` below is `gen-20261204T153623Z-pipe-intersection-pages-app`; the implementation branch is `impl-<run_id>`. Every command runs from the repository root with `bash` (not `sh`: the sandbox's `sh` is dash, knowledge K-20261004T162307Z). Every step ends by appending a line to `EXECUTION_LOG.md`, updating `.checkpoints/state.json` and `.checkpoints/RESUME.md`, committing, pushing, and checking `git ls-remote origin refs/heads/impl-<run_id>` equals `git rev-parse HEAD` (Global Rule 6, restated in HANDOFF.md).
 
 Common post-step commands (referred to as **"push-and-verify"**):
 ```bash
@@ -19,21 +19,21 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Inputs: the generation branch head; `plan/ENVIRONMENT.md`
 - Actions:
   1. `git fetch origin gen-<run_id> && git switch -c impl-<run_id> origin/gen-<run_id>` (if the branch already exists on the remote: `git switch impl-<run_id>` and follow "Resuming" in HANDOFF.md).
-  2. Probe every tool named in `plan/ENVIRONMENT.md` and write present/absent with its version to `EXECUTION_LOG.md`: `node --version` (must print v22.x with x ≥ 22.2; if absent or another major, install Node 22.23.5 into `$HOME/node22` from the official tarball when reachable, else halt with BLOCKED.md), `npm --version`, `python3 --version`, `sha256sum --version | head -1`, `git --version`, `gh --version | head -1`, `google-chrome --version` (absence only disables local browser runs).
-  3. `npm ci`
-  4. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
-  5. `npx vitest run` → must fail, and every failure must read `not implemented` (the stubs are still in place): `npx vitest run 2>&1 | grep '→' | grep -vc 'not implemented'` must print `0`.
-  6. Access: `git ls-remote origin HEAD`; `gh api repos/qualitycoding/joining-pipes --jq '.permissions.push'` must print `true`; `gh api "repos/qualitycoding/joining-pipes/actions/runs?per_page=1" --jq .total_count` must print a number; `git ls-remote https://github.com/qualitycoding/Lessons HEAD` and `git ls-remote https://github.com/qualitycoding/knowledge HEAD` must answer (attach them to the session first if the platform requires it).
-  7. Create `EXECUTION_LOG.md` with the header `| UTC time | step | attempt | outcome | commit | note |` and `DEVIATIONS.md` with the header `| UTC time | step | what changed | planned value | actual value | reason |`.
+  2. Create `EXECUTION_LOG.md` with the header `| UTC time | step | attempt | outcome | commit | note |` and `DEVIATIONS.md` with the header `| UTC time | step | what changed | planned value | actual value | reason |`.
+  3. Probe every tool named in `plan/ENVIRONMENT.md` and write present/absent with its version to `EXECUTION_LOG.md`: `node --version` (must print v22.x with x ≥ 22.2; if absent or another major, install Node 22.23.5 into `$HOME/node22` from the official tarball when reachable, else halt with BLOCKED.md), `npm --version`, `python3 --version`, `sha256sum --version | head -1`, `git --version`, `gh --version | head -1`, `google-chrome --version` (absence only disables local browser runs).
+  4. `npm ci`
+  5. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
+  6. Red check (the stubs are still in place): `npx vitest run --reporter=json --outputFile=/tmp/red.json; python3 -c "import json; d=json.load(open('/tmp/red.json')); m=[a for f in d['testResults'] for a in f['assertionResults']]; bad=[a['fullName'] for a in m if a['status']!='failed' or not any('not implemented' in x for x in a['failureMessages'])]; print(d['numTotalTests'], len(bad)); raise SystemExit(0 if d['numTotalTests']==112 and not bad else 1)"` must print `112 0` and exit 0 (a crash that collects no tests fails it).
+  7. Access: `git ls-remote origin HEAD`; `gh api repos/qualitycoding/joining-pipes --jq '.permissions.push'` must print `true`; `gh api "repos/qualitycoding/joining-pipes/actions/runs?per_page=1" --jq .total_count` must print a number; `git ls-remote https://github.com/qualitycoding/Lessons HEAD` and `git ls-remote https://github.com/qualitycoding/knowledge HEAD` must answer (attach them to the session first if the platform requires it).
   8. push-and-verify.
 - Outputs: `impl-<run_id>` on the remote; `EXECUTION_LOG.md`; `DEVIATIONS.md`
 - Evidence produced: none
-- Done when: every probe in action 2 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 10 files; action 5 prints `0`; every access check in action 6 passes; `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
+- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 10 files; action 6 prints `112 0` and exits 0; every access check in action 7 passes; `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
 - Checkpoint: `state.json` `phase: "implementation"`, `completed += ["S-000"]`, `environment_class` re-probed (ephemeral unless shown otherwise)
 - On failure: halt and write `BLOCKED.md` listing each failed check with its output; start no delivery work.
 - Gate: none
 - Relevant decisions/claims: D-001, C-011, C-017, C-018, C-019
-- Lessons applied: L-20261129T002548Z-protocol-probe-every-named-tool-at-s-000, L-20261129T002457Z-environment-text-claimed-playwright-and-node-default, L-20261004T102007Z-sandbox-reset-lost-working-tree
+- Lessons applied: L-20261128T175500Z-page-wiring-untested-below-pure-helpers (red check reads per-test results), L-20261129T002548Z-protocol-probe-every-named-tool-at-s-000, L-20261129T002457Z-environment-text-claimed-playwright-and-node-default, L-20261004T102007Z-sandbox-reset-lost-working-tree
 - Exclusive resources: none
 
 ### S-001 Geometry module
@@ -50,7 +50,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Evidence produced: T-001, T-002, T-003, T-004, T-005, T-006, T-008, T-010, T-011
 - Done when: action 3 reports 35 tests passed and none failed or skipped (geometry.test.js 33, perf.test.js 2; counts taken from the planning prototype run, `research/spikes/s09_prototype.out`; a different count means a test was not collected, lesson L-20261128T012000Z); perf 2 tests passed with the logged best times ≤ 20 ms; `src/geometry.js` exports the seven names.
 - Checkpoint: `completed += ["S-001"]`
-- On failure: compare with the spike formulas (`research/spikes/s02_worked_example.mjs`); if the code matches the formula and a test still fails, follow the decision rule in D (frozen test failure) — write `TEST_CHALLENGE.md`, never edit the test.
+- On failure: compare with the spike formulas (`research/spikes/s02_worked_example.mjs`); if the code matches the formula and a test still fails, follow the first decision rule on frozen-test failures in `plan/DECISIONS.md`, section "Decision rules" — write `TEST_CHALLENGE.md`, never edit the test.
 - Gate: none
 - Relevant decisions/claims: D-002, D-003, D-004, D-005, C-001 to C-009
 - Lessons applied: L-20261128T020500Z-lookahead-missed-days-not-seeded (spec prototyped against frozen tests at planning, s09), L-20261130T172523Z-done-when-tests-need-later-steps-stubs
@@ -206,7 +206,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Inputs: the built site (`npm run build && npm run preview`), the source, `plan/ASSUMPTIONS.md`
 - Actions:
   1. Try to break the application: hostile and malformed values in every field and in the URL query (markup, very long strings, Unicode digits, `1e308`, values at 10000, angles 0.0001 and 89.9999, offsets at exactly `R − r`, set-in near the bore limit), rapid repeated input, toggling seating, printing with no valid drawing, downloading after an error, `no3d=1` with other parameters, resizing the 3D panel to zero width. Challenge every `A-###` that the code embodies.
-  2. Each confirmed break becomes a new frozen test (Phase 2 machinery: unfreeze, add, red-verify against the old code, re-freeze, record a `D-###`) or an accepted risk `R-###` with severity. Critical and High breaks block release.
+  2. Each confirmed break becomes a new frozen test (procedure "Adding or amending a frozen test" in HANDOFF.md) or an accepted risk `R-###` with severity. Critical and High breaks block release.
   3. Write `reviews/ADVERSARIAL_REVIEW.md`; push-and-verify; repeat S-CI actions 3 to 6.
 - Outputs: `reviews/ADVERSARIAL_REVIEW.md`
 - Evidence produced: new `T-###` if any

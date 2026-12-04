@@ -1,5 +1,7 @@
 # Templates (copied verbatim from planning protocol core v4.0, Appendices A to C)
 
+The IDs inside the templates below (for example `L-20261003T101500Z-ci-logs-unreachable`) are the protocol's examples, not records of this run. Section numbers cited inside the copied text refer to the protocol; the matching procedures for this run are in `HANDOFF.md` (S-RETRO question 6, the freeze rules).
+
 ## Appendix A: Lesson Template `[All]`
 
 ```markdown
