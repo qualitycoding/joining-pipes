@@ -81,7 +81,7 @@
   "S-004",
   "S-005",
   "S-006",
-  "S-CI-push"
+  "S-CI"
  ],
  "pending": [],
  "not_applicable": [
@@ -163,5 +163,6 @@
    "summary": "Node 26.14.0 instead of 22.23.5 (owner's instruction)",
    "at": "2026-12-04T21:30:58Z"
   }
- ]
+ ],
+ "ci_run": 47431084547
 }
