@@ -1,0 +1,23 @@
+{
+  "run_id": "gen-20261204T153623Z-pipe-intersection-pages-app", "branch": "gen-20261204T153623Z-pipe-intersection-pages-app", "sequence": 1,
+  "protocol_versions": { "core": "4.0 (qualitycoding/skills@3f33f54fa962ea91910d57d92a2365a7ae9a591f protocols/planning-protocol.md)" },
+  "profiles": [], "mode_flags": {}, "rigour": "standard",
+  "environment_class": "ephemeral",
+  "diagnostic": {
+    "subagents": "supported (Agent tool)",
+    "github": { "target": "qualitycoding/joining-pipes", "visibility": "public", "push": "verified: commit d4cc465 pushed to main, ls-remote matches", "repo_permissions": "admin, maintain, push (GET /repos)", "default_branch": "main (created this run by the research-PDF commit)", "branch_protection": "none on main (404 Branch not protected)", "pages_api": "refused by session proxy (HTTP 403)", "actions_api": "refused by session proxy (HTTP 403)", "gh_cli": "GH_TOKEN invalid; git transport and repo REST reads work" },
+    "sandbox": { "code_execution": true, "node": "v22.23.5", "npm": "10.9.9", "python": "3.13.18", "chrome": "/usr/bin/google-chrome", "playwright_cli": "1.63.0", "npm_registry": "reachable (npm view vite -> 8.4.1)" },
+    "environment_class_evidence": "Session notes state that background processes are stopped after a reply ends and the workspace may be reclaimed; knowledge K-20261112T134530Z records doubtful 'stable' for Claude cloud and K-20261004T102024Z records working-directory resets. Classified ephemeral (inconclusive counts as ephemeral)."
+  },
+  "tier_map": { "T1": "claude-opus-5-5", "T2": "claude-opus-5-5", "T3": "claude-opus-5-5", "T4": "claude-opus-5-5" },
+  "tier_substitutions": [],
+  "phase": "0", "subphase": "0.3.6 intake batch sent; awaiting human answers",
+  "rounds": { "research": 0, "exploration": 0, "proof_review": 0, "cold_read": 0, "premortem": 0, "audit": 0 },
+  "completed": ["0.1", "0.2", "0.3.7"], "pending": ["0.3.6", "1", "2", "3", "4", "5"], "not_applicable": [],
+  "artifacts": {},
+  "in_flight": { "operation": "wait for human intake answers", "started_at": "2026-12-04T15:36:23Z", "expected_outputs": ["plan/ASSUMPTIONS.md"], "safe_to_repeat": true },
+  "lesson_store": { "location": "github.com/qualitycoding/Lessons", "commit_read": "2a304d4dc1f1fc664021fc77bdfc815e266bc533", "readable": true },
+  "knowledge_store": { "location": "github.com/qualitycoding/knowledge", "commit_read": "b2a791b18dfeeec71a5531e89b54dfc90144fc11", "readable": true },
+  "lessons_loaded": [], "lessons_recorded": [], "knowledge_added": [],
+  "updated_at": "2026-12-04T15:36:23Z"
+}
