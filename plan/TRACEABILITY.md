@@ -12,14 +12,14 @@
 | SC-5 SVG format and true scale | T-009, T-024, T-026 | S-003, S-004 | `unit`, `e2e` |
 | SC-5 A4 tiles | T-014, T-027 | S-003, S-004 | `unit`, `e2e` |
 | SC-6 performance (A-022) | T-011 (Node, 20 ms), T-021 (Chromium, 100 ms) | S-001, S-004 | `unit`, `e2e (chromium)`; misses handled by D-014 and G-BUDGET |
-| SC-7 base path and bundle | T-030 (`scripts/check-build.mjs`), T-020 (served under `/joining-pipes/`) | S-005 | `ci.yml` `build`, `pages.yml` `build` |
-| SC-7 deployment | T-032 (`pages.yml` `smoke`) | S-RELEASE | G-002 |
+| SC-7 base path and bundle | T-030 (`scripts/check-build.mjs`), T-020 (served under `/joining-pipes/`) | S-005 | `ci.yml` `build`, `pages.yml` `pages-build` |
+| SC-7 deployment | T-032 (`pages.yml` `pages-smoke`) | S-RELEASE | G-002 |
 | SC-8 phone layout | T-025 (mobile-chromium, mobile-webkit, and desktop) | S-004 | `e2e` |
 | SC-9 dependencies, freeze | T-033 (`ci.yml` `audit`), T-031 (`ci.yml` `freeze`) | S-CI | `ci.yml` |
 | Rendered-text sanity | T-013 | S-004 | `unit` |
-| Sheet data, orientation, torch instruction, reference lines (D-026, pre-mortem P1-1, P1-3, P1-4, P1-6) | T-015, T-028 | S-003, S-004 | `unit`, `e2e` |
+| Sheet data, orientation, torch instruction, reference lines, legend, text fit, mirror and flip checks (D-026, D-028, pre-mortem P1-1, P1-3, P1-4, P1-6, P2-1 to P2-6) | T-014, T-015, T-028, T-029 | S-003, S-004 | `unit`, `e2e` |
 | Print area follows the design; drawing failures leave nothing stale (D-027, P1-2, P1-11) | T-016, T-017 | S-004 | `unit` |
-| Release workflow runs the tests before deploying (P1-8) | `pages.yml` freeze and unit steps | S-CI | `pages.yml` `build` |
+| Release workflow runs the tests before deploying (P1-8) | `pages.yml` freeze and unit steps | S-CI | `pages.yml` `pages-build` |
 | URL state (A-024, D-010) | T-012 | S-004 | `unit` |
 
 ## Test → requirement
@@ -51,10 +51,11 @@
 | T-025 | tests/e2e/app.spec.js | SC-8, A-020 |
 | T-026 | tests/e2e/app.spec.js | SC-5, C-012 |
 | T-027 | tests/e2e/app.spec.js | SC-5, D-025 |
-| T-028 | tests/e2e/app.spec.js | SC-3, D-026 |
+| T-028 | tests/e2e/app.spec.js | SC-3, D-026, D-028 |
+| T-029 | tests/e2e/app.spec.js | SC-5, D-028 (text fits on every sheet and tile; shown failing when wrapping is broken, s18) |
 | T-030 | scripts/check-build.mjs | SC-7, D-017 |
 | T-031 | ci.yml `freeze` (`sha256sum -c tests/FROZEN_MANIFEST.sha256`) | SC-9, freeze rules in HANDOFF.md |
-| T-032 | pages.yml `smoke` | SC-7, D-020 |
+| T-032 | pages.yml `pages-smoke` | SC-7, D-020 |
 | T-033 | ci.yml `audit` (`npm audit --audit-level=high`) | SC-9, A-023 |
 
 ## CI platform mapping (3.9)
@@ -75,7 +76,7 @@
 | 20 ms geometry (A-022) | T-011 | `ci.yml` `unit` |
 | 100 ms redraw (A-022) | T-021 | `ci.yml` `e2e (chromium)` |
 | 0.05 mm chord (D-002) | T-006 | `unit` |
-| 60 kB entry, 800 kB chunk (D-017) | T-030 | `ci.yml` `build`, `pages.yml` `build` |
+| 60 kB entry, 800 kB chunk (D-017) | T-030 | `ci.yml` `build`, `pages.yml` `pages-build` |
 | 10000 mm size limit (D-008) | T-007 | `unit` |
 
 ## Integration

@@ -77,7 +77,7 @@ def register():
             "tags: [subject:pipe-intersection-geometry, domain:pipe-fabrication, tech:github-pages, phase:research, kind:source-register]",
             "applies_to_version: version-independent",
             f"source: {{ url: \"\", doi: \"\", title: \"Source register, run {RUN}\", locator: \"table below\", accessed: {ACC}, tier: n/a }}",
-            "confidence: verified", "derived_from: [" + ", ".join(f"C-{i:03d}" for i in range(1, 25)) + "]",
+            "confidence: verified", "derived_from: [" + ", ".join(f"C-{i:03d}" for i in range(1, 27)) + "]",
             "discovered_by: planner", f"run: {RUN}", "recorded_at: 2026-12-04T18:00:00Z", "---"]
     tbl = ["| # | Source (title, owner) | URL or DOI | Version or date | Accessed | Tier | Outcome | Content (own words) | Claims | Licence or terms (read where) | Permitted use | Access notes |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]

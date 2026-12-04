@@ -112,43 +112,98 @@ describe('T-009 non-finite input is refused', () => {
   });
 });
 
-describe('T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026)', () => {
+describe('T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028)', () => {
   const pkgVersion = JSON.parse(readFileSync('package.json', 'utf8')).version;
+  const text = (root, role) => {
+    const el = root.querySelector(`text[data-role="${role}"]`);
+    expect(el, role).not.toBeNull();
+    return el.textContent;
+  };
+  const pathPts = (root, curve) => points(root.querySelector(`path[data-curve="${curve}"]`));
   test('VERSION matches package.json and appears on the template', () => {
-    expect(templateSvg(computeAll(P()))).toContain(`joining-pipes ${VERSION}`);
+    expect(templateSvg(computeAll(P()))).toContain(`joining-pipes ${VERSION} (build `);
     expect(VERSION).toBe(pkgVersion);
   });
-  test('template carries design line, orientation, labelled ticks and the datum', () => {
+  test('template carries design line, legend, keep/waste, orientation, labelled ticks and the datum', () => {
     const res = computeAll(P({ e: -12.25, thetaDeg: 22.5 }));
     const root = parse(templateSvg(res));
-    const design = root.querySelector('text[data-role="design"]').textContent;
-    for (const s of [`joining-pipes ${pkgVersion}`, 'angle 22.5°', 'main OD 200 × 10', 'branch OD 100 × 8', 'offset -12.25', 'set-on']) expect(design).toContain(s);
-    const orient = root.querySelector('text[data-role="orientation"]').textContent;
-    expect(orient).toContain('printed side out');
-    expect(orient).toContain('offset side');
-    for (const s of ['toe 0°', 'saddle 90° (offset side)', 'heel 180°', 'saddle 270°', 'toe 360°']) expect(root.textContent).toContain(s);
+    const design = text(root, 'design');
+    for (const s of [`joining-pipes ${pkgVersion} (build `, 'angle 22.5°', 'main OD 200 × 10', 'branch OD 100 × 8', 'offset -12.25', 'set-on']) expect(design).toContain(s);
+    expect(text(root, 'legend')).toContain('Cut along the thick line');
+    expect(text(root, 'legend')).toContain('below the thick line is waste');
+    const orient = text(root, 'orientation');
+    expect(orient).toContain('Wrap printed side out, top edge towards the free end of the branch');
+    expect(orient).toContain('The 90° saddle goes on the right-hand side (right when looking along the main pipe in the direction the branch leans).');
+    for (const s of ['toe 0°', 'saddle 90° (right-hand side)', 'heel 180°', 'saddle 270°', 'toe 360°']) expect(root.textContent).toContain(s);
     const datum = root.querySelector('line[data-role="datum"]');
-    expect(datum).not.toBeNull();
     expect(Number(datum.getAttribute('x2')) - Number(datum.getAttribute('x1'))).toBeCloseTo(2 * Math.PI * res.radii.ro, 2);
     expect(Number(datum.getAttribute('y1'))).toBeCloseTo(20, 3);
+    const ys = ['od', 'id', 'env'].flatMap((c) => pathPts(root, c).map(([, y]) => y));
+    const keepY = Number(root.querySelector('text[data-role="keep"]').getAttribute('y'));
+    const wasteY = Number(root.querySelector('text[data-role="waste"]').getAttribute('y'));
+    expect(keepY).toBeGreaterThan(20);
+    expect(keepY).toBeLessThan(Math.min(...ys));
+    expect(wasteY).toBeGreaterThan(Math.max(...ys));
+    // Not mirrored: the OD point at phi = 90 deg has the sheet y of computeAll.
+    const xc = 20 + res.radii.ro * (Math.PI / 2);
+    const od = pathPts(root, 'od');
+    const k = od.findIndex(([x]) => Math.abs(x - xc) <= 0.0006);
+    expect(k).toBeGreaterThanOrEqual(0);
+    const j = res.template.od.findIndex(([x]) => Math.abs(x + 20 - xc) <= 0.0006);
+    expect(Math.abs(od[k][1] - (res.template.od[j][1] + 20))).toBeLessThanOrEqual(0.0006);
   });
-  test.each([['centred', P()], ['offset beyond the bore', P({ e: 48 })], ['set-in, 90 deg', P({ seating: 'set-in', thetaDeg: 90 })]])('hole sheet: %s', (name, p) => {
+  test('narrow pipes still give a sheet at least 180 mm wide', () => {
+    const root = parse(templateSvg(computeAll(P({ Dm: 40, tm: 3, Db: 20, tb: 2 }))));
+    expect(Number(root.getAttribute('viewBox').split(/\s+/)[2])).toBeGreaterThanOrEqual(180);
+  });
+  test('long texts are wrapped into tspans whose text reads as one sentence', () => {
+    const root = parse(holeSvg(computeAll(P())));
+    const torch = root.querySelector('text[data-role="torch"]');
+    expect(torch.querySelectorAll('tspan').length).toBeGreaterThanOrEqual(2);
+    expect(torch.getAttribute('font-family')).toContain('DejaVu Sans');
+    expect(torch.textContent).toContain('Cut with the torch parallel to the branch axis (tilted towards the way the branch leans), not square to the pipe.');
+  });
+  const g = (thetaDeg, a) => ((Math.acos(Math.sin((thetaDeg * Math.PI) / 180) * Math.cos(a)) * 180) / Math.PI).toFixed(1);
+  test.each([
+    ['centred', P(), true],
+    ['offset beyond the bore', P({ e: 48 }), false],
+    ['set-in, 90 deg', P({ seating: 'set-in', thetaDeg: 90 }), true],
+    ['shallow angle', P({ thetaDeg: 20 }), true],
+  ])('hole sheet: %s', (name, p, spansCentre) => {
     const res = computeAll(p);
     const root = parse(holeSvg(res));
     const W = Number(root.getAttribute('viewBox').split(/\s+/)[2]);
-    expect(root.querySelector('text[data-role="design"]').textContent).toContain(p.seating);
-    expect(root.querySelector('text[data-role="orientation"]').textContent).toContain('right-hand side = offset side');
-    const torch = root.querySelector('text[data-role="torch"]').textContent;
+    expect(text(root, 'design')).toContain(p.seating);
+    expect(text(root, 'legend')).toContain('Cut along the line; the inside is the hole.');
+    expect(text(root, 'orientation')).toContain('right-hand side = right when looking along the main pipe in the direction the branch leans');
+    const torch = text(root, 'torch');
     expect(torch).toContain('parallel to the branch axis');
-    const g = (a) => ((Math.acos(Math.sin((p.thetaDeg * Math.PI) / 180) * Math.cos(a)) * 180) / Math.PI).toFixed(1);
-    const aMax = Math.max(Math.abs(res.hole.sMin), Math.abs(res.hole.sMax)) / res.radii.Ro;
-    expect(torch).toContain(`${g(0)}°`);
-    expect(torch).toContain(`${g(aMax)}°`);
+    const Ro = res.radii.Ro;
+    expect(torch).toContain(`${g(p.thetaDeg, res.hole.sMin / Ro)}° at the left edge`);
+    expect(torch).toContain(`${g(p.thetaDeg, res.hole.sMax / Ro)}° at the right edge`);
+    if (spansCentre) expect(torch).toContain(`${g(p.thetaDeg, 0)}° on the centreline`);
+    else expect(torch).not.toContain('on the centreline');
+    const maxG = Math.max(...[res.hole.sMin, res.hole.sMax, ...(spansCentre ? [0] : [])].map((s) => Number(g(p.thetaDeg, s / Ro))));
+    if (maxG > 45) expect(torch).toContain('use a cutting guide');
+    else expect(torch).not.toContain('cutting guide');
     const cl = root.querySelector('line[data-role="centreline"]');
-    expect(cl).not.toBeNull();
     const x = Number(cl.getAttribute('x1'));
     expect(x).toBeGreaterThanOrEqual(0);
     expect(x).toBeLessThanOrEqual(W);
     expect(Number(cl.getAttribute('x2'))).toBeCloseTo(x, 6);
+  });
+  test('hole sheet is neither mirrored nor upside down (offset 30 mm, 45 deg)', () => {
+    const res = computeAll(P({ e: 30 }));
+    const root = parse(holeSvg(res));
+    const cx = Number(root.querySelector('line[data-role="centreline"]').getAttribute('x1'));
+    const pts = pathPts(root, 'hole');
+    const xs = pts.map(([x]) => x);
+    const ys = pts.map(([, y]) => y);
+    expect(Math.abs(Math.max(...xs) - cx - res.hole.sMax)).toBeLessThanOrEqual(0.002);
+    expect(Math.abs(cx - Math.min(...xs) + res.hole.sMin)).toBeLessThanOrEqual(0.002);
+    // For theta < 90 deg the widest point lies below the middle of the hole's height (larger sheet y).
+    const widest = pts[xs.indexOf(Math.max(...xs))];
+    expect(widest[1]).toBeGreaterThan((Math.min(...ys) + Math.max(...ys)) / 2);
+    expect(Math.min(...ys)).toBeCloseTo(20, 3);
   });
 });

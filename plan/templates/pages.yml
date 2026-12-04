@@ -13,7 +13,7 @@ defaults:
   run:
     shell: bash
 jobs:
-  build:
+  pages-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -33,9 +33,9 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
-  deploy:
+  pages-deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: pages-build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -50,15 +50,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-  smoke:
+  pages-smoke:
     if: github.event_name != 'pull_request'
-    needs: deploy
+    needs: pages-deploy
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Deployed page answers and carries the title (T-032)
         env:
-          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          PAGE_URL: ${{ needs.pages-deploy.outputs.page_url }}
         run: |
           if [ -z "$PAGE_URL" ]; then echo "deploy produced no page_url"; exit 1; fi
           curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors --max-time 30 "$PAGE_URL" -o page.html

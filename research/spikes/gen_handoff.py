@@ -59,7 +59,7 @@ Build and release a static GitHub Pages app (`qualitycoding/joining-pipes`) that
 Run the commands under "Setup commands" in `plan/ENVIRONMENT.md`. In the sandbox only the system Chrome runs Playwright (`PW_LOCAL_CHROME=1`); Firefox and WebKit results come from CI.
 
 ## Frozen suite
-- Unit: `npx vitest run` (7 files, 123 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
+- Unit: `npx vitest run` (7 files, 127 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
 - Verify the freeze manifest: `sha256sum -c tests/FROZEN_MANIFEST.sha256` (11 files, all must print `OK`).
 - **Immutability Rule:** you cannot modify, skip, mark as expected-failure, or weaken frozen tests or any file in the manifest. If you find one invalid, halt and write `TEST_CHALLENGE.md` (item ID, evidence, proposed fix); the planning agent runs an amendment.
 

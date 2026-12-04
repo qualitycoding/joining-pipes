@@ -160,10 +160,17 @@ describe('T-016 print area follows the current design (D-027)', () => {
     btn.id = 'print-tiles';
     btn.type = 'button';
     document.body.append(btn);
+    window.print = vi.fn(() => window.dispatchEvent(new window.Event('beforeprint')));
     startApp(document, window);
     window.dispatchEvent(new window.Event('beforeprint'));
-    expect(area.querySelectorAll('.sheet').length).toBeGreaterThanOrEqual(3);
+    const once = area.querySelectorAll('.sheet').length;
+    expect(once).toBeGreaterThanOrEqual(3);
     expect(area.textContent).toContain('angle 45°');
+    window.dispatchEvent(new window.Event('beforeprint'));
+    expect(area.querySelectorAll('.sheet').length).toBe(once);
+    btn.click();
+    expect(window.print).toHaveBeenCalledTimes(1);
+    expect(area.querySelectorAll('.sheet').length).toBe(once);
     setField('angle', 'abc');
     expect(area.querySelectorAll('.sheet').length).toBe(0);
     window.dispatchEvent(new window.Event('beforeprint'));

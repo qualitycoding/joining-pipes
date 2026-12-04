@@ -1,6 +1,6 @@
 // FROZEN — DO NOT MODIFY (tests/FROZEN_MANIFEST.sha256; HANDOFF.md, "Immutability Rule")
 // End-to-end tests against the production build served at /joining-pipes/ (playwright.config.js).
-// IDs: T-020 to T-028 (plan/TRACEABILITY.md). WebGL is asserted only in Chromium (D-016, C-021).
+// IDs: T-020 to T-029 (plan/TRACEABILITY.md). WebGL is asserted only in Chromium (D-016, C-021).
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -127,6 +127,39 @@ test('T-027 "Print on A4 pages" lays out 180 mm sheets and calls print once', as
 test('T-028 the angle and offset are defined in their labels and the hole sheet says how to cut', async ({ page }) => {
   await ready(page);
   await expect(page.locator('label[for="angle"]')).toContainText('Angle between the pipe centrelines (degrees, 90 = square tee)');
-  await expect(page.locator('label[for="offset"]')).toContainText('Offset of the branch centreline (mm, positive towards the offset side)');
+  await expect(page.locator('label[for="offset"]')).toContainText('Offset of the branch centreline (mm, positive = to the right when looking along the main pipe in the direction the branch leans)');
   await expect(page.locator('#hole svg text[data-role="torch"]')).toContainText('parallel to the branch axis');
+  await expect(page.locator('#help')).toContainText('parallel to the branch axis');
+});
+
+test('T-029 every text on the sheets and tiles fits inside its sheet when rendered', async ({ page, browser }, info) => {
+  test.skip(info.project.name.startsWith('mobile'), 'desktop projects only');
+  const cases = ['./', './?branchOd=20&branchWall=2&mainOd=40&mainWall=3', './?offset=48', './?angle=20'];
+  const svgs = [];
+  await page.addInitScript(() => { window.print = () => {}; });
+  for (const path of cases) {
+    await ready(page, path);
+    svgs.push((await download(page, 'download-template')).text, (await download(page, 'download-hole')).text);
+    await page.locator('#print-tiles').click();
+    svgs.push(...(await page.$$eval('#print-area .sheet > svg', (els) => els.map((e) => e.outerHTML))));
+  }
+  const ctx = await browser.newContext({ viewport: { width: 1600, height: 1200 }, deviceScaleFactor: 1 });
+  const p2 = await ctx.newPage();
+  const problems = [];
+  for (const [k, svg] of svgs.entries()) {
+    await p2.setContent(`<!doctype html><html><body style="margin:0">${svg.replace(/^<\?xml[^>]*>/, '')}</body></html>`);
+    problems.push(...(await p2.evaluate((k) => {
+      const root = document.querySelector('body > svg');
+      const [, , W, H] = root.getAttribute('viewBox').split(/\s+/).map(Number);
+      const out = [];
+      for (const t of root.querySelectorAll(':scope > text, :scope > g text')) {
+        const b = t.getBBox();
+        if (b.x < -0.01 || b.y < -0.01 || b.x + b.width > W + 0.01 || b.y + b.height > H + 0.01) out.push(`svg ${k} ${t.dataset.role || t.textContent.slice(0, 20)}: box ${b.x.toFixed(1)},${b.y.toFixed(1)} ${b.width.toFixed(1)}x${b.height.toFixed(1)} outside ${W}x${H}`);
+      }
+      return out;
+    }, k)));
+  }
+  await ctx.close();
+  expect(svgs.length).toBeGreaterThanOrEqual(12);
+  expect(problems, problems.join('\n')).toEqual([]);
 });

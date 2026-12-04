@@ -768,5 +768,90 @@
    "T-014",
    "T-027"
   ]
+ },
+ {
+  "id": "C-025",
+  "claim": "With the note's basis u=(cos th,0,-sin th), v=(0,1,0), w=(sin th,0,cos th), u x v = w; on a template wrapped printed side out and viewed from outside with the free end up, phi increases to the right; the toe (phi=0) is on the side the branch leans away from; the 90 deg saddle and the hole sheet's right-hand side are the +Y side, i.e. right when looking along the main pipe in the direction the branch leans.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Owner's research note",
+    "version": "sha256 e1362a61",
+    "locator": "coordinate system; torch orientation",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s19_handedness_torch.out",
+    "doi": "",
+    "title": "Planning spike s19_handedness_torch.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "premortem/round-2.md",
+    "doi": "",
+    "title": "Pre-mortem round 2 (independent derivation)",
+    "version": "",
+    "locator": "handedness and torch checks",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-026",
+   "D-028",
+   "T-015"
+  ]
+ },
+ {
+  "id": "C-026",
+  "claim": "The torch tilt from square needed to cut the hole parallel to the branch axis at circumferential angle alpha is gamma = arccos(sin th * cos alpha); it reproduces the note's 45.00 deg and 52.24 deg for th = 45 deg.",
+  "kind": "mathematical",
+  "load_bearing": true,
+  "sources": [
+   {
+    "url": "docs/research/Pipe_Intersection_Geometry_Equations.pdf",
+    "doi": "",
+    "title": "Owner's research note",
+    "version": "sha256 e1362a61",
+    "locator": "coordinate system; torch orientation",
+    "accessed": "2026-12-04",
+    "tier": 3
+   },
+   {
+    "url": "research/spikes/s19_handedness_torch.out",
+    "doi": "",
+    "title": "Planning spike s19_handedness_torch.out",
+    "version": "",
+    "locator": "all lines",
+    "accessed": "2026-12-04",
+    "tier": 1
+   },
+   {
+    "url": "premortem/round-2.md",
+    "doi": "",
+    "title": "Pre-mortem round 2 (independent derivation)",
+    "version": "",
+    "locator": "handedness and torch checks",
+    "accessed": "2026-12-04",
+    "tier": 1
+   }
+  ],
+  "confidence": "verified",
+  "evidence_class": "numerically-supported",
+  "contradicted_by": [],
+  "informs": [
+   "D-028",
+   "T-015"
+  ]
  }
 ]

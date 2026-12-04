@@ -27,28 +27,31 @@ Not implemented: HTMLCanvasElement's getContext() method: without installing the
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
- ✓ tests/unit/app.test.js (9 tests) 1857ms
+ ✓ tests/unit/app.test.js (9 tests) 2057ms
    ✓ T-012 page glue (7)
-     ✓ 3D panel falls back without WebGL and patterns stay 349ms
-     ✓ download buttons create an SVG blob and revoke its URL 1021ms
- ✓ tests/unit/geometry.test.js (34 tests) 165ms
- ✓ tests/unit/validate.test.js (59 tests) 9ms
- ✓ tests/unit/tiles.test.js (5 tests) 437ms
- ✓ tests/unit/patterns.test.js (13 tests) 383ms
- ✓ tests/unit/app-errors.test.js (1 test) 69ms
+     ✓ download buttons create an SVG blob and revoke its URL 1028ms
+   ✓ T-016 print area follows the current design (D-027) (1)
+     ✓ beforeprint builds tiles of the current design; invalid input empties it 652ms
+ ✓ tests/unit/geometry.test.js (34 tests) 210ms
+ ✓ tests/unit/app-errors.test.js (1 test) 90ms
+ ✓ tests/unit/validate.test.js (59 tests) 14ms
+ ✓ tests/unit/patterns.test.js (17 tests) 539ms
+ ✓ tests/unit/tiles.test.js (5 tests) 618ms
+   ✓ T-014 tiled A4 pages (5)
+     ✓ template, large pipes 410ms
 stdout | tests/unit/perf.test.js > T-011 computeAll default: best of 20 runs <= 20 ms
-T-011 default: best 1.62 ms
+T-011 default: best 2.05 ms
 
 stdout | tests/unit/perf.test.js > T-011 computeAll equalDiameters: best of 20 runs <= 20 ms
-T-011 equalDiameters: best 1.50 ms
+T-011 equalDiameters: best 2.07 ms
 
- ✓ tests/unit/perf.test.js (2 tests) 120ms
+ ✓ tests/unit/perf.test.js (2 tests) 164ms
 
  Test Files  7 passed (7)
-      Tests  123 passed (123)
-   Start at  18:11:16
-   Duration  5.85s (tests 57%, environment 39%, transform 2%, import 1%)
+      Tests  127 passed (127)
+   Start at  20:53:23
+   Duration  7.77s (tests 53%, environment 44%, transform 2%, import 1%)
 
-    Isolate  7 workers spawned · ~363ms startup each (spawn + environment, per file)
-             at least ~2.18s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  7 workers spawned · ~536ms startup each (spawn + environment, per file)
+             at least ~3.22s faster with isolate: false — reuses workers across files instead of one per file
 

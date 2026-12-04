@@ -25,8 +25,12 @@ describe('T-014 tiled A4 pages', () => {
   ])('%s', (name, p, kind, full) => {
     const res = computeAll(p);
     const { W, H } = fullSize(full(res));
-    const pageW = 180, pageH = 257, overlap = 10, winH = pageH - 35;
+    const pageW = 180, pageH = 257, overlap = 10;
     const tiles = tilePages(res, kind);
+    // Footer height F is computed from the wrapped footer text (D-028); the window is pageH - F.
+    const winH = Number(parse(tiles[0].svg).querySelector(':scope > svg').getAttribute('height'));
+    expect(winH).toBeGreaterThanOrEqual(150);
+    expect(winH).toBeLessThan(pageH);
     const cols = Math.max(1, Math.ceil((W - overlap) / (pageW - overlap)));
     const rows = Math.max(1, Math.ceil((H - overlap) / (winH - overlap)));
     expect(tiles).toHaveLength(rows * cols);
@@ -56,6 +60,9 @@ describe('T-014 tiled A4 pages', () => {
       expect(root.textContent).toContain('100 mm scale check');
       expect(root.querySelector(':scope > text[data-role="design"]').textContent).toContain(`angle ${p.thetaDeg}°`);
       expect(root.querySelector(':scope > text[data-role="orientation"]')).not.toBeNull();
+      expect(root.querySelector(':scope > text[data-role="legend"]')).not.toBeNull();
+      if (kind === 'hole') expect(root.querySelector(':scope > text[data-role="torch"]').textContent).toContain('parallel to the branch axis');
+      expect(Number(inner.getAttribute('height'))).toBeCloseTo(winH, 3);
     });
     // The windows cover the whole sheet.
     expect((cols - 1) * (pageW - overlap) + pageW).toBeGreaterThanOrEqual(W - 1e-9);

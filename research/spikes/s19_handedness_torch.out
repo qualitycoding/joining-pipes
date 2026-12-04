@@ -1,0 +1,20 @@
+PASS theta=10: u x v = w
+PASS theta=10: phi increases to the right (right = +v)
+PASS theta=10: toe (phi=0, direction u) is on the side the branch leans away from (u_z < 0, lean +Z)
+PASS theta=30: u x v = w
+PASS theta=30: phi increases to the right (right = +v)
+PASS theta=30: toe (phi=0, direction u) is on the side the branch leans away from (u_z < 0, lean +Z)
+PASS theta=45: u x v = w
+PASS theta=45: phi increases to the right (right = +v)
+PASS theta=45: toe (phi=0, direction u) is on the side the branch leans away from (u_z < 0, lean +Z)
+PASS theta=60: u x v = w
+PASS theta=60: phi increases to the right (right = +v)
+PASS theta=60: toe (phi=0, direction u) is on the side the branch leans away from (u_z < 0, lean +Z)
+PASS theta=89: u x v = w
+PASS theta=89: phi increases to the right (right = +v)
+PASS theta=89: toe (phi=0, direction u) is on the side the branch leans away from (u_z < 0, lean +Z)
+PASS hole sheet right-hand side is +Y
+PASS looking along +Z from above, right is +Y
+PASS gamma theta=45 alpha=0.00: 45.00 == formula 45.00 == note 45.0
+PASS gamma theta=45 alpha=30.00: 52.24 == formula 52.24 == note 52.24
+ALL PASS
