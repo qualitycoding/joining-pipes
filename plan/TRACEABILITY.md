@@ -34,6 +34,8 @@
 | T-005 | tests/unit/geometry.test.js | SC-2, C-005, D-002 |
 | T-006 | tests/unit/geometry.test.js | SC-2, D-002 |
 | T-007 | tests/unit/validate.test.js | SC-3, D-008, C-008, A-011, A-023 |
+| T-007a | tests/unit/validate.test.js (parseNumber syntax) | SC-3, D-008 |
+| T-007b | tests/unit/validate.test.js (validate rules, codes, fields, messages) | SC-3, D-008, C-008 |
 | T-008 | tests/unit/geometry.test.js | D-004, A-006 |
 | T-009 | tests/unit/patterns.test.js | SC-5, D-005, D-006 |
 | T-010 | tests/unit/geometry.test.js | D-005, C-003 |

@@ -1,13 +1,13 @@
 # Resume note
 
-**Where things stand.** Planning protocol core v4.0, `light` rigour, profile `software`. Intake answered ("Take the defaults"); `plan/ASSUMPTIONS.md` holds A-001 to A-026 (A-008 amended by D-025). Research round 1 ran R0 to R6: claims C-001 to C-024 in `research/claims.json`, spikes S01 to S13 in `research/spikes/`, the R5 adversarial report in `research/rounds/round-1-r5-adversarial.md`. Interfaces and decisions D-001 to D-025 are in `plan/DECISIONS.md`; stubs in `src/`; frozen tests in `tests/` and `scripts/check-build.mjs`, red-verified (S08, S13), shown passable against a throwaway prototype (S09 to S12), and frozen in `tests/FROZEN_MANIFEST.sha256`.
+**Where things stand.** Planning is complete: `plan/PLAN.md` status **READY**. Phases 0 to 5 done under `light` rigour (research 1 round; cold read 2 passes; pre-mortem 2 rounds; assumption audit 1 pass). The final consistency check passed (`research/spikes/final_check.out`, 0 problems). No plan step has been executed.
 
-**Next action.** Write `research/rounds/round-1.md` (Sources checked), `research/SOURCES.md`, `research/PRIOR_KNOWLEDGE.md`, knowledge items for every claim, the R7 source register, `plan/ENVIRONMENT.md`, `plan/TRACEABILITY.md`; then Phase 3 (PLAN, GATES, HANDOFF, OPERATIONS, TEMPLATES, schema script) and the cold read.
+**Next action.** An implementing agent starts at `HANDOFF.md` and `plan/PLAN.md` step S-000 on a new branch `impl-gen-20261204T153623Z-pipe-intersection-pages-app`. (Implementer checkpoints add a first line `Last commit: <hash>` to this note; this planner note has none, which tells the implementer to start at S-000.)
 
-**Open questions.** None blocking. WebGL in headless Firefox/WebKit on ubuntu-24.04 (C-021) is resolved by design (D-016) and logged by the first CI run.
+**Open questions.** None.
 
-**Candidate decisions.** None open.
+**Candidate decisions.** None.
 
-**Do not redo.** The spikes and the prototype runs (outputs committed); the freeze (re-freeze only through 2E.4); the R5 report.
+**Do not redo.** Research, frozen tests (re-freeze only through "Adding or amending a frozen test" in HANDOFF.md), reviews.
 
-**Human answers still to apply.** None.
+**Human answers still to apply.** None. The owner's later actions are at gates G-002 (enable Pages, merge) and G-003 (push lessons and knowledge).

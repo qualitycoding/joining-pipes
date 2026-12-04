@@ -1,4 +1,14 @@
-<!-- STATUS HEADER (Phase 5) -->
+**Status: READY**
+
+- Active profiles: `software` (`software.deploys = true`); rigour `light`; environment class `ephemeral`; protocol core v4.0 with modules `software-ci` v1.0 and `ephemeral` v1.0.
+- Claims by confidence: 6 corroborated, 1 single-source, 19 verified (26 in all).
+- Tests by category: 128 unit tests in 7 files (Vitest); 10 browser tests (T-020 to T-029) run in 5 Playwright projects; 1 build-output check (T-030); 3 CI or deployment checks (T-031 freeze, T-032 smoke, T-033 dependency audit). The unit, browser and build checks and their configs are frozen in `tests/FROZEN_MANIFEST.sha256` (11 files), red-verified against stubs and shown passable against a throwaway prototype.
+- Steps: 14 (S-000 → S-001 → S-002 → S-003 → S-004 → S-005 → S-006 → S-CI → S-REVIEW → S-ADVERSARIAL → S-INTEGRATE → S-RELEASE → S-RETRO → S-KNOW).
+- Gates: 5 (G-PR, G-002, G-BUDGET, G-ACTIONS, G-003); G-PR, G-BUDGET and G-ACTIONS are conditional.
+- Risks (30, latest row per ID): by severity 6 Critical, 5 High, 7 Low, 12 Medium; by status 10 accepted, 20 mitigated; 0 speculative; Critical or High not mitigated: none.
+- Assumption audit: 50 items; 21 confirmed, 2 falsified (amended), 29 unverifiable at planning (each covered by a test, gate or risk).
+- Review steps: `S-REVIEW`, `S-ADVERSARIAL`; `S-MUTATE` omitted by D-012 (no mutation floor).
+
 # Plan: joining-pipes GitHub Pages app
 
 Read `HANDOFF.md` first. `<run_id>` below is `gen-20261204T153623Z-pipe-intersection-pages-app`; the implementation branch is `impl-<run_id>`. Every command runs from the repository root with `bash` (not `sh`: the sandbox's `sh` is dash, knowledge K-20261004T162307Z). Every step ends by appending a line to `EXECUTION_LOG.md`, updating `.checkpoints/state.json` and `.checkpoints/RESUME.md` (whose first line is `Last commit: <hash of the previous commit>`), committing, pushing, and checking `git ls-remote origin refs/heads/impl-<run_id>` equals `git rev-parse HEAD` (Global Rule 6, restated in HANDOFF.md).
