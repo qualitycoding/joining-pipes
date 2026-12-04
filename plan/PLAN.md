@@ -23,12 +23,12 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   3. Probe every tool named in `plan/ENVIRONMENT.md` and write present/absent with its version to `EXECUTION_LOG.md`: `node --version` (must print `v22.y.z` with `v22.22.2` ≤ version < `v23`, the narrowest engines range of the pinned packages; otherwise halt with BLOCKED.md naming the version found), `npm --version`, `python3 --version`, `sha256sum --version | head -1`, `git --version`, `gh --version | head -1`, `google-chrome --version` (absence only disables local browser runs), `actionlint -version` (optional; absent means S-REVIEW installs it per ENVIRONMENT.md).
   4. `npm ci`
   5. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
-  6. Red check (the stubs are still in place): `npx vitest run --reporter=json --outputFile=/tmp/red.json; python3 -c "import json; d=json.load(open('/tmp/red.json')); m=[a for f in d['testResults'] for a in f['assertionResults']]; bad=[a['fullName'] for a in m if a['status']!='failed' or not any('not implemented' in x for x in a['failureMessages'])]; print(d['numTotalTests'], len(bad)); raise SystemExit(0 if d['numTotalTests']==127 and not bad else 1)"` must print `127 0` and exit 0 (a crash that collects no tests fails it).
+  6. Red check (the stubs are still in place): `npx vitest run --reporter=json --outputFile=/tmp/red.json; python3 -c "import json; d=json.load(open('/tmp/red.json')); m=[a for f in d['testResults'] for a in f['assertionResults']]; bad=[a['fullName'] for a in m if a['status']!='failed' or not any('not implemented' in x for x in a['failureMessages'])]; print(d['numTotalTests'], len(bad)); raise SystemExit(0 if d['numTotalTests']==128 and not bad else 1)"` must print `128 0` and exit 0 (a crash that collects no tests fails it).
   7. Access: `git ls-remote origin HEAD`; `gh api repos/qualitycoding/joining-pipes --jq '.permissions.push'` must print `true`; `gh api "repos/qualitycoding/joining-pipes/actions/runs?per_page=1" --jq .total_count` must print a number; for each store `qualitycoding/Lessons` and `qualitycoding/knowledge`: make it reachable with push rights in your environment (in a Claude Code cloud session that means the session's repository tool with push access; elsewhere, your GitHub credentials), then `git ls-remote https://github.com/qualitycoding/<store> HEAD` must answer and `gh api repos/qualitycoding/<store> --jq .permissions.push` must print `true` (if push is missing, record it; it matters only at S-KNOW, whose bundle fallback covers it).
   8. push-and-verify.
 - Outputs: `impl-<run_id>` on the remote; `EXECUTION_LOG.md`; `DEVIATIONS.md`
 - Evidence produced: none
-- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 11 files; action 6 prints `127 0` and exits 0; every access check in action 7 passes except a missing push right on a store, which is recorded and does not fail this step (S-KNOW's bundle fallback covers it); `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
+- Done when: every probe in action 3 except `google-chrome` is present; `npm ci` exits 0; the manifest check prints `OK` for all 11 files; action 6 prints `128 0` and exits 0; every access check in action 7 passes except a missing push right on a store, which is recorded and does not fail this step (S-KNOW's bundle fallback covers it); `EXECUTION_LOG.md` and `DEVIATIONS.md` exist and are non-empty; push-and-verify succeeds.
 - Checkpoint: `state.json` `phase: "implementation"`, `completed += ["S-000"]`, `environment_class` re-probed (ephemeral unless shown otherwise)
 - On failure: halt and write `BLOCKED.md` listing each failed check with its output; start no delivery work.
 - Gate: none
@@ -47,8 +47,8 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   3. `npx vitest run tests/unit/geometry.test.js tests/unit/perf.test.js`
   4. push-and-verify.
 - Outputs: `src/geometry.js`
-- Evidence produced: T-001, T-002, T-003, T-004, T-005, T-006, T-008 (including `result.params`, D-026), T-010, T-011
-- Done when: action 3 reports 36 tests passed and none failed or skipped (geometry.test.js 34, perf.test.js 2; counts taken from the planning prototype run, `research/spikes/s09_prototype.out`; a different count means a test was not collected, lesson L-20261128T012000Z); perf 2 tests passed with the logged best times ≤ 20 ms; `src/geometry.js` exports the seven names.
+- Evidence produced: T-001, T-002, T-003, T-003b, T-004, T-005, T-006, T-008 (including `result.params`, D-026), T-010, T-011
+- Done when: action 3 reports 37 tests passed and none failed or skipped (geometry.test.js 35, perf.test.js 2; counts taken from the planning prototype run, `research/spikes/s09_prototype.out`; a different count means a test was not collected, lesson L-20261128T012000Z); perf 2 tests passed with the logged best times ≤ 20 ms; `src/geometry.js` exports the seven names.
 - Checkpoint: `completed += ["S-001"]`
 - On failure: compare with the spike formulas (`research/spikes/s02_worked_example.mjs`); if the code matches the formula and a test still fails, follow the first decision rule on frozen-test failures in `plan/DECISIONS.md`, section "Decision rules" — write `TEST_CHALLENGE.md`, never edit the test.
 - Gate: G-BUDGET (conditional, budget miss only)
@@ -107,7 +107,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
   5. push-and-verify.
 - Outputs: `index.html`, `src/app.js`
 - Evidence produced: T-012, T-013, T-016, T-017; T-028, T-029 (browser, S-005 onwards)
-- Done when: the whole unit suite reports 127 tests passed in 7 files and none failed or skipped (app.test.js 9, app-errors.test.js 1); `npm run build` exits 0.
+- Done when: the whole unit suite reports 128 tests passed in 7 files and none failed or skipped (app.test.js 9, app-errors.test.js 1); `npm run build` exits 0.
 - Checkpoint: `completed += ["S-004"]`
 - On failure: as S-001.
 - Gate: G-BUDGET (conditional, budget miss only)
@@ -164,8 +164,8 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Actions:
   1. `mkdir -p .github/workflows && cp plan/templates/ci.yml plan/templates/pages.yml .github/workflows/` (unchanged; `cmp` each pair must report no difference).
   2. push-and-verify; record the head SHA as `HEAD_SHA`.
-  3. Poll until the `ci` run for `HEAD_SHA` has completed: every 30 s, at most 40 polls, `gh api "repos/qualitycoding/joining-pipes/actions/runs?head_sha=$HEAD_SHA" --jq '.workflow_runs[] | select(.name=="ci") | {id, status, conclusion}'` (lesson L-20261203T101700Z: match the SHA).
-  4. Read the job conclusions: `gh api repos/qualitycoding/joining-pipes/actions/runs/<id>/jobs --jq '.jobs[] | {name, conclusion}'`. For any failed job read its annotations: `gh api repos/qualitycoding/joining-pipes/check-runs/<job id>/annotations --jq '.[] | {path, start_line, message}'` (job logs are not reachable from the sandbox, C-019).
+  3. Poll until the `ci` run for `HEAD_SHA` has completed: every 30 s, at most 40 polls (if no `ci` run exists after 5 polls, open gate G-ACTIONS), `gh api "repos/qualitycoding/joining-pipes/actions/runs?head_sha=$HEAD_SHA" --jq '.workflow_runs[] | select(.name=="ci") | {id, status, conclusion}'` (lesson L-20261203T101700Z: match the SHA).
+  4. Read the job conclusions: `gh api repos/qualitycoding/joining-pipes/actions/runs/<id>/jobs --jq '.jobs[] | {name, conclusion}'`. For any failed job read its annotations: `gh api repos/qualitycoding/joining-pipes/check-runs/<job id>/annotations --jq '.[] | {path, start_line, message}'` (job logs are not reachable from the sandbox, C-019). On the first completed run, read the annotations of one finished job even if it passed, to show the path works (an empty list is fine); if the request is refused, open gate G-ACTIONS.
   5. Fix app defects and repeat from action 2; engine limitations follow the decision rule in DECISIONS.md.
   6. Record the run id and every job's conclusion in `EXECUTION_LOG.md` and `.checkpoints/state.json` (`ci_run`).
 - Outputs: `.github/workflows/ci.yml`, `.github/workflows/pages.yml`; CI run record
@@ -173,7 +173,7 @@ A `push negotiation failed` warning is not a failure; the `test` line decides.
 - Done when: one `ci` run for the current head SHA has conclusion `success` with jobs `freeze`, `unit`, `build`, `audit`, `e2e (chromium)`, `e2e (firefox)`, `e2e (webkit)`, `e2e (mobile-chromium)`, `e2e (mobile-webkit)` all `success`; the run id is recorded.
 - Checkpoint: `completed += ["S-CI"]`, `ci_run: <id>`
 - On failure: decision rules in DECISIONS.md; never add `continue-on-error`, `|| true` or a skip to a workflow or test.
-- Gate: G-BUDGET (conditional, budget miss only)
+- Gate: G-BUDGET (conditional, budget miss only); G-ACTIONS (conditional)
 - Relevant decisions/claims: D-011, D-013, D-014, D-016, D-024, C-017, C-019, C-020, C-021
 - Lessons applied: L-20261009T191300Z-browser-suite-first-ran-after-the-whole-implementation-was-pushed (CI right after the first complete UI, before reviews), L-20261009T150601Z-browser-tests-could-not-run-in-the-sandbox-so-four-defects-i, L-20261203T101700Z-ci-run-must-be-matched-to-the-head-sha, L-20261130T175845Z-ci-guard-written-inline-never-run-against-a-pass (check-build shown green and red at planning, s10), L-20261009T150801Z-the-plan-s-ci-workflow-template-failed-to-parse-because-gha- (actionlint s07)
 - Exclusive resources: GitHub Actions runs for this repository

@@ -1,99 +1,22 @@
 
  RUN  v5.1.2 /home/claude/joining-pipes
 
- ❯ tests/unit/app.test.js (9 tests | 9 failed) 44ms
+ ❯ tests/unit/app.test.js (9 tests | 9 failed) 42ms
    ❯ T-012 page glue (7)
-     × first draw: both patterns, ready flag, render count and time 20ms
-     × editing a field redraws and updates the URL 4ms
+     × first draw: both patterns, ready flag, render count and time 23ms
+     × editing a field redraws and updates the URL 3ms
      × invalid input clears every drawing and marks the field 2ms
      × values in the URL fill the fields at start; invalid URL values show as errors 3ms
      × 3D panel falls back without WebGL and patterns stay 2ms
      × no3d=1 forces the fallback and is kept in the URL 2ms
-     × download buttons create an SVG blob and revoke its URL 3ms
+     × download buttons create an SVG blob and revoke its URL 2ms
    ❯ T-016 print area follows the current design (D-027) (1)
      × beforeprint builds tiles of the current design; invalid input empties it 2ms
    ❯ T-013 rendered text never shows stringified values (1)
-     × valid and invalid states 3ms
- ❯ tests/unit/tiles.test.js (5 tests | 5 failed) 9ms
-   ❯ T-014 tiled A4 pages (5)
-     × template, default 5ms
-     × hole, default 1ms
-     × template, large pipes 0ms
-     × hole, large pipes 0ms
-     × the default template needs more than one A4 column 0ms
- ❯ tests/unit/patterns.test.js (17 tests | 17 failed) 19ms
-   ❯ T-009 branch template SVG (3)
-     × default 9ms
-     × equal diameters 1ms
-     × set-in offset 1ms
-   ❯ T-009 main pipe hole SVG (4)
-     × default 1ms
-     × set-in 0ms
-     × offset 0ms
-     × default set-on hole: bore 42 mm on R_o = 100 mm at 45 deg 0ms
-   ❯ T-009 non-finite input is refused (1)
-     × templateSvg throws on a NaN coordinate 0ms
-   ❯ T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) (9)
-     × VERSION matches package.json and appears on the template 1ms
-     × template carries design line, legend, keep/waste, orientation, labelled ticks and the datum 1ms
-     × narrow pipes still give a sheet at least 180 mm wide 0ms
-     × long texts are wrapped into tspans whose text reads as one sentence 0ms
-     × hole sheet: centred 0ms
-     × hole sheet: offset beyond the bore 0ms
-     × hole sheet: set-in, 90 deg 0ms
-     × hole sheet: shallow angle 0ms
-     × hole sheet is neither mirrored nor upside down (offset 30 mm, 45 deg) 0ms
- ❯ tests/unit/geometry.test.js (34 tests | 34 failed) 20ms
-   ❯ T-001 coping L(phi) against the worked-example table (C-001, C-006) (8)
-     × phi=0 deg 8ms
-     × phi=45 deg 1ms
-     × phi=90 deg 0ms
-     × phi=120 deg 0ms
-     × phi=135 deg 3ms
-     × phi=180 deg 0ms
-     × phi=270 deg 0ms
-     × returns NaN where the radicand is negative 0ms
-   ❯ T-002 unrolled hole against the worked-example table (C-003, C-006) (9)
-     × phi=0 deg 1ms
-     × phi=45 deg 0ms
-     × phi=90 deg 0ms
-     × phi=120 deg 0ms
-     × phi=135 deg 0ms
-     × phi=180 deg 0ms
-     × phi=270 deg 0ms
-     × holeInterval gives the axial extent on the top centreline and null outside the span 0ms
-     × every hole outline vertex lies on one end of its holeInterval 0ms
-   ❯ T-003 radial-cut envelope (C-004, C-007) (3)
-     × mid-wall maxima quoted under the table 0ms
-     × heavy-wall example: r* = 54.17 mm and 0.23 mm protrusion 0ms
-     × envelope is never below either wall edge (random cases) 0ms
-   ❯ T-004 intersection points lie on both cylinders (C-001, C-002) (1)
-     × random full-penetration cases 0ms
-   ❯ T-005 equal diameters keep exact right-angle corners (C-005, D-002) (1)
-     × vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1 0ms
-   ❯ T-006 chord deviation of every template curve <= 0.05 mm (D-002) (7)
-     × default 0ms
-     × equalDiameters 0ms
-     × nearTangency 0ms
-     × offset 0ms
-     × shallowAngle 0ms
-     × setIn 0ms
-     × samplePhi returns a sorted set covering [0, 2*PI] with the four exact azimuths 0ms
-   ❯ T-008 seating selects the radii of D-004 (3)
-     × set-on 0ms
-     × computeAll returns the validated params unchanged 0ms
-     × set-in 0ms
-   ❯ T-010 template sheet coordinates and datum (D-005) (2)
-     × set-on 0ms
-     × set-in offset 0ms
- ❯ tests/unit/perf.test.js (2 tests | 2 failed) 11ms
-   × T-011 computeAll default: best of 20 runs <= 20 ms 5ms
-   × T-011 computeAll equalDiameters: best of 20 runs <= 20 ms 2ms
- ❯ tests/unit/app-errors.test.js (1 test | 1 failed) 23ms
-   × T-017 a drawing failure clears every drawing, disables output and recovers 21ms
- ❯ tests/unit/validate.test.js (59 tests | 59 failed) 21ms
+     × valid and invalid states 2ms
+ ❯ tests/unit/validate.test.js (59 tests | 59 failed) 22ms
    ❯ T-007a parseNumber syntax (36)
-     × accepts "45" 7ms
+     × accepts "45" 8ms
      × accepts " 45 " 1ms
      × accepts "1.5" 0ms
      × accepts "1,5" 0ms
@@ -101,14 +24,14 @@
      × accepts ",5" 0ms
      × accepts "10." 0ms
      × accepts "007" 0ms
-     × rejects "" (unsigned) 0ms
+     × rejects "" (unsigned) 1ms
      × rejects " " (unsigned) 0ms
      × rejects "abc" (unsigned) 0ms
      × rejects "1e3" (unsigned) 0ms
      × rejects "1E3" (unsigned) 0ms
      × rejects "Infinity" (unsigned) 0ms
      × rejects "-Infinity" (unsigned) 0ms
-     × rejects "NaN" (unsigned) 4ms
+     × rejects "NaN" (unsigned) 2ms
      × rejects "1.2.3" (unsigned) 0ms
      × rejects "1,000.5" (unsigned) 0ms
      × rejects "1 000" (unsigned) 0ms
@@ -153,8 +76,87 @@
      × equal diameters with equal walls are valid (tangency allowed) 0ms
      × several bad fields are all reported 0ms
      × messages never echo the raw input 0ms
+ ❯ tests/unit/geometry.test.js (35 tests | 35 failed) 33ms
+   ❯ T-001 coping L(phi) against the worked-example table (C-001, C-006) (8)
+     × phi=0 deg 12ms
+     × phi=45 deg 1ms
+     × phi=90 deg 1ms
+     × phi=120 deg 5ms
+     × phi=135 deg 0ms
+     × phi=180 deg 0ms
+     × phi=270 deg 0ms
+     × returns NaN where the radicand is negative 0ms
+   ❯ T-002 unrolled hole against the worked-example table (C-003, C-006) (9)
+     × phi=0 deg 1ms
+     × phi=45 deg 0ms
+     × phi=90 deg 0ms
+     × phi=120 deg 4ms
+     × phi=135 deg 0ms
+     × phi=180 deg 0ms
+     × phi=270 deg 0ms
+     × holeInterval gives the axial extent on the top centreline and null outside the span 0ms
+     × every hole outline vertex lies on one end of its holeInterval 0ms
+   ❯ T-003 radial-cut envelope (C-004, C-007) (3)
+     × mid-wall maxima quoted under the table 0ms
+     × heavy-wall example: r* = 54.17 mm and 0.23 mm protrusion 0ms
+     × envelope is never below either wall edge (random cases) 0ms
+   ❯ T-003b envelope is the maximum across the whole wall (C-004, C-007; assumption audit AA-4) (1)
+     × random cases including sin(phi) < 0 and e != 0 0ms
+   ❯ T-004 intersection points lie on both cylinders (C-001, C-002) (1)
+     × random full-penetration cases 0ms
+   ❯ T-005 equal diameters keep exact right-angle corners (C-005, D-002) (1)
+     × vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1 0ms
+   ❯ T-006 chord deviation of every template curve <= 0.05 mm (D-002) (7)
+     × default 0ms
+     × equalDiameters 0ms
+     × nearTangency 0ms
+     × offset 0ms
+     × shallowAngle 0ms
+     × setIn 0ms
+     × samplePhi returns a sorted set covering [0, 2*PI] with the four exact azimuths 0ms
+   ❯ T-008 seating selects the radii of D-004 (3)
+     × set-on 0ms
+     × computeAll returns the validated params unchanged 0ms
+     × set-in 0ms
+   ❯ T-010 template sheet coordinates and datum (D-005) (2)
+     × set-on 0ms
+     × set-in offset 0ms
+ ❯ tests/unit/patterns.test.js (17 tests | 17 failed) 14ms
+   ❯ T-009 branch template SVG (3)
+     × default 7ms
+     × equal diameters 0ms
+     × set-in offset 0ms
+   ❯ T-009 main pipe hole SVG (4)
+     × default 0ms
+     × set-in 0ms
+     × offset 0ms
+     × default set-on hole: bore 42 mm on R_o = 100 mm at 45 deg 0ms
+   ❯ T-009 non-finite input is refused (1)
+     × templateSvg throws on a NaN coordinate 0ms
+   ❯ T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) (9)
+     × VERSION matches package.json and appears on the template 1ms
+     × template carries design line, legend, keep/waste, orientation, labelled ticks and the datum 0ms
+     × narrow pipes still give a sheet at least 180 mm wide 0ms
+     × long texts are wrapped into tspans whose text reads as one sentence 0ms
+     × hole sheet: centred 0ms
+     × hole sheet: offset beyond the bore 0ms
+     × hole sheet: set-in, 90 deg 0ms
+     × hole sheet: shallow angle 0ms
+     × hole sheet is neither mirrored nor upside down (offset 30 mm, 45 deg) 0ms
+ ❯ tests/unit/app-errors.test.js (1 test | 1 failed) 24ms
+   × T-017 a drawing failure clears every drawing, disables output and recovers 22ms
+ ❯ tests/unit/tiles.test.js (5 tests | 5 failed) 9ms
+   ❯ T-014 tiled A4 pages (5)
+     × template, default 5ms
+     × hole, default 1ms
+     × template, large pipes 0ms
+     × hole, large pipes 0ms
+     × the default template needs more than one A4 column 0ms
+ ❯ tests/unit/perf.test.js (2 tests | 2 failed) 6ms
+   × T-011 computeAll default: best of 20 runs <= 20 ms 4ms
+   × T-011 computeAll equalDiameters: best of 20 runs <= 20 ms 1ms
 
-⎯⎯⎯⎯⎯⎯ Failed Tests 127 ⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯ Failed Tests 128 ⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/unit/app-errors.test.js > T-017 a drawing failure clears every drawing, disables output and recovers
 Error: not implemented: startApp
@@ -165,7 +167,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app-errors.test.js:61:3
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > first draw: both patterns, ready flag, render count and time
 Error: not implemented: startApp
@@ -176,7 +178,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:67:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > editing a field redraws and updates the URL
 Error: not implemented: startApp
@@ -187,7 +189,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:77:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > invalid input clears every drawing and marks the field
 Error: not implemented: startApp
@@ -198,7 +200,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:86:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > values in the URL fill the fields at start; invalid URL values show as errors
 Error: not implemented: startApp
@@ -209,7 +211,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:105:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > 3D panel falls back without WebGL and patterns stay
 Error: not implemented: startApp
@@ -220,7 +222,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:119:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > no3d=1 forces the fallback and is kept in the URL
 Error: not implemented: startApp
@@ -231,7 +233,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:128:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/53]⎯
 
  FAIL  tests/unit/app.test.js > T-012 page glue > download buttons create an SVG blob and revoke its URL
 Error: not implemented: startApp
@@ -242,7 +244,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:141:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/53]⎯
 
  FAIL  tests/unit/app.test.js > T-016 print area follows the current design (D-027) > beforeprint builds tiles of the current design; invalid input empties it
 Error: not implemented: startApp
@@ -253,7 +255,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:164:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/53]⎯
 
  FAIL  tests/unit/app.test.js > T-013 rendered text never shows stringified values > valid and invalid states
 Error: not implemented: startApp
@@ -264,7 +266,7 @@ Error: not implemented: startApp
       3|
  ❯ tests/unit/app.test.js:190:5
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=0 deg
  FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > phi=45 deg
@@ -283,7 +285,7 @@ Error: not implemented: coping
  ❯ coping src/geometry.js:3:54
  ❯ tests/unit/geometry.test.js:40:21
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-001 coping L(phi) against the worked-example table (C-001, C-006) > returns NaN where the radicand is negative
 Error: not implemented: coping
@@ -296,7 +298,7 @@ Error: not implemented: coping
  ❯ coping src/geometry.js:3:54
  ❯ tests/unit/geometry.test.js:46:25
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=0 deg
  FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > phi=45 deg
@@ -315,7 +317,7 @@ Error: not implemented: holePoint
  ❯ holePoint src/geometry.js:6:57
  ❯ tests/unit/geometry.test.js:52:15
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > holeInterval gives the axial extent on the top centreline and null outside the span
 Error: not implemented: holeInterval
@@ -328,7 +330,7 @@ Error: not implemented: holeInterval
  ❯ holeInterval src/geometry.js:7:58
  ❯ tests/unit/geometry.test.js:57:16
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-002 unrolled hole against the worked-example table (C-003, C-006) > every hole outline vertex lies on one end of its holeInterval
 Error: not implemented: computeAll
@@ -341,7 +343,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/geometry.test.js:65:19
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-003 radial-cut envelope (C-004, C-007) > mid-wall maxima quoted under the table
 Error: not implemented: envelope
@@ -354,7 +356,7 @@ Error: not implemented: envelope
  ❯ envelope src/geometry.js:4:64
  ❯ tests/unit/geometry.test.js:79:21
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-003 radial-cut envelope (C-004, C-007) > heavy-wall example: r* = 54.17 mm and 0.23 mm protrusion
 Error: not implemented: envelope
@@ -367,7 +369,7 @@ Error: not implemented: envelope
  ❯ envelope src/geometry.js:4:64
  ❯ tests/unit/geometry.test.js:84:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-003 radial-cut envelope (C-004, C-007) > envelope is never below either wall edge (random cases)
 Error: not implemented: envelope
@@ -380,7 +382,20 @@ Error: not implemented: envelope
  ❯ envelope src/geometry.js:4:64
  ❯ tests/unit/geometry.test.js:98:19
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/53]⎯
+
+ FAIL  tests/unit/geometry.test.js > T-003b envelope is the maximum across the whole wall (C-004, C-007; assumption audit AA-4) > random cases including sin(phi) < 0 and e != 0
+Error: not implemented: envelope
+ ❯ ni src/geometry.js:2:30
+      1| // STUB committed at planning time. Interfaces: plan/DECISIONS.md, sec…
+      2| const ni = (name) => { throw new Error(`not implemented: ${name}`); };
+       |                              ^
+      3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
+      4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
+ ❯ envelope src/geometry.js:4:64
+ ❯ tests/unit/geometry.test.js:119:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-004 intersection points lie on both cylinders (C-001, C-002) > random full-penetration cases
 Error: not implemented: curve3d
@@ -391,9 +406,9 @@ Error: not implemented: curve3d
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ curve3d src/geometry.js:5:55
- ❯ tests/unit/geometry.test.js:116:25
+ ❯ tests/unit/geometry.test.js:139:25
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-005 equal diameters keep exact right-angle corners (C-005, D-002) > vertices at phi = 90 and 270 deg with one-sided slopes whose product is -1
 Error: not implemented: computeAll
@@ -404,9 +419,9 @@ Error: not implemented: computeAll
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ computeAll src/geometry.js:9:45
- ❯ tests/unit/geometry.test.js:134:17
+ ❯ tests/unit/geometry.test.js:157:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > default
  FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > equalDiameters
@@ -422,9 +437,9 @@ Error: not implemented: computeAll
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ computeAll src/geometry.js:9:45
- ❯ tests/unit/geometry.test.js:179:17
+ ❯ tests/unit/geometry.test.js:202:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-006 chord deviation of every template curve <= 0.05 mm (D-002) > samplePhi returns a sorted set covering [0, 2*PI] with the four exact azimuths
 Error: not implemented: samplePhi
@@ -435,9 +450,9 @@ Error: not implemented: samplePhi
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ samplePhi src/geometry.js:8:57
- ❯ tests/unit/geometry.test.js:191:18
+ ❯ tests/unit/geometry.test.js:214:18
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-008 seating selects the radii of D-004 > set-on
 Error: not implemented: computeAll
@@ -448,9 +463,9 @@ Error: not implemented: computeAll
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ computeAll src/geometry.js:9:45
- ❯ tests/unit/geometry.test.js:202:15
+ ❯ tests/unit/geometry.test.js:225:15
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-008 seating selects the radii of D-004 > computeAll returns the validated params unchanged
 Error: not implemented: computeAll
@@ -461,9 +476,9 @@ Error: not implemented: computeAll
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ computeAll src/geometry.js:9:45
- ❯ tests/unit/geometry.test.js:207:12
+ ❯ tests/unit/geometry.test.js:230:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-008 seating selects the radii of D-004 > set-in
 Error: not implemented: computeAll
@@ -474,9 +489,9 @@ Error: not implemented: computeAll
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ computeAll src/geometry.js:9:45
- ❯ tests/unit/geometry.test.js:210:15
+ ❯ tests/unit/geometry.test.js:233:15
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/53]⎯
 
  FAIL  tests/unit/geometry.test.js > T-010 template sheet coordinates and datum (D-005) > set-on
  FAIL  tests/unit/geometry.test.js > T-010 template sheet coordinates and datum (D-005) > set-in offset
@@ -488,9 +503,9 @@ Error: not implemented: computeAll
       3| export function coping(R, r, e, theta, phi) { return ni('coping'); }
       4| export function envelope(R, rIn, rOut, e, theta, phi) { return ni('env…
  ❯ computeAll src/geometry.js:9:45
- ❯ tests/unit/geometry.test.js:217:17
+ ❯ tests/unit/geometry.test.js:240:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-009 branch template SVG > default
  FAIL  tests/unit/patterns.test.js > T-009 branch template SVG > equal diameters
@@ -505,7 +520,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:51:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > default
  FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > set-in
@@ -520,7 +535,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:84:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-009 main pipe hole SVG > default set-on hole: bore 42 mm on R_o = 100 mm at 45 deg
 Error: not implemented: computeAll
@@ -533,7 +548,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:99:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-009 non-finite input is refused > templateSvg throws on a NaN coordinate
 Error: not implemented: computeAll
@@ -546,7 +561,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:109:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > VERSION matches package.json and appears on the template
 Error: not implemented: computeAll
@@ -559,7 +574,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:124:24
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > template carries design line, legend, keep/waste, orientation, labelled ticks and the datum
 Error: not implemented: computeAll
@@ -572,7 +587,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:128:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > narrow pipes still give a sheet at least 180 mm wide
 Error: not implemented: computeAll
@@ -585,7 +600,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:156:36
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > long texts are wrapped into tspans whose text reads as one sentence
 Error: not implemented: computeAll
@@ -598,7 +613,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:160:32
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > hole sheet: centred
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > hole sheet: offset beyond the bore
@@ -614,7 +629,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:173:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/53]⎯
 
  FAIL  tests/unit/patterns.test.js > T-015 design data, orientation, cutting instructions and reference lines (D-005, D-026, D-028) > hole sheet is neither mirrored nor upside down (offset 30 mm, 45 deg)
 Error: not implemented: computeAll
@@ -627,7 +642,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/patterns.test.js:196:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/53]⎯
 
  FAIL  tests/unit/perf.test.js > T-011 computeAll default: best of 20 runs <= 20 ms
  FAIL  tests/unit/perf.test.js > T-011 computeAll equalDiameters: best of 20 runs <= 20 ms
@@ -641,7 +656,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/perf.test.js:13:3
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/53]⎯
 
  FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > template, default
  FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > hole, default
@@ -657,7 +672,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/tiles.test.js:26:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/53]⎯
 
  FAIL  tests/unit/tiles.test.js > T-014 tiled A4 pages > the default template needs more than one A4 column
 Error: not implemented: computeAll
@@ -670,7 +685,7 @@ Error: not implemented: computeAll
  ❯ computeAll src/geometry.js:9:45
  ❯ tests/unit/tiles.test.js:72:22
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts "45"
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > accepts " 45 "
@@ -690,7 +705,7 @@ Error: not implemented: parseNumber
       5|
  ❯ tests/unit/validate.test.js:13:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects "" (unsigned)
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > rejects " " (unsigned)
@@ -721,7 +736,7 @@ Error: not implemented: parseNumber
       5|
  ❯ tests/unit/validate.test.js:19:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed accepts "-5"
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed accepts "+2,5"
@@ -737,7 +752,7 @@ Error: not implemented: parseNumber
       5|
  ❯ tests/unit/validate.test.js:22:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "--5"
  FAIL  tests/unit/validate.test.js > T-007a parseNumber syntax > signed rejects "+-1"
@@ -754,7 +769,7 @@ Error: not implemented: parseNumber
       5|
  ❯ tests/unit/validate.test.js:25:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > defaults are valid and parsed
 Error: not implemented: validate
@@ -766,7 +781,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:31:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > decimal comma in a field
 Error: not implemented: validate
@@ -778,7 +793,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:36:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > {"angle":"0"} gives angle-range on angle
  FAIL  tests/unit/validate.test.js > T-007b validate > {"angle":"90.0001"} gives angle-range on angle
@@ -804,7 +819,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:57:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > a small angle within the sheet-length limit is valid
 Error: not implemented: validate
@@ -816,7 +831,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:62:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > angle of exactly 90 deg is valid
 Error: not implemented: validate
@@ -828,7 +843,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:65:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > equal diameters set-on with the branch wall thinner than the main wall names the bores
 Error: not implemented: validate
@@ -840,7 +855,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:68:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > equal diameters with equal walls are valid (tangency allowed)
 Error: not implemented: validate
@@ -852,7 +867,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:75:12
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > several bad fields are all reported
 Error: not implemented: validate
@@ -864,7 +879,7 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:78:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/53]⎯
 
  FAIL  tests/unit/validate.test.js > T-007b validate > messages never echo the raw input
 Error: not implemented: validate
@@ -876,14 +891,14 @@ Error: not implemented: validate
       5|
  ❯ tests/unit/validate.test.js:84:17
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/52]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/53]⎯
 
 
  Test Files  7 failed (7)
-      Tests  127 failed (127)
-   Start at  20:54:17
-   Duration  2.71s (environment 81%, tests 7%, transform 6%, import 4%, worker 1%)
+      Tests  128 failed (128)
+   Start at  21:04:41
+   Duration  2.68s (environment 84%, tests 8%, import 5%, transform 2%, worker 1%)
 
-    Isolate  7 workers spawned · ~319ms startup each (spawn + environment, per file)
-             at least ~1.91s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  7 workers spawned · ~325ms startup each (spawn + environment, per file)
+             at least ~1.95s faster with isolate: false — reuses workers across files instead of one per file
 

@@ -4,7 +4,7 @@
 
 | Criterion | Tests / checks | Implemented in | Gated where |
 |---|---|---|---|
-| SC-1 worked example | T-001, T-002, T-003 | S-001 | `ci.yml` `unit` |
+| SC-1 worked example | T-001, T-002, T-003, T-003b | S-001 | `ci.yml` `unit` |
 | SC-2 on-cylinder, chord, corners | T-004, T-005, T-006, T-010 | S-001 | `unit` |
 | SC-2 seating radii | T-008 | S-001 | `unit` |
 | SC-3 inputs and validation | T-007 (parse and rules), T-012 (page errors, `aria-invalid`, clearing), T-022 (browser) | S-002, S-004 | `unit`, `e2e` |
@@ -29,6 +29,7 @@
 | T-001 | tests/unit/geometry.test.js | SC-1, C-001, C-006 |
 | T-002 | tests/unit/geometry.test.js | SC-1, C-003, C-006 |
 | T-003 | tests/unit/geometry.test.js | SC-1, C-004, C-007, D-003 |
+| T-003b | tests/unit/geometry.test.js | SC-1, SC-2, C-004, C-007, D-003 (maximum across the whole wall; shown failing on an r* sign error, s22) |
 | T-004 | tests/unit/geometry.test.js | SC-2, C-001, C-002 |
 | T-005 | tests/unit/geometry.test.js | SC-2, C-005, D-002 |
 | T-006 | tests/unit/geometry.test.js | SC-2, D-002 |

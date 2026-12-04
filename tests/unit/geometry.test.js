@@ -104,6 +104,29 @@ describe('T-003 radial-cut envelope (C-004, C-007)', () => {
   });
 });
 
+describe('T-003b envelope is the maximum across the whole wall (C-004, C-007; assumption audit AA-4)', () => {
+  test('random cases including sin(phi) < 0 and e != 0', () => {
+    const rand = rng(2024);
+    let negSin = 0;
+    for (let k = 0; k < 400; k++) {
+      const R = 20 + rand() * 480;
+      const rOut = rand() * R * 0.95;
+      const rIn = rOut * (0.3 + rand() * 0.69);
+      const e = (rand() - 0.5) * 2 * (R - rOut) * 0.99;
+      const th = (5 + rand() * 85) * deg;
+      const p = rand() * 2 * Math.PI;
+      if (Math.sin(p) < 0) negSin += 1;
+      const env = envelope(R, rIn, rOut, e, th, p);
+      for (let j = 0; j <= 50; j++) {
+        const r = rIn + ((rOut - rIn) * j) / 50;
+        expect(env.L, `R=${R} rIn=${rIn} rOut=${rOut} e=${e} th=${th} phi=${p} r=${r}`).toBeGreaterThanOrEqual(coping(R, r, e, th, p) - 1e-9 * R);
+      }
+      expect(Math.abs(env.L - coping(R, env.rStar, e, th, p))).toBeLessThanOrEqual(1e-9 * R);
+    }
+    expect(negSin).toBeGreaterThan(100);
+  });
+});
+
 describe('T-004 intersection points lie on both cylinders (C-001, C-002)', () => {
   test('random full-penetration cases', () => {
     const rand = rng(42);

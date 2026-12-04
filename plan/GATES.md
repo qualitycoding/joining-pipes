@@ -29,6 +29,13 @@ At every gate the implementer writes `GATE-<id>.md` from the template in `HANDOF
 - **Allowed responses:** `relax-budget: <T-011|T-021> <new value>`, `keep-trying: <notes>`, `stop`.
 - **Branches:** `relax-budget` → change the threshold through "Adding or amending a frozen test" (HANDOFF.md), quoting the response in the new `D-###`, and log it in `DEVIATIONS.md`; `keep-trying` → continue optimising and reopen this gate as the next round if still missing; `stop` → write `BLOCKED.md`; S-RETRO and S-KNOW still run. Round limit: 3.
 
+## G-ACTIONS — GitHub Actions not running or not readable (conditional)
+- **Trigger:** S-CI, when no `ci` run exists for `HEAD_SHA` after 5 polls (2.5 minutes), or when reading a finished job's annotations (`check-runs/<id>/annotations`) is refused or fails for a reason other than "no annotations".
+- **Evidence bundle:** `HEAD_SHA`; the `actions/runs?head_sha=` response; the annotation request and its response.
+- **Questions:** (a) In Settings → Actions → General, are Actions enabled, are actions created by GitHub allowed, and is the workflow permission at least "Read repository contents"? (b) If annotations cannot be read, please paste the failing step's log excerpt from the run page.
+- **Allowed responses:** `actions-fixed`, `log: <excerpt>`, `stop`.
+- **Branches:** `actions-fixed` → push an empty commit to re-trigger and resume polling; `log: <excerpt>` → use it to diagnose, then continue S-CI; `stop` → `BLOCKED.md`; S-RETRO and S-KNOW still run. Round limit: 3.
+
 ## G-003 — lessons and knowledge push
 - **Trigger:** S-KNOW, after S-RETRO.
 - **Evidence bundle:** list of `lessons/L-*.md` and `knowledge/K-*.md` (IDs, titles or statements, tags); the source register named on its own line with its source count and the number of rows whose licence was not read or is none stated; `knowledge/TAXONOMY_ADDITIONS.md`.

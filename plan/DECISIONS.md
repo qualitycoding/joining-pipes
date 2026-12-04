@@ -23,7 +23,7 @@ All lengths are millimetres, all angles in the public interfaces are degrees, un
 
 ### D-003 Radial-cut envelope
 - `Lenv(φ) = max over r in [r_i, r_o] of L(r, φ)`. Because L is concave in r (C-004), the maximum is at the stationary radius or at an end of the wall. Compute `r*(φ) = (1/sin φ)·(−sgn(sin φ)·R cos φ cos θ / sqrt(sin²φ + cos²φ cos²θ) − e)` (research note p. 6), and return `{ L: max(L(r_i), L(r_o), L(r*)), rStar }` where `L(r*)` is included only if `r*` is finite and inside `[r_i, r_o]`, and `rStar` is the radius giving the maximum. When `sin φ = 0` (the crowns) L is linear in r and only the two ends are compared.
-- The closed form agrees with a 100-step ternary search to a relative 5.7e-15 over 200 000 random cases (spike S09, `research/spikes/s09_prototype.out`); the ternary search was rejected because it made the equal-diameter case miss the T-011 budget (21 ms against 20 ms in the sandbox).
+- The closed form agrees with an independent 200-step ternary search to a relative 6.5e-15 over 200 000 random cases, half with sin φ < 0 and all with e ≠ 0 (spike S20, `research/spikes/s20_rstar_vs_search.out`); T-003b checks the maximum across the wall. The ternary search was rejected because it made the equal-diameter case miss the T-011 budget (21 ms against 20 ms in the sandbox).
 
 ### D-004 Seating radii
 | Seating | Branch template curves use main radius `R_seat` | Hole bore radius `r_hole` | Hole drawn on main radius |
@@ -238,6 +238,7 @@ Anything in A-012 is not built even if it looks easy; it is listed in `RETROSPEC
 - **T-020 fails in CI `chromium` because `#view3d` is `unavailable`** (WebGL missing in Playwright's bundled Chromium, contrary to C-010 and C-021) → confirm from the annotation, then write `TEST_CHALLENGE.md`; do not weaken the test (risk R-006).
 - **A polling loop reaches its limit** (40 polls) → record `timeout` in `EXECUTION_LOG.md`, poll once more up to the same limit; if still not complete, halt with `BLOCKED.md` naming the run id.
 - **Local Node is another 22.x version within the allowed range** → record it in `EXECUTION_LOG.md`; no `DEVIATIONS.md` row (CI uses the pin).
+- **T-029 fails in any project because of text width** (runner fonts wider than the 0.65 em rule) → this is an app defect: lower the character factor in `src/patterns.js` (a code change), never the test.
 - **A Playwright test fails only in `firefox` or `webkit`** → read the check-run annotations; if the cause is an app defect, fix it; if it is an engine limitation outside the app (for example no WebGL), record it in `DEVIATIONS.md` with the annotation text and write `TEST_CHALLENGE.md`; do not weaken the test.
 - **T-011 or T-021 misses its budget** → profile and optimise (reduce adaptive depth only if T-006 still passes); if still missing after two attempts, halt at gate `G-BUDGET` with the numbers. A relaxed budget changes a frozen test, so it goes through "Adding or amending a frozen test" (HANDOFF.md) with the owner's response quoted in the new `D-###`.
 - **`npm audit --audit-level=high` reports a finding** → update the affected package within the same major version if a fix exists (log in `DEVIATIONS.md`); otherwise halt with `BLOCKED.md`.

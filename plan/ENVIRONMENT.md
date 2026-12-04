@@ -24,7 +24,7 @@ Every pin below was looked up at planning time (1.3.6); the lookup outputs are c
 | jsdom | 31.0.1 | MIT | s03; engines node ^22.22.2 |
 | @playwright/test | 1.65.2 | Apache-2.0 | s03 |
 
-`npm audit --audit-level=high` reported 0 vulnerabilities for this set on 2026-12-04 (planning run).
+`npm audit --audit-level=high` reported 0 vulnerabilities for this set on 2026-12-04 (s21).
 
 ## GitHub Actions (pinned to commit SHAs; all lightweight tags, so the SHA is the commit)
 
@@ -35,7 +35,7 @@ Every pin below was looked up at planning time (1.3.6); the lookup outputs are c
 | actions/upload-pages-artifact | v5.0.0 | fc324d3547104276b827a68afc52ff2a11cc49c9 | s03 |
 | actions/deploy-pages | v5.0.1 | 368f82528645a54fb793d4d04e342629a3f51346 | s03 |
 
-Runner label: `ubuntu-24.04` (C-020). The workflows are `plan/templates/ci.yml` and `plan/templates/pages.yml`, linted with actionlint 1.7.9 (s07, no findings).
+Runner label: `ubuntu-24.04` (C-020). The workflows are `plan/templates/ci.yml` and `plan/templates/pages.yml`, linted with actionlint 1.7.9 (s07: command, no findings, exit 0, after the last template change).
 
 ## CI platform matrix (3.9)
 

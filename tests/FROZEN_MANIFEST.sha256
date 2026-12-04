@@ -1,6 +1,6 @@
 d22cb57f3fa5dbbe89ed480107bd46bd69fe98b1a72db160f3a84e768a55ba63  tests/unit/app.test.js
 88a37f983adc0a7117bc6037a73c88d919fa7b90d1c87aa93873594d793b7920  tests/unit/app-errors.test.js
-917efeada93b620105db41629d453fbaa6f0c0b83b515640aad07267c63c450d  tests/unit/geometry.test.js
+d204f1f062a7f7fc05b6b9848edb0225cbcb23775b646e33c81fd4c1177da940  tests/unit/geometry.test.js
 f813a8ea50606987995299bb9f498c60c90c1ad9f9f89b5f63013357d8720790  tests/unit/patterns.test.js
 8c88f094c353517abe98a50829b244cdb711e1221f3efd99f560f66b5bc11d85  tests/unit/perf.test.js
 69b1d49110afc5b1f0db6f47b629d189fc549675337474d1fe7d8b41af39e6ed  tests/unit/tiles.test.js

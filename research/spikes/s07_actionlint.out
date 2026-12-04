@@ -1,0 +1,4 @@
+$ actionlint -version
+1.7.9
+$ actionlint plan/templates/ci.yml plan/templates/pages.yml
+exit 0

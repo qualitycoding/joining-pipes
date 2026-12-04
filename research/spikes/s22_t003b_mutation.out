@@ -1,0 +1,5 @@
+     × mid-wall maxima quoted under the table 10ms
+     × heavy-wall example: r* = 54.17 mm and 0.23 mm protrusion 1ms
+     × random cases including sin(phi) < 0 and e != 0 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 1 passed | 31 skipped (35)

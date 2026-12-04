@@ -59,7 +59,7 @@ Build and release a static GitHub Pages app (`qualitycoding/joining-pipes`) that
 Run the commands under "Setup commands" in `plan/ENVIRONMENT.md`. In the sandbox only the system Chrome runs Playwright (`PW_LOCAL_CHROME=1`); Firefox and WebKit results come from CI.
 
 ## Frozen suite
-- Unit: `npx vitest run` (7 files, 127 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
+- Unit: `npx vitest run` (7 files, 128 tests). Browser: `npx playwright test` (starts `npm run build && npm run preview` itself). Build checks: `npm run build && node scripts/check-build.mjs`.
 - Verify the freeze manifest: `sha256sum -c tests/FROZEN_MANIFEST.sha256` (11 files, all must print `OK`).
 - **Immutability Rule:** you cannot modify, skip, mark as expected-failure, or weaken frozen tests or any file in the manifest. If you find one invalid, halt and write `TEST_CHALLENGE.md` (item ID, evidence, proposed fix); the planning agent runs an amendment.
 
@@ -67,7 +67,7 @@ Run the commands under "Setup commands" in `plan/ENVIRONMENT.md`. In the sandbox
 The plan begins with `S-000`, then S-001 to S-006, S-CI, S-REVIEW, S-ADVERSARIAL, `S-INTEGRATE` (pull request into `main`, route `pull-request`), S-RELEASE (gate G-002), and ends with the closing steps `S-RETRO` and `S-KNOW` (gate G-003). `S-MUTATE` is omitted (D-012). While halted at a gate you may continue any step that does not depend on that gate's outcome, but never an external or irreversible action.
 
 ## Human gates
-G-PR (conditional), G-BUDGET (conditional), G-002 (Pages enablement, merge, release), G-003 (lessons and knowledge push). Definitions: `plan/GATES.md`.
+G-PR (conditional), G-BUDGET (conditional), G-ACTIONS (conditional), G-002 (Pages enablement, merge, release), G-003 (lessons and knowledge push). Definitions: `plan/GATES.md`.
 
 ## Halt and deviation protocol
 - Unanticipated situation: **default rule** — choose the most reversible option that does not expand scope, log it in `DEVIATIONS.md` with rationale, and continue — unless it touches frozen tests, security, data integrity, a public interface, research integrity, or (upward) a statement's evidence class, in which case halt and write `BLOCKED.md`.
